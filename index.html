@@ -195,7 +195,16 @@
               background-image: radial-gradient(circle at 25% 25%, rgba(217,180,106,.16) 1.5px, transparent 2px), radial-gradient(circle at 75% 75%, rgba(217,180,106,.16) 1.5px, transparent 2px);
               background-size: 2.2em 2.2em; }
   .endpaper::before { opacity: .3; mix-blend-mode: overlay; }
-  .endpaper .ex { margin: 0 auto; max-width: 9em; font: italic 400 2.6em/1.35 var(--serif); color: #efe6ff; text-wrap: balance; }
+  .endpaper .ex { margin: 0; font: italic 500 4.5em/1.32 var(--serif); color: #f3ecff; perspective: 600px; }
+  .endpaper .ex span { display: block; white-space: nowrap; transform-style: preserve-3d;
+    text-shadow: 0 .04em 0 #1a1038, 0 .1em .14em rgba(8,4,28,.75), 0 .3em .6em rgba(8,4,28,.5), 0 0 .5em rgba(170,140,255,.35);
+    animation: drift 7s ease-in-out calc(var(--i) * -.9s) infinite; }
+  .endpaper .ex span:nth-child(3n+2) { color: var(--gold); text-shadow: 0 .04em 0 #3a2608, 0 .1em .14em rgba(20,10,0,.7), 0 .3em .6em rgba(8,4,28,.5), 0 0 .6em rgba(240,190,90,.35); }
+  @keyframes drift {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-.6deg); }
+    50% { transform: translate3d(.06em, -.12em, 30px) rotate(.6deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .endpaper .ex span { animation: none; } }
 
   /* Contents */
   .toc ol { list-style: none; padding: 0; margin: 1.2em 0 0; counter-reset: ch; }
@@ -391,7 +400,7 @@
 
   <!-- 1 · Endpaper -->
   <section class="page endpaper" data-name="Endpaper">
-    <p class="ex">This book belongs to whoever is curious enough to turn the page.</p>
+    <p class="ex" aria-label="This book belongs to whoever is curious enough to turn the page."><span style="--i:0">This book</span><span style="--i:1">belongs</span><span style="--i:2">to whoever</span><span style="--i:3">is curious</span><span style="--i:4">enough</span><span style="--i:5">to turn</span><span style="--i:6">the page.</span></p>
   </section>
 
   <!-- 2 · Contents -->
