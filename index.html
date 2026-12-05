@@ -134,6 +134,10 @@
           background: radial-gradient(circle at var(--gx) var(--gy), rgba(255,255,255,.38), transparent 45%); mix-blend-mode: soft-light; }
   .tile.anora { --shadow: rgba(40,10,130,.85); --halo: rgba(150,110,255,.5); }
   .tile.eden  { --shadow: rgba(0,70,40,.85);   --halo: rgba(70,230,150,.42); }
+  .tile.ngn   { --shadow: rgba(90,50,0,.85);   --halo: rgba(240,170,60,.42); }
+  .tile.ngn img { object-fit: cover; }
+  .tile .mark { position: absolute; left: 0; right: 0; bottom: 17%; transform: translateZ(42px); text-align: center; pointer-events: none;
+    font: 800 1.05em/1 var(--display); letter-spacing: .12em; color: #fff4dc; text-shadow: 0 .1em .5em rgba(0,0,0,.85); }
 
   /* ANORA plate: commercial */
   .reel { display: grid; grid-template-columns: auto 1fr; gap: 1.6em; align-items: center; }
@@ -176,7 +180,7 @@
   .cover .top { padding-top: 3.4em; font: 700 .95em/1 var(--display); letter-spacing: .5em; color: var(--gold); }
   .cover .mid { display: flex; flex-direction: column; align-items: center; gap: 1.6em; }
   .cover .icons { display: flex; gap: 1.6em; perspective: 700px; }
-  .cover .icons .tile { width: 5.4em; }
+  .cover .icons .tile { width: 5em; }
   .cover h1 { font: 800 2.35em/1.05 var(--display); margin: 0; padding: 0 1.4em; letter-spacing: -.01em;
               background: linear-gradient(180deg, #fff6dc, var(--gold) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .cover .sub { font-style: italic; color: #d8cdea; margin: 0; padding: 0 2.4em; }
@@ -379,6 +383,7 @@
       <div class="icons">
         <div class="tile anora" data-tilt><div class="plate-b"></div><img src="anora.png" alt=""><div class="shine"></div></div>
         <div class="tile eden" data-tilt><div class="plate-b"></div><img src="eden.png" alt=""><div class="shine"></div></div>
+        <div class="tile ngn" data-tilt><div class="plate-b"></div><img src="ngn-tile.jpg" alt=""><span class="mark">NGN</span><div class="shine"></div></div>
       </div>
       <h1>Things That Actually Listen</h1>
       <p class="sub">Two apps and one estate, from a small studio in New Jersey.</p>
