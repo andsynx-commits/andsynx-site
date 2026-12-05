@@ -794,11 +794,11 @@
     var i = id === 0 || id === '0' ? 0 : src.findIndex(function (p) { return p.getAttribute('data-id') === id; });
     if (i < 0) return;
     var target = leafForPage(i);
-    var steps = Math.abs(target - turned), ms = steps > 1 ? 420 : 900;
-    (function loop() {
-      if (turned === target) return;
-      (turned < target ? next(steps > 1, ms) : prev(steps > 1, ms)).then(loop);
-    })();
+    if (busy || target === turned) return;
+    // jump straight there: no flipping through the pages in between
+    rustle(true);
+    leaves.forEach(function (l, k) { setAngle(l, k < target ? -180 : 0); });
+    turned = target; settle();
   }
 
   /* ---------- drag a page like paper ---------- */
