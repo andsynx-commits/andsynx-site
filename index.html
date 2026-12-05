@@ -165,6 +165,41 @@
     .pane { grid-template-columns: 1fr; }
   }
 
+  /* NGN ESTATES: a full-bleed estate at dusk, warm window light */
+  .ngn { --accent: #ffb75e; position: relative; margin-top: 40px; }
+  .ngn .estate { position: relative; min-height: 88vh; display: flex; align-items: flex-end;
+                 background: #0a0f1c url("ngn-estate.jpg") center 60% / cover no-repeat; overflow: hidden; }
+  .ngn .estate::before { content: ""; position: absolute; inset: 0;
+                 background: linear-gradient(180deg, var(--grove) 0%, rgba(3,20,13,0) 22%, rgba(5,8,18,0) 45%, rgba(5,8,18,.92) 88%, #05070f 100%); }
+  .ngn .estate::after { content: ""; position: absolute; left: 50%; top: 56%; width: 34vw; height: 18vw; transform: translate(-50%,-50%);
+                 background: radial-gradient(closest-side, rgba(255,183,94,.35), transparent); pointer-events: none; mix-blend-mode: screen; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ngn .estate::after { animation: hearth 5s ease-in-out infinite; }
+    @keyframes hearth { 50% { opacity: .55; } }
+  }
+  .ngn .over { position: relative; z-index: 1; max-width: 1120px; width: 100%; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px) 64px; }
+  .ngn .name { font: 800 clamp(44px, 9vw, 120px)/.95 var(--display); letter-spacing: -.03em; margin: 0;
+               color: #fff3e2; text-shadow: 0 0 40px rgba(255,183,94,.35); }
+  .ngn .means { margin: 14px 0 0; font: 600 clamp(16px, 2vw, 21px)/1.3 var(--display); color: var(--accent); }
+  .ngn .body { background: #05070f; }
+  .ngn .inner { max-width: 1120px; margin: 0 auto; padding: 10px clamp(20px, 4vw, 48px) 100px;
+                display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+  .ngn .inner p { max-width: 62ch; margin: 0 0 20px; color: #e6dccd; }
+  .ngn .inner p:first-child { font-size: 21px; color: #fff6ea; }
+  .ngn .doors h3 { font: 600 19px/1.3 var(--display); margin: 0 0 6px; color: #fff3e2; }
+  .ngn .doors > p { margin: 0 0 16px; color: var(--muted); font-size: 16px; }
+  .ngn .rooms { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ngn .rooms button { font: 500 15px/1 var(--body); color: #f1e6d6; background: rgba(255,183,94,.08); cursor: pointer;
+                       border: 1px solid rgba(255,183,94,.3); border-radius: 999px; padding: 10px 15px; }
+  .ngn .rooms button:hover { border-color: var(--accent); }
+  .ngn .rooms button[aria-pressed="true"] { background: var(--accent); color: #1a1006; border-color: var(--accent); }
+  .ngn .peek { margin-top: 16px; min-height: 112px; border-radius: 18px; padding: 18px 20px;
+               background: linear-gradient(135deg, rgba(255,183,94,.14), rgba(255,183,94,.03)); border: 1px solid rgba(255,183,94,.3); }
+  .ngn .peek b { display: block; color: #fff3e2; margin-bottom: 4px; }
+  .ngn .peek span { color: #e6dccd; font-size: 16px; }
+  .ngn .cta { color: #1a1006; }
+  @media (max-width: 860px) { .ngn .inner { grid-template-columns: 1fr; } .ngn .estate { min-height: 70vh; background-position: 52% 60%; } }
+
   /* Pricing */
   .pricing { max-width: 1120px; margin: 0 auto; padding: 90px clamp(20px, 4vw, 48px) 40px; }
   .pricing > h2 { font: 800 clamp(28px, 4vw, 46px)/1.1 var(--display); margin: 0 0 10px; }
@@ -229,6 +264,7 @@
   <nav aria-label="Sections">
     <a href="#anora">ANORA</a>
     <a href="#eden">Eden</a>
+    <a href="#ngn">NGN</a>
     <a href="#pricing">Pricing</a>
     <a class="hide-sm" href="#contact">Contact</a>
   </nav>
@@ -239,7 +275,7 @@
     <div class="glow a"></div><div class="glow b"></div><div class="stars"></div>
     <div>
       <h1>Two apps that actually listen.</h1>
-      <p class="lead">One remembers your life and talks back like a friend. The other opens Scripture and argues with you about it. Both were built by a small New Jersey studio that wanted something better than another chatbot.</p>
+      <p class="lead">One remembers your life and talks back like a friend. The other opens Scripture and argues with you about it. Both were built by a small New Jersey studio that wanted something better than another chatbot. And past them, a whole estate is waiting.</p>
       <div class="stage">
         <a class="tile-link" href="#anora">
           <div class="tile-wrap"><div class="tile anora" data-tilt>
@@ -368,6 +404,42 @@
     </div>
   </section>
 
+  <!-- NGN ESTATES -->
+  <section class="ngn" id="ngn" aria-labelledby="ngn-title">
+    <div class="estate" role="img" aria-label="The NGN estate at dusk: a stone and glass house glowing from inside, in a forest below snowy mountains">
+      <div class="over">
+        <h2 class="name" id="ngn-title">NGN ESTATES</h2>
+        <p class="means">No Genre Necessary.</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="inner">
+        <div>
+          <p>The lights are on. The doors are open. And nobody is going to ask you what box you fit in.</p>
+          <p>NGN is an estate built for creators of every kind. Musicians, chefs, designers, preachers, writers, filmmakers. Behind every door is a room made for the work: recording studios, a DJ booth, a sanctuary with its own pulpit, a library, a merch salon, a hall of fame, and rooms that belong to the artists who live there. Walk in and Jackson, the estate's own DJ and host, greets you by voice, shows you around and puts the music on.</p>
+          <p>Here's the part that matters. NGN isn't a website you scroll past. It's a place you walk through, room by room, the way you'll walk through the next internet. Today you tour it right in your browser. Next, you step inside it with virtual and augmented reality, and the estate grows into a whole world built on top of ours. The people who walk in now are the ones who get to say they were here first.</p>
+          <a class="cta" href="https://ngn-mockup.onrender.com">Step inside NGN</a>
+          <p class="fine">NGN opens in your browser, with nothing to install. You can talk with Jackson by voice there too.</p>
+        </div>
+        <div class="doors">
+          <h3>Pick a door</h3>
+          <p>Tap a room to look inside.</p>
+          <ul class="rooms" aria-label="Rooms at NGN">
+            <li><button type="button" aria-pressed="true" data-room="The Great Room|Where the night starts. Jackson spins the music, the big screen plays the news, and after 11 the party lights come on.">The Great Room</button></li>
+            <li><button type="button" aria-pressed="false" data-room="Studio One|A real control room and vocal booth. Record your voice from any device, then add echo, reverb and pitch fixes to your take.">Studio One</button></li>
+            <li><button type="button" aria-pressed="false" data-room="The DJ booth|Two decks, Apple Music, and Jackson's blends. Take over the night.">DJ booth</button></li>
+            <li><button type="button" aria-pressed="false" data-room="The Sanctuary|Pews, a pulpit and big screens with gospel concerts and sermons. One door, in the hallway. Come as you are.">Sanctuary</button></li>
+            <li><button type="button" aria-pressed="false" data-room="The Library|Aisles of more than a thousand books, a reading room, and a shelf for independent authors.">Library</button></li>
+            <li><button type="button" aria-pressed="false" data-room="Artist rooms|Every NGN artist gets a room of their own: their music, their videos, their photos on the walls, and what they're dropping next.">Artist rooms</button></li>
+            <li><button type="button" aria-pressed="false" data-room="Hall of Fame|Gold on the walls for the work that changed everything.">Hall of Fame</button></li>
+            <li><button type="button" aria-pressed="false" data-room="Merch Salon|A showroom for what creators make.">Merch Salon</button></li>
+          </ul>
+          <div class="peek" aria-live="polite"><b>The Great Room</b><span>Where the night starts. Jackson spins the music, the big screen plays the news, and after 11 the party lights come on.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="pricing" id="pricing">
     <h2>Pricing</h2>
     <p>Every paid plan starts with a 3-day free trial.</p>
@@ -427,7 +499,7 @@
   <section class="contact" id="contact">
     <div class="box">
       <h2>Contact us</h2>
-      <p>Questions about ANORA, Eden or ANDSYNX? Write to us below.</p>
+      <p>Questions about ANORA, Eden, NGN or ANDSYNX? Write to us below.</p>
       <form id="contact-form" action="mailto:hello@andsynx.com" method="post" enctype="text/plain">
         <label>Name
           <input type="text" name="name" autocomplete="name" maxlength="100" required>
@@ -515,6 +587,19 @@
       });
     });
   });
+  // NGN room picker: tap a door, see the room.
+  (function () {
+    var peek = document.querySelector('.ngn .peek');
+    var btns = document.querySelectorAll('.ngn .rooms button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var parts = b.getAttribute('data-room').split('|');
+        btns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        peek.querySelector('b').textContent = parts[0];
+        peek.querySelector('span').textContent = parts[1];
+      });
+    });
+  })();
 </script>
 </body>
 </html>
