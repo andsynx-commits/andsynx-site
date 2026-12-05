@@ -40,6 +40,8 @@
             text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 999px; }
   .plan a:hover { filter: brightness(1.08); }
   .plan a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  .pricing .sub { margin: 40px 0 16px; font-size: 18px; }
+  .pricing .sub.first { margin-top: 0; }
   .pricing .note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
   .soon { margin-top: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
           padding: 18px 22px; display: flex; align-items: center; gap: 14px; }
@@ -95,6 +97,7 @@
   <section class="pricing" id="pricing">
     <h2>Pricing</h2>
     <p>ANORA is invite only. Every paid plan starts with a 3-day free trial.</p>
+    <h3 class="sub first">ANORA</h3>
     <div class="plans">
       <article class="plan">
         <h3>Free</h3>
@@ -118,9 +121,28 @@
       </article>
     </div>
     <p class="note">You need an invite to sign up for any ANORA plan, free or paid.</p>
-    <div class="soon">
-      <img src="eden.png" alt="Eden icon">
-      <p><strong>Eden</strong> pricing is coming soon.</p>
+    <h3 class="sub">Eden</h3>
+    <div class="plans">
+      <article class="plan">
+        <h3>Free</h3>
+        <p class="price">$0</p>
+        <p class="what">3 questions a day. No sign-in.</p>
+        <a href="https://argue-with-eden.onrender.com">Try Eden</a>
+      </article>
+      <article class="plan">
+        <h3>Eden Plus</h3>
+        <p class="price">$12.99 <small>/ month</small></p>
+        <p class="alt">or $99.99 a year</p>
+        <p class="what">Unlimited questions, Eden's voice and live talk. 3-day free trial.</p>
+        <a href="https://argue-with-eden.onrender.com">Try Eden</a>
+      </article>
+      <article class="plan">
+        <h3>Eden Elite</h3>
+        <p class="price">$29.99 <small>/ month</small></p>
+        <p class="alt">or $249.99 a year</p>
+        <p class="what">Everything in Plus, and a plan to grow your church. 3-day free trial.</p>
+        <a href="https://argue-with-eden.onrender.com">Try Eden</a>
+      </article>
     </div>
   </section>
 
