@@ -141,10 +141,10 @@
 
   /* ANORA plate: commercial */
   .reel { display: grid; grid-template-columns: auto 1fr; gap: 1.6em; align-items: center; }
-  .phone { position: relative; width: 11.2em; aspect-ratio: 9 / 16; border-radius: 1.6em; padding: .35em; background: #0c0818;
+  .phone { position: relative; width: 14.5em; aspect-ratio: 9 / 16; border-radius: 1.6em; padding: .35em; background: #0c0818;
            box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 2em 3em -1em rgba(0,0,0,.8), 0 0 4em -1em rgba(150,110,255,.55); }
   .phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 1.3em; display: block; background: #000; }
-  .phone button { position: absolute; left: 50%; bottom: .9em; transform: translateX(-50%); font: 500 .7em/1 var(--serif);
+  .phone button, .screen button { position: absolute; left: 50%; bottom: .9em; transform: translateX(-50%); font: 500 .7em/1 var(--serif);
            color: #fff; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: .6em 1em; cursor: pointer; white-space: nowrap; }
   .plate .motto { font: 500 .78em/1.4 var(--display); letter-spacing: .08em; color: #cdbfff; margin: 1em 0 .2em; }
   .plate .big { font: 800 2.5em/1 var(--display); letter-spacing: -.02em; margin: .25em 0 .3em; color: #fff; }
@@ -154,6 +154,9 @@
   .violet { --dot: #b69cff; } .green { --dot: #5cf0a0; }
 
   /* Eden plate: a live debate card */
+  .screen { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 1.1em; border-radius: 1em; padding: .3em; background: #04120b;
+    border: 1px solid rgba(140,240,190,.25); box-shadow: 0 1.6em 2.6em -1em rgba(0,0,0,.8), 0 0 2.4em rgba(70,230,150,.18); }
+  .screen video { width: 100%; height: 100%; object-fit: cover; border-radius: .75em; display: block; background: #000; }
   .debate { margin-top: 1.4em; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.14); border-radius: 1em; padding: 1em 1.1em; font-size: .84em; }
   .debate .you { text-align: right; margin: 0 0 .6em; } .debate .you span { background: rgba(255,255,255,.12); padding: .45em .8em; border-radius: 1em 1em .2em 1em; display: inline-block; }
   .debate .eden { margin: 0; } .debate .eden span { background: rgba(92,240,160,.14); border: 1px solid rgba(92,240,160,.35); padding: .55em .85em; border-radius: 1em 1em 1em .2em; display: inline-block; }
@@ -318,7 +321,7 @@
   .book.single .reel > div:last-child { width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 0 1em; align-items: center; }
   .book.single .reel > div:last-child ul { grid-column: 1 / -1; }
   .book.single .reel .tile { width: 5em; }
-  .book.single .phone { width: 10.8em; }
+  .book.single .phone { width: 12.6em; }
   .book.single .reel li:nth-child(n+5) { display: none; }
   .book.single .pane { grid-template-columns: 1fr; }
   .book.single .gifts { grid-template-columns: 1fr; }
@@ -427,8 +430,8 @@
   <section class="page plate violet anora-p" data-id="anora" data-name="I · ANORA" data-head="ANORA|Chapter I">
     <div class="reel">
       <div class="phone">
-        <video id="anoraFilm" src="anora-commercial.mp4" poster="anora-commercial.jpg" muted loop playsinline preload="metadata" aria-label="ANORA commercial: She listens. She talks back. She remembers."></video>
-        <button type="button" id="filmSound">Tap for sound</button>
+        <video class="film" src="anora-songwriting.mp4" poster="anora-songwriting.jpg" muted loop playsinline preload="metadata" aria-label="ANORA songwriting promo: hum it, sing it, and ANORA turns your ideas into lyrics."></video>
+        <button type="button" class="film-sound">Tap for sound</button>
       </div>
       <div>
         <div class="tile anora" data-tilt><div class="plate-b"></div><img src="anora.png" alt="ANORA icon"><div class="shine"></div></div>
@@ -485,9 +488,9 @@
     <div class="tile eden" data-tilt><div class="plate-b"></div><img src="eden.png" alt="Eden icon"><div class="shine"></div></div>
     <p class="motto" style="color:#a8f0c9">ASK AND YOU SHALL RECEIVE</p>
     <p class="big">Go ahead. Argue with Eden.</p>
-    <div class="debate" aria-label="A sample debate with Eden">
-      <p class="you"><span>Paul says we're saved by faith alone. Case closed, right?</span></p>
-      <p class="eden"><span>Not so fast. James says "a person is justified by works and not by faith alone." So which one wins, and what convinced you?<small>James 2:24 · Romans 3:28</small></span></p>
+    <div class="screen">
+      <video class="film" src="eden-promo.mp4" poster="eden-promo.jpg" muted loop playsinline preload="metadata" aria-label="Eden promo: real back-and-forth, every tradition's eyes, zero made-up quotes."></video>
+      <button type="button" class="film-sound">Tap for sound</button>
     </div>
     <ul>
       <li>16 faith traditions, one tap</li>
@@ -753,10 +756,12 @@
     document.getElementById('nextBtn').disabled = single ? turned >= N - 1 : turned >= N;
     var ch = chapterAt(p);
     book.querySelectorAll('.tabs-index a').forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('data-go') === ch ? 'true' : 'false'); });
-    var film = document.getElementById('anoraFilm');
-    var filmPage = src.indexOf(film.closest('.page'));
-    var showing = single ? p === filmPage : (filmPage === turned * 2 - 1 || filmPage === turned * 2);
-    if (showing) { var pr = film.play(); if (pr && pr.catch) pr.catch(function () {}); } else film.pause();
+    document.querySelectorAll('video.film').forEach(function (film) {
+      var filmPage = src.indexOf(film.closest('.page'));
+      var showing = single ? p === filmPage : (filmPage === turned * 2 - 1 || filmPage === turned * 2);
+      if (showing) { var pr = film.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      else if (!film.paused) { film.pause(); film.muted = true; film.parentNode.querySelector('.film-sound').textContent = 'Tap for sound'; }
+    });
     var id = (src[p] && src[p].getAttribute('data-id')) || (ch || '');
     if (id && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
   }
@@ -878,8 +883,13 @@
   });
 
   /* ---------- the commercial's sound ---------- */
-  var film = document.getElementById('anoraFilm'), fs = document.getElementById('filmSound');
-  fs.addEventListener('click', function () { film.muted = !film.muted; fs.textContent = film.muted ? 'Tap for sound' : 'Sound off'; if (!film.muted) { film.currentTime = 0; film.play(); } });
+  document.querySelectorAll('.film-sound').forEach(function (fs) {
+    var film = fs.parentNode.querySelector('video.film');
+    fs.addEventListener('click', function () {
+      film.muted = !film.muted; fs.textContent = film.muted ? 'Tap for sound' : 'Sound off';
+      if (!film.muted) { film.currentTime = 0; film.play(); }
+    });
+  });
 
   /* ---------- 3D icons lean toward the pointer ---------- */
   if (!still && matchMedia('(hover: hover) and (pointer: fine)').matches) {
