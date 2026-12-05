@@ -195,9 +195,7 @@
               background-image: radial-gradient(circle at 25% 25%, rgba(217,180,106,.16) 1.5px, transparent 2px), radial-gradient(circle at 75% 75%, rgba(217,180,106,.16) 1.5px, transparent 2px);
               background-size: 2.2em 2.2em; }
   .endpaper::before { opacity: .3; mix-blend-mode: overlay; }
-  .endpaper .ex { border: 1px solid rgba(217,180,106,.5); padding: 2em 1.6em; margin: 0 1.5em; background: rgba(17,11,42,.6); }
-  .endpaper .ex b { display: block; font: 700 1.05em/1.2 var(--display); letter-spacing: .3em; color: var(--gold); margin-bottom: .8em; }
-  .endpaper .ex p { margin: 0 0 .5em; font-style: italic; }
+  .endpaper .ex { margin: 0 auto; max-width: 13em; font: italic 400 1.7em/1.45 var(--serif); color: #efe6ff; text-wrap: balance; }
 
   /* Contents */
   .toc ol { list-style: none; padding: 0; margin: 1.2em 0 0; counter-reset: ch; }
@@ -393,11 +391,7 @@
 
   <!-- 1 · Endpaper -->
   <section class="page endpaper" data-name="Endpaper">
-    <div class="ex">
-      <b>EX LIBRIS</b>
-      <p>This book belongs to whoever is curious enough to turn the page.</p>
-      <p>Drag a corner, tap the arrows, or use the keys on your keyboard.</p>
-    </div>
+    <p class="ex">This book belongs to whoever is curious enough to turn the page.</p>
   </section>
 
   <!-- 2 · Contents -->
