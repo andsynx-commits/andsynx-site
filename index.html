@@ -180,7 +180,10 @@
   .cover .top { padding-top: 3.4em; font: 700 .95em/1 var(--display); letter-spacing: .5em; color: var(--gold); }
   .cover .mid { display: flex; flex-direction: column; align-items: center; gap: 1.6em; }
   .cover .icons { display: flex; gap: 1.6em; perspective: 700px; }
-  .cover .icons .tile { width: 5em; }
+  .cover .icons .tile { width: 5em; display: block; cursor: pointer; }
+  .cover .icons .tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .gloss dt a { color: inherit; text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .gloss dt a:hover { text-decoration-style: solid; }
   .cover h1 { font: 800 2.35em/1.05 var(--display); margin: 0; padding: 0 1.4em; letter-spacing: -.01em;
               background: linear-gradient(180deg, #fff6dc, var(--gold) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .cover .sub { font-style: italic; color: #d8cdea; margin: 0; padding: 0 2.4em; }
@@ -388,9 +391,9 @@
     <div class="top">ANDSYNX</div>
     <div class="mid">
       <div class="icons">
-        <div class="tile anora" data-tilt><div class="plate-b"></div><img src="anora.png" alt=""><div class="shine"></div></div>
-        <div class="tile eden" data-tilt><div class="plate-b"></div><img src="eden.png" alt=""><div class="shine"></div></div>
-        <div class="tile ngn" data-tilt><div class="plate-b"></div><img src="ngn-tile.jpg" alt=""><span class="mark">NGN</span><div class="shine"></div></div>
+        <a class="tile anora" href="#anora" data-go="anora" aria-label="Go to ANORA" data-tilt><div class="plate-b"></div><img src="anora.png" alt=""><div class="shine"></div></a>
+        <a class="tile eden" href="#eden" data-go="eden" aria-label="Go to Eden" data-tilt><div class="plate-b"></div><img src="eden.png" alt=""><div class="shine"></div></a>
+        <a class="tile ngn" href="#ngn" data-go="ngn" aria-label="Go to NGN ESTATES" data-tilt><div class="plate-b"></div><img src="ngn-tile.jpg" alt=""><span class="mark">NGN</span><div class="shine"></div></a>
       </div>
       <h1>Things That Actually Listen</h1>
       <p class="sub">Two apps and one estate, from a small studio in New Jersey.</p>
@@ -609,12 +612,12 @@
     <div class="body">
       <h2>Glossary</h2>
       <dl>
-        <dt>ANORA</dt><dd>A Note Of Remembrance, Always. The diary that listens, remembers you and talks back.</dd>
-        <dt>Eden</dt><dd>The Bible app that talks back. Its motto: Ask and You Shall Receive.</dd>
-        <dt>NGN</dt><dd>No Genre Necessary. An estate for creators of every kind.</dd>
-        <dt>Jackson</dt><dd>NGN's own DJ and host. He greets you at the door and shows you around.</dd>
-        <dt>Eden Elite</dt><dd>Eden's plan for pastors, with a plan to grow your church.</dd>
-        <dt>Founding invite</dt><dd>ANORA is invite only right now. An invite is your way in.</dd>
+        <dt><a href="#anora" data-go="anora">ANORA</a></dt><dd>A Note Of Remembrance, Always. The diary that listens, remembers you and talks back.</dd>
+        <dt><a href="#eden" data-go="eden">Eden</a></dt><dd>The Bible app that talks back. Its motto: Ask and You Shall Receive.</dd>
+        <dt><a href="#ngn" data-go="ngn">NGN</a></dt><dd>No Genre Necessary. An estate for creators of every kind.</dd>
+        <dt><a href="#ngn" data-go="ngn">Jackson</a></dt><dd>NGN's own DJ and host. He greets you at the door and shows you around.</dd>
+        <dt><a href="#pricing" data-go="pricing">Eden Elite</a></dt><dd>Eden's plan for pastors, with a plan to grow your church.</dd>
+        <dt><a href="#pricing" data-go="pricing">Founding invite</a></dt><dd>ANORA is invite only right now. An invite is your way in.</dd>
       </dl>
       <div class="colophon">
         <p>&copy; 2026 ANDSYNX LLC, New Jersey, USA. Contact: <a href="mailto:hello@andsynx.com">hello@andsynx.com</a></p>
