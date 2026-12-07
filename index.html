@@ -1258,6 +1258,30 @@ revealPage(document.querySelector('.page.on'));
   requestAnimationFrame(tick);
   document.getElementById('openDoors').addEventListener('click', function () { fly.classList.add('opened'); });
 
+  // Keyz, 2026-12-07: "automatically go straight to the door without having the user do it" ("andsynx.com: whole way in"):
+  // on the NGN page the walk up plays by itself, the doors open by themselves and the PUSH IT button shows.
+  // Any scroll, swipe or key from the visitor hands the walk back to them.
+  var auto = 0, autoGo = 0, hand = { instant: 'instant' in document.documentElement.style };
+  function stopAuto() { if (auto) { cancelAnimationFrame(auto); auto = 0; } clearTimeout(autoGo); }
+  function walkUp() {
+    stopAuto();
+    if (document.body.dataset.page !== 'ngn' || fly.classList.contains('opened')) return;
+    var top = fly.getBoundingClientRect().top + scrollY, end = top + fly.offsetHeight - innerHeight + 2;
+    var from = scrollY, dist = end - from, ms = still ? 0 : Math.max(1500, 9000 * Math.max(0, dist) / Math.max(1, fly.offsetHeight - innerHeight)), t0 = 0;
+    function step(now) {
+      if (!t0) t0 = now;
+      var k = ms ? Math.min(1, (now - t0) / ms) : 1, e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      scrollTo({ top: from + dist * e, behavior: hand.instant ? 'instant' : 'auto' });
+      if (k < 1) { auto = requestAnimationFrame(step); return; }
+      auto = 0; fly.classList.add('opened');
+    }
+    auto = requestAnimationFrame(step);
+  }
+  function armWalk() { stopAuto(); if (document.body.dataset.page === 'ngn') autoGo = setTimeout(walkUp, still ? 300 : 1400); }  // a moment for the first frames to arrive
+  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, stopAuto, { passive: true }); });
+  addEventListener('hashchange', function () { setTimeout(armWalk, 0); });
+  armWalk();
+
 })();
 
 /* ---------- Eden: watch a debate round play out ---------- */
