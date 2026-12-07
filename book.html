@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ANDSYNX LLC · ANORA, Eden and NGN ESTATES</title>
+<meta name="description" content="ANDSYNX LLC makes ANORA, the diary that listens and remembers you, Eden, the Bible app that talks back, and NGN ESTATES, an estate for creators of every kind.">
+<link rel="icon" href="eden.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0b0818;
+    --paper: #f2efe9;
+    --paper-edge: #e2ddd3;
+    --ink: #1f1b29;
+    --ink-soft: #5b5566;
+    --violet: #6a3fe0; --violet-deep: #1a0f3d;
+    --green: #0b8a52;  --green-deep: #04241a;
+    --amber: #b5731c;
+    --gold: #d9b46a;
+    --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+    --serif: "Literata", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; color: #f3f0fa; font-family: var(--serif); background: var(--night); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid #8a6cff; outline-offset: 3px; border-radius: 4px; }
+
+  /* The desk the book lies on */
+  .desk { position: fixed; inset: 0; overflow: hidden;
+          background:
+            radial-gradient(70% 60% at 20% 0%, rgba(109,60,255,.32), transparent 70%),
+            radial-gradient(60% 60% at 100% 100%, rgba(15,158,92,.22), transparent 70%),
+            radial-gradient(120% 90% at 50% 50%, #151032, #07050f 80%); }
+  .desk::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+           background-image:
+             radial-gradient(1.4px 1.4px at 12% 22%, #fff9, transparent), radial-gradient(1px 1px at 28% 68%, #fff7, transparent),
+             radial-gradient(1.4px 1.4px at 44% 9%, #fff8, transparent),  radial-gradient(1px 1px at 63% 85%, #fff6, transparent),
+             radial-gradient(1.4px 1.4px at 82% 18%, #fff9, transparent), radial-gradient(1px 1px at 93% 58%, #fff7, transparent),
+             radial-gradient(1px 1px at 5% 80%, #fff6, transparent),      radial-gradient(1.2px 1.2px at 55% 48%, #fff5, transparent); }
+
+  .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; gap: 10px;
+            padding: 12px clamp(14px, 3vw, 32px); }
+  .topbar .brand { font: 800 14px/1 var(--display); letter-spacing: .12em; text-decoration: none; margin-right: auto; color: #fff; }
+  .chip { font: 500 14px/1 var(--serif); color: #e9e4f7; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16);
+          border-radius: 999px; padding: 9px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+  .chip:hover { background: rgba(255,255,255,.13); }
+  .chip svg { width: 16px; height: 16px; }
+
+  /* Book */
+  .stage { position: absolute; inset: 58px 0 64px; display: grid; place-items: center; perspective: 2600px; }
+  .book { position: relative; width: calc(var(--pw) * 2); height: var(--ph); transform-style: preserve-3d;
+          transition: transform .7s cubic-bezier(.3,.7,.2,1); }
+  .book.single { width: var(--pw); }
+  .book.closed-front { transform: translateX(calc(var(--pw) * -.5)); }
+  .book.closed-back  { transform: translateX(calc(var(--pw) * .5)); }
+  .book.single.closed-front, .book.single.closed-back { transform: none; }
+
+  /* Hard boards under the paper, and the page block's thickness */
+  .board { position: absolute; top: calc(var(--ph) * -.018); bottom: calc(var(--ph) * -.018); width: calc(var(--pw) * 1.02);
+           background: linear-gradient(135deg, #2a1d57, #150d33); border-radius: 4px 10px 10px 4px;
+           box-shadow: 0 50px 90px -30px rgba(0,0,0,.9), 0 20px 40px -20px rgba(0,0,0,.8); transition: opacity .4s; }
+  .board.r { left: 50%; }
+  .board.l { right: 50%; border-radius: 10px 4px 4px 10px; }
+  .book.single .board.r { left: 0; }
+  .book.single .board.l { display: none; }
+  .book.closed-front .board.l, .book.closed-back .board.r { opacity: 0; }
+  .block { position: absolute; top: 0; bottom: 0; width: var(--pw); pointer-events: none; }
+  .block.r { left: 50%; box-shadow: 1px 0 0 #d8d2c6, 2px 0 0 #ece8e0, 3px 0 0 #d6d0c3, 4px 0 0 #e9e4db, 5px 0 0 #d2ccbe, 6px 1px 0 #e6e1d7, 7px 1px 0 #cfc8ba; }
+  .block.l { right: 50%; box-shadow: -1px 0 0 #d8d2c6, -2px 0 0 #ece8e0, -3px 0 0 #d6d0c3, -4px 0 0 #e9e4db, -5px 0 0 #d2ccbe, -6px 1px 0 #e6e1d7, -7px 1px 0 #cfc8ba; }
+  .book.single .block.r { left: 0; }
+  .book.single .block.l { display: none; }
+  .book.closed-front .block.l, .book.closed-back .block.r { display: none; }
+
+  .leaf { position: absolute; top: 0; left: 50%; width: var(--pw); height: var(--ph); transform-origin: 0 50%;
+          transform: rotateY(calc(var(--r, 0) * 1deg)); transform-style: preserve-3d; }
+  .book.single .leaf { left: 0; }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+  .face.back { transform: rotateY(180deg); }
+  .face .light { position: absolute; inset: 0; pointer-events: none; opacity: var(--lit, 0); z-index: 5; }
+  .face.front .light { background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,.05) 40%, rgba(255,255,255,.12) 75%, rgba(0,0,0,.18)); }
+  .face.back .light  { background: linear-gradient(270deg, rgba(0,0,0,.28), rgba(0,0,0,.05) 40%, rgba(255,255,255,.12) 75%, rgba(0,0,0,.18)); }
+  .cast { position: absolute; top: 0; bottom: 0; width: var(--pw); pointer-events: none; opacity: 0; z-index: 900; }
+  .cast.r { left: 50%; background: linear-gradient(90deg, rgba(0,0,0,.35), transparent 70%); }
+  .cast.l { right: 50%; background: linear-gradient(270deg, rgba(0,0,0,.35), transparent 70%); }
+  .book.single .cast.r { left: 0; }
+
+  /* Paper */
+  .page { position: relative; width: 100%; height: 100%; color: var(--ink); background-color: var(--paper);
+          font-size: var(--fs, 16px); line-height: 1.55; display: flex; flex-direction: column;
+          padding: 2.6em 2.5em 2.2em 2.9em; }
+  .page::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .face.front .page::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 3.2em; pointer-events: none;
+          background: linear-gradient(90deg, rgba(60,45,20,.22), rgba(60,45,20,.06) 40%, transparent); }
+  .face.back .page::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 3.2em; pointer-events: none;
+          background: linear-gradient(270deg, rgba(60,45,20,.22), rgba(60,45,20,.06) 40%, transparent); }
+  .face.back .page { padding: 2.6em 2.9em 2.2em 2.5em; }
+  .book.single .face.front .page::after { width: 1.4em; }
+  .page .head, .page .folio { position: absolute; left: 2.9em; right: 2.5em; font-size: .68em; letter-spacing: .06em; color: var(--ink-soft); display: flex; justify-content: space-between; }
+  .face.back .page .head, .face.back .page .folio { left: 2.5em; right: 2.9em; }
+  .page .head { top: 1.3em; font-style: italic; }
+  .page .folio { bottom: 1.1em; justify-content: center; }
+  .page .body { position: relative; flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #cfc8ba transparent; padding-right: .2em; }
+
+  .page h2 { font: 700 1.9em/1.06 var(--display); letter-spacing: -.02em; margin: .2em 0 .55em; color: var(--ink); }
+  .page h3 { font: 700 .95em/1.3 var(--display); margin: 0 0 .4em; letter-spacing: .01em; }
+  .page p { margin: 0 0 .8em; hyphens: auto; }
+  .page .dropcap::first-letter { float: left; font: 700 3.3em/.8 var(--display); margin: .08em .1em 0 0; color: var(--accent); }
+  .page .kicker { font-style: italic; color: var(--ink-soft); margin: 0 0 .3em; }
+  .anora-p { --accent: var(--violet); }
+  .eden-p  { --accent: var(--green); }
+  .ngn-p   { --accent: var(--amber); }
+
+  /* Color plates (full-bleed printed pages) */
+  .plate { color: #f5f1ff; padding: 2.4em; justify-content: center; }
+  .plate::before { opacity: .18; mix-blend-mode: overlay; }
+  .plate.violet { background: radial-gradient(90% 70% at 30% 20%, #3d2394, var(--violet-deep) 75%); }
+  .plate.green  { background: radial-gradient(90% 70% at 70% 25%, #0e5a3a, var(--green-deep) 75%); }
+  .plate .head, .plate .folio { color: rgba(255,255,255,.6); }
+
+  /* 3D icon tile */
+  .tile { --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 30%; position: relative; width: 7.4em; aspect-ratio: 1; border-radius: 26%;
+          transform-style: preserve-3d; transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));
+          transition: transform .5s cubic-bezier(.2,.8,.2,1); flex: none; }
+  .tile.live { transition: transform .08s linear; }
+  .tile .plate-b { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(145deg, rgba(255,255,255,.2), rgba(255,255,255,.03));
+          border: 1px solid rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 1.6em 2.6em -.8em var(--shadow), 0 0 3em -.4em var(--halo); }
+  .tile img { position: absolute; inset: 9%; width: 82%; height: 82%; border-radius: 22%; transform: translateZ(40px); box-shadow: 0 1em 1.6em -.5em rgba(0,0,0,.7); }
+  .tile .shine { position: absolute; inset: 9%; border-radius: 22%; transform: translateZ(41px); pointer-events: none;
+          background: radial-gradient(circle at var(--gx) var(--gy), rgba(255,255,255,.38), transparent 45%); mix-blend-mode: soft-light; }
+  .tile.anora { --shadow: rgba(40,10,130,.85); --halo: rgba(150,110,255,.5); }
+  .tile.eden  { --shadow: rgba(0,70,40,.85);   --halo: rgba(70,230,150,.42); }
+  .tile.ngn   { --shadow: rgba(90,50,0,.85);   --halo: rgba(240,170,60,.42); }
+  .tile.ngn img { object-fit: cover; }
+  .tile .mark { position: absolute; left: 0; right: 0; bottom: 17%; transform: translateZ(42px); text-align: center; pointer-events: none;
+    font: 800 1.05em/1 var(--display); letter-spacing: .12em; color: #fff4dc; text-shadow: 0 .1em .5em rgba(0,0,0,.85); }
+
+  /* ANORA plate: commercial */
+  .reel { display: grid; grid-template-columns: auto 1fr; gap: 1.6em; align-items: center; }
+  .phone { position: relative; width: 14.5em; aspect-ratio: 9 / 16; border-radius: 1.6em; padding: .35em; background: #0c0818;
+           box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 2em 3em -1em rgba(0,0,0,.8), 0 0 4em -1em rgba(150,110,255,.55); }
+  .phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 1.3em; display: block; background: #000; }
+  .phone button, .screen button { position: absolute; left: 50%; bottom: .9em; transform: translateX(-50%); font: 500 .7em/1 var(--serif);
+           color: #fff; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: .6em 1em; cursor: pointer; white-space: nowrap; }
+  .plate .motto { font: 500 .78em/1.4 var(--display); letter-spacing: .08em; color: #cdbfff; margin: 1em 0 .2em; }
+  .plate .big { font: 800 2.5em/1 var(--display); letter-spacing: -.02em; margin: .25em 0 .3em; color: #fff; }
+  .plate ul { list-style: none; padding: 0; margin: 1em 0 0; font-size: .86em; }
+  .plate li { padding: .32em 0 .32em 1.2em; position: relative; border-top: 1px solid rgba(255,255,255,.12); }
+  .plate li::before { content: ""; position: absolute; left: 0; top: .9em; width: .5em; height: .5em; border-radius: 50%; background: var(--dot); box-shadow: 0 0 .6em var(--dot); }
+  .violet { --dot: #b69cff; } .green { --dot: #5cf0a0; }
+
+  /* Eden plate: a live debate card */
+  .screen { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 1.1em; border-radius: 1em; padding: .3em; background: #04120b;
+    border: 1px solid rgba(140,240,190,.25); box-shadow: 0 1.6em 2.6em -1em rgba(0,0,0,.8), 0 0 2.4em rgba(70,230,150,.18); }
+  .screen video { width: 100%; height: 100%; object-fit: cover; border-radius: .75em; display: block; background: #000; }
+  .debate { margin-top: 1.4em; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.14); border-radius: 1em; padding: 1em 1.1em; font-size: .84em; }
+  .debate .you { text-align: right; margin: 0 0 .6em; } .debate .you span { background: rgba(255,255,255,.12); padding: .45em .8em; border-radius: 1em 1em .2em 1em; display: inline-block; }
+  .debate .eden { margin: 0; } .debate .eden span { background: rgba(92,240,160,.14); border: 1px solid rgba(92,240,160,.35); padding: .55em .85em; border-radius: 1em 1em 1em .2em; display: inline-block; }
+  .debate small { display: block; margin-top: .35em; color: #8fe3b8; font-style: italic; }
+
+  /* NGN plate: the estate photograph */
+  .photo { padding: 0; color: #fff; background: #0a0f1c url("ngn-estate.jpg") 53% 60% / cover no-repeat; justify-content: flex-end; }
+  .photo::before { opacity: 0; }
+  .photo .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,18,.35), rgba(5,8,18,0) 30%, rgba(5,8,18,.15) 55%, rgba(5,8,18,.94)); }
+  .photo .glow { position: absolute; left: 50%; top: 56%; width: 46%; height: 22%; transform: translate(-50%,-50%);
+           background: radial-gradient(closest-side, rgba(255,183,94,.4), transparent); mix-blend-mode: screen; }
+  @media (prefers-reduced-motion: no-preference) { .photo .glow { animation: hearth 5s ease-in-out infinite; } @keyframes hearth { 50% { opacity: .5; } } }
+  .photo .cap { position: relative; padding: 0 2.4em 3.2em; }
+  .photo .cap h2 { color: #fff3e2; font-size: 2.6em; margin: 0; text-shadow: 0 0 1em rgba(255,183,94,.35); }
+  .photo .cap p { margin: .4em 0 0; font: 500 1em/1.3 var(--display); color: #ffb75e; }
+  .photo .folio { color: rgba(255,255,255,.6); }
+
+  /* Cover and endpapers */
+  .cover { padding: 0; color: #efe6c8; justify-content: space-between; text-align: center;
+           background: radial-gradient(120% 80% at 30% 10%, #3a2a78, #1b1240 60%, #110b2a); }
+  .cover::before { opacity: .35; mix-blend-mode: overlay; }
+  .cover .frame { position: absolute; inset: 1.4em; border: 1px solid rgba(217,180,106,.55); border-radius: 2px; pointer-events: none; }
+  .cover .frame::after { content: ""; position: absolute; inset: .45em; border: 1px solid rgba(217,180,106,.25); }
+  .cover .top { padding-top: 3.4em; font: 700 .95em/1 var(--display); letter-spacing: .5em; color: var(--gold); }
+  .cover .mid { display: flex; flex-direction: column; align-items: center; gap: 1.6em; }
+  .cover .icons { display: flex; gap: 1.6em; perspective: 700px; }
+  .cover .icons .tile { width: 5em; display: block; cursor: pointer; }
+  .cover .icons .tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .gloss dt a { color: inherit; text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .gloss dt a:hover { text-decoration-style: solid; }
+  .cover h1 { font: 800 2.35em/1.05 var(--display); margin: 0; padding: 0 1.4em; letter-spacing: -.01em;
+              background: linear-gradient(180deg, #fff6dc, var(--gold) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cover .sub { font-style: italic; color: #d8cdea; margin: 0; padding: 0 2.4em; }
+  .cover .open { margin: 0 auto 3.2em; font: 600 .9em/1 var(--serif); color: #1b1240; background: var(--gold); border: 0; border-radius: 999px; padding: .95em 1.6em; cursor: pointer;
+                 box-shadow: 0 .8em 1.6em -.6em rgba(217,180,106,.7); }
+  .backcover { padding: 3em; color: #efe6c8; justify-content: center; text-align: center; gap: 1em;
+               background: radial-gradient(120% 80% at 70% 10%, #3a2a78, #1b1240 60%, #110b2a); }
+  .backcover::before { opacity: .35; mix-blend-mode: overlay; }
+  .backcover p { margin: 0; } .backcover .gold { font: 700 1em/1 var(--display); letter-spacing: .4em; color: var(--gold); }
+  .backcover button { margin: 1.2em auto 0; }
+  .endpaper { background-color: #2a1d57; color: #e6dcff; text-align: center; justify-content: center; gap: .6em;
+              background-image: radial-gradient(circle at 25% 25%, rgba(217,180,106,.16) 1.5px, transparent 2px), radial-gradient(circle at 75% 75%, rgba(217,180,106,.16) 1.5px, transparent 2px);
+              background-size: 2.2em 2.2em; }
+  .endpaper::before { opacity: .3; mix-blend-mode: overlay; }
+  .endpaper .ex { margin: 0; font: italic 500 4.5em/1.32 var(--serif); color: #f3ecff; perspective: 600px; }
+  .endpaper .ex span { display: block; white-space: nowrap; transform-style: preserve-3d;
+    text-shadow: 0 .04em 0 #1a1038, 0 .1em .14em rgba(8,4,28,.75), 0 .3em .6em rgba(8,4,28,.5), 0 0 .5em rgba(170,140,255,.35);
+    animation: drift 7s ease-in-out calc(var(--i) * -.9s) infinite; }
+  .endpaper .ex span:nth-child(3n+2) { color: var(--gold); text-shadow: 0 .04em 0 #3a2608, 0 .1em .14em rgba(20,10,0,.7), 0 .3em .6em rgba(8,4,28,.5), 0 0 .6em rgba(240,190,90,.35); }
+  @keyframes drift {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-.6deg); }
+    50% { transform: translate3d(.06em, -.12em, 30px) rotate(.6deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .endpaper .ex span { animation: none; } }
+
+  /* Contents */
+  .toc ol { list-style: none; padding: 0; margin: 1.2em 0 0; counter-reset: ch; }
+  .toc li { counter-increment: ch; }
+  .toc a { display: grid; grid-template-columns: 2.2em 1fr auto; gap: .2em .6em; align-items: baseline; text-decoration: none; padding: .7em 0; border-bottom: 1px solid #ddd6c9; }
+  .toc a:hover .t { color: var(--violet); }
+  .toc .n { font: 700 .8em/1 var(--display); color: var(--ink-soft); }
+  .toc li:not(.plain) .n::before { content: counter(ch, upper-roman); }
+  .toc .t { font: 700 1.05em/1.2 var(--display); }
+  .toc .d { grid-column: 2; font-size: .82em; font-style: italic; color: var(--ink-soft); }
+  .toc .pg { grid-row: 1; grid-column: 3; font-variant-numeric: oldstyle-nums; color: var(--ink-soft); }
+  .toc .dots { display: none; }
+  .hint { margin-top: 1.2em; font-size: .78em; color: var(--ink-soft); font-style: italic; }
+
+  /* Lists, compare, buttons on paper */
+  .gifts { list-style: none; padding: 0; margin: .4em 0 1em; display: grid; grid-template-columns: 1fr 1fr; gap: .45em 1.2em; font-size: .86em; }
+  .gifts li { padding-left: 1.1em; position: relative; }
+  .gifts li::before { content: ""; position: absolute; left: 0; top: .6em; width: .45em; height: .45em; border-radius: 50%; background: var(--accent); }
+  .compare { border: 1px solid #d9d2c4; border-radius: .9em; padding: .9em 1em; margin: .3em 0 1em; background: rgba(255,255,255,.45); }
+  .compare h3 { font-size: .82em; }
+  .tabs { display: flex; flex-wrap: wrap; gap: .4em; margin: .5em 0 .7em; }
+  .tabs button { font: 500 .78em/1 var(--serif); color: var(--ink-soft); background: transparent; cursor: pointer;
+                 border: 1px solid #cfc7b8; border-radius: 999px; padding: .55em .85em; }
+  .tabs button[aria-selected="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .pane { display: grid; grid-template-columns: 1fr 1fr; gap: .6em; font-size: .82em; }
+  .pane[hidden] { display: none; }
+  .pane div { border-radius: .7em; padding: .65em .8em; }
+  .pane .them { background: rgba(0,0,0,.04); color: var(--ink-soft); }
+  .pane .us { background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+  .pane b { display: block; font-size: .92em; margin-bottom: .2em; color: var(--ink); }
+  .act { display: flex; flex-wrap: wrap; align-items: center; gap: .55em; margin-top: .2em; }
+  .cta { display: inline-flex; align-items: center; text-decoration: none; font: 600 .86em/1 var(--serif); color: #fff; background: var(--accent);
+         padding: .9em 1.25em; border-radius: 999px; box-shadow: 0 .6em 1.2em -.6em var(--accent); }
+  .cta:hover { filter: brightness(1.08); }
+  .fine { margin: .7em 0 0; font-size: .7em; color: var(--ink-soft); }
+  .store { display: inline-flex; align-items: center; gap: .45em; padding: .4em .8em .4em .6em; border-radius: .6em; background: #000; color: #fff;
+           border: 1px solid rgba(0,0,0,.2); opacity: .7; }
+  .store svg { width: 1.2em; height: 1.2em; }
+  .store span { display: flex; flex-direction: column; font: 600 .78em/1.05 var(--serif); }
+  .store small { font: 400 .72em/1.2 var(--serif); opacity: .85; }
+
+  /* NGN rooms */
+  .rooms { list-style: none; padding: 0; margin: .5em 0 .6em; display: flex; flex-wrap: wrap; gap: .35em; }
+  .rooms button { font: 500 .74em/1 var(--serif); color: #6b4510; background: rgba(181,115,28,.08); cursor: pointer;
+                  border: 1px solid rgba(181,115,28,.35); border-radius: 999px; padding: .55em .8em; }
+  .rooms button[aria-pressed="true"] { background: var(--amber); color: #fff; border-color: var(--amber); }
+  .peek { border-radius: .8em; padding: .7em .9em; margin-bottom: .9em; font-size: .82em; background: rgba(181,115,28,.08); border: 1px solid rgba(181,115,28,.3); min-height: 4.6em; }
+  .peek b { display: block; }
+
+  /* Pricing */
+  .plans { display: flex; flex-direction: column; gap: .7em; margin-top: .3em; }
+  .plan { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .1em 1em; padding: .8em 1em; border: 1px solid #d9d2c4; border-radius: .9em; background: rgba(255,255,255,.45); }
+  .plan.best { border-color: var(--accent); box-shadow: 0 .6em 1.4em -1em var(--accent); }
+  .plan h3 { margin: 0; font-size: .9em; }
+  .plan .badge { font: 600 .62em/1 var(--serif); color: #fff; background: var(--accent); padding: .35em .6em; border-radius: 999px; margin-left: .4em; vertical-align: middle; }
+  .plan .price { grid-column: 2; grid-row: 1 / span 2; text-align: right; font: 800 1.45em/1 var(--display); }
+  .plan .price small { display: block; font: 400 .42em/1.4 var(--serif); color: var(--ink-soft); }
+  .plan .what { margin: 0; font-size: .78em; color: var(--ink-soft); }
+  .plans-cta { margin-top: 1em; }
+  .chapter-mark { display: flex; align-items: center; gap: .6em; margin-bottom: .2em; }
+  .chapter-mark img { width: 2.1em; height: 2.1em; border-radius: .5em; }
+  .chapter-mark span { font: 700 .72em/1 var(--display); letter-spacing: .18em; color: var(--accent); }
+
+  /* Contact */
+  .contact form { display: grid; gap: .7em; margin-top: .4em; }
+  .contact label { display: flex; flex-direction: column; gap: .25em; font-size: .78em; color: var(--ink-soft); }
+  .contact input, .contact textarea { font: inherit; font-size: 1.1em; color: var(--ink); background: rgba(255,255,255,.6);
+           border: 0; border-bottom: 1px solid #bdb4a3; border-radius: 0; padding: .45em .1em; width: 100%; }
+  .contact textarea { min-height: 6.5em; resize: none; border: 1px solid #cfc7b8; border-radius: .5em; padding: .55em; }
+  .contact input:focus, .contact textarea:focus { outline: none; border-color: var(--violet); }
+  .contact button { justify-self: start; font: 600 .86em/1 var(--serif); color: #fff; background: var(--violet); border: 0; padding: .85em 1.3em; border-radius: 999px; cursor: pointer; }
+  .contact .note { margin: 0; font-size: .7em; color: var(--ink-soft); }
+
+  /* Glossary */
+  .gloss dl { margin: .6em 0 0; font-size: .84em; }
+  .gloss dt { font: 700 .86em/1.3 var(--display); margin-top: .7em; }
+  .gloss dd { margin: .15em 0 0; color: #3c3646; }
+  .colophon { margin-top: 1.2em; padding-top: .8em; border-top: 1px solid #ddd6c9; font-size: .68em; color: var(--ink-soft); }
+
+  /* Index tabs on the fore-edge */
+  .tabs-index { position: absolute; top: 10%; left: calc(100% + 2px); display: flex; flex-direction: column; gap: .5em; z-index: 950; transform: translateZ(1px); }
+  .tabs-index a { display: block; writing-mode: vertical-rl; text-decoration: none; font: 600 12px/1 var(--display); letter-spacing: .08em; color: #fff;
+                  padding: 14px 7px 14px 8px; border-radius: 0 8px 8px 0; background: var(--c); box-shadow: 2px 3px 8px rgba(0,0,0,.35); transition: transform .2s; }
+  .tabs-index a:hover { transform: translateX(3px); }
+  .tabs-index a[aria-current="true"] { transform: translateX(5px); filter: brightness(1.15); }
+  .book.closed-front .tabs-index, .book.closed-back .tabs-index, .book.single .tabs-index { display: none; }
+
+  /* Controls under the book */
+  .turner { position: fixed; left: 0; right: 0; bottom: 10px; z-index: 30; display: flex; justify-content: center; align-items: center; gap: 12px; }
+  .turner .where { min-width: 9em; text-align: center; font: 400 14px/1 var(--serif); font-style: italic; color: #cfc6e6; }
+  .turner button { width: 44px; height: 44px; border-radius: 50%; font-size: 20px; padding: 0; justify-content: center; }
+  .turner button:disabled { opacity: .3; cursor: default; }
+
+  /* Contents drawer for phones */
+  .toc-pop { position: fixed; inset: auto 12px 66px 12px; z-index: 40; background: #1b1338; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; padding: 10px; display: none; }
+  .toc-pop.open { display: grid; }
+  .toc-pop a { padding: 12px 14px; text-decoration: none; border-radius: 10px; font: 600 15px/1 var(--display); }
+  .toc-pop a:hover { background: rgba(255,255,255,.08); }
+
+  /* Without the script, the pages simply read top to bottom */
+  html:not(.js) #pages { display: block; max-width: 640px; margin: 0 auto; padding: 70px 12px; }
+  html:not(.js) #pages > .page { height: auto; min-height: 0; margin-bottom: 16px; --fs: 17px; }
+  html:not(.js) .desk, html:not(.js) .turner { display: none; }
+  html.js #pages { display: none; }
+  /* Phones: one page at a time, plates stack and scroll inside the page */
+  .book.single .plate { justify-content: flex-start; overflow-y: auto; padding-top: 3.2em; }
+  .book.single .reel { grid-template-columns: 1fr; justify-items: center; text-align: left; gap: 1.2em; }
+  .book.single .reel > div:last-child { width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 0 1em; align-items: center; }
+  .book.single .reel > div:last-child ul { grid-column: 1 / -1; }
+  .book.single .reel .tile { width: 5em; }
+  .book.single .phone { width: 12.6em; }
+  .book.single .reel li:nth-child(n+5) { display: none; }
+  .book.single .pane { grid-template-columns: 1fr; }
+  .book.single .gifts { grid-template-columns: 1fr; }
+  @media (prefers-reduced-motion: reduce) { .book { transition: none; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path fill="#00d7fe" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/>
+      <path fill="#ffce00" d="m16.8 8.6 3.4 1.9c1.1.6 1.1 2.4 0 3l-3.4 1.9L13.4 12z"/>
+      <path fill="#ff3a44" d="M3.6 22.2 13.4 12l3.4 3.4-11.5 6.6c-.6.4-1.2.4-1.7.2z"/>
+      <path fill="#00f076" d="M3.6 1.8c.5-.2 1.1-.2 1.7.2l11.5 6.6-3.4 3.4z"/>
+    </symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24">
+      <path fill="#fff" d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="desk" aria-hidden="false">
+  <header class="topbar">
+    <a class="brand" href="#cover" data-go="0">ANDSYNX</a>
+    <button class="chip" id="tocBtn" type="button" aria-expanded="false" aria-controls="tocPop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Contents</button>
+    <button class="chip" id="soundBtn" type="button" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Sound on</span></button>
+  </header>
+
+  <div class="stage">
+    <div class="book closed-front" id="book" role="region" aria-roledescription="book" aria-label="The ANDSYNX book">
+      <div class="board l"></div><div class="board r"></div>
+      <div class="block l"></div><div class="block r"></div>
+      <div class="cast l"></div><div class="cast r"></div>
+      <nav class="tabs-index" aria-label="Chapters">
+        <a href="#anora" data-go="anora" style="--c:#6a3fe0">ANORA</a>
+        <a href="#eden" data-go="eden" style="--c:#0b8a52">EDEN</a>
+        <a href="#ngn" data-go="ngn" style="--c:#b5731c">NGN</a>
+        <a href="#pricing" data-go="pricing" style="--c:#4a4458">PRICING</a>
+        <a href="#contact" data-go="contact" style="--c:#2a1d57">CONTACT</a>
+      </nav>
+    </div>
+  </div>
+
+  <nav class="turner" aria-label="Turn pages">
+    <button class="chip" id="prevBtn" type="button" aria-label="Previous page">&#8249;</button>
+    <span class="where" id="where" aria-live="polite">Cover</span>
+    <button class="chip" id="nextBtn" type="button" aria-label="Next page">&#8250;</button>
+  </nav>
+  <div class="toc-pop" id="tocPop">
+    <a href="#contents" data-go="contents">Contents</a>
+    <a href="#anora" data-go="anora">I · ANORA</a>
+    <a href="#eden" data-go="eden">II · Eden</a>
+    <a href="#ngn" data-go="ngn">III · NGN ESTATES</a>
+    <a href="#pricing" data-go="pricing">IV · Pricing</a>
+    <a href="#contact" data-go="contact">V · Contact</a>
+    <a href="#glossary" data-go="glossary">Glossary</a>
+  </div>
+</div>
+
+<!-- The pages, in reading order. The script binds them into the book. -->
+<div id="pages">
+
+  <!-- 0 · Front cover -->
+  <section class="page cover" data-id="cover" data-name="Cover">
+    <div class="frame"></div>
+    <div class="top">ANDSYNX</div>
+    <div class="mid">
+      <div class="icons">
+        <a class="tile anora" href="#anora" data-go="anora" aria-label="Go to ANORA" data-tilt><div class="plate-b"></div><img src="anora.png" alt=""><div class="shine"></div></a>
+        <a class="tile eden" href="#eden" data-go="eden" aria-label="Go to Eden" data-tilt><div class="plate-b"></div><img src="eden.png" alt=""><div class="shine"></div></a>
+        <a class="tile ngn" href="#ngn" data-go="ngn" aria-label="Go to NGN ESTATES" data-tilt><div class="plate-b"></div><img src="ngn-tile.jpg" alt=""><span class="mark">NGN</span><div class="shine"></div></a>
+      </div>
+      <h1>Things That Actually Listen</h1>
+      <p class="sub">Two apps and one estate, from a small studio in New Jersey.</p>
+    </div>
+    <button class="open" type="button" data-next>Open the book</button>
+  </section>
+
+  <!-- 1 · Endpaper -->
+  <section class="page endpaper" data-name="Endpaper">
+    <p class="ex" aria-label="This book belongs to whoever is curious enough to turn the page."><span style="--i:0">This book</span><span style="--i:1">belongs</span><span style="--i:2">to whoever</span><span style="--i:3">is curious</span><span style="--i:4">enough</span><span style="--i:5">to turn</span><span style="--i:6">the page.</span></p>
+  </section>
+
+  <!-- 2 · Contents -->
+  <section class="page toc" data-id="contents" data-name="Contents" data-head="Contents|">
+    <div class="body">
+      <p class="kicker">Inside this book</p>
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#anora" data-go="anora"><span class="n"></span><span class="t">ANORA</span><span class="pg">3</span><span class="d">The diary that remembers you</span></a></li>
+        <li><a href="#eden" data-go="eden"><span class="n"></span><span class="t">Eden</span><span class="pg">5</span><span class="d">The Bible app that talks back</span></a></li>
+        <li><a href="#ngn" data-go="ngn"><span class="n"></span><span class="t">NGN ESTATES</span><span class="pg">7</span><span class="d">An estate for creators of every kind</span></a></li>
+        <li><a href="#pricing" data-go="pricing"><span class="n"></span><span class="t">Pricing</span><span class="pg">9</span><span class="d">Every paid plan starts with a free trial</span></a></li>
+        <li><a href="#contact" data-go="contact"><span class="n"></span><span class="t">Contact</span><span class="pg">11</span><span class="d">Write to us</span></a></li>
+        <li class="plain"><a href="#glossary" data-go="glossary"><span class="n">&#8212;</span><span class="t">Glossary</span><span class="pg">12</span><span class="d">The words you'll meet in here</span></a></li>
+      </ol>
+      <p class="hint">Tap a chapter to turn straight to it.</p>
+    </div>
+  </section>
+
+  <!-- 3 · ANORA plate with the commercial -->
+  <section class="page plate violet anora-p" data-id="anora" data-name="I · ANORA" data-head="ANORA|Chapter I">
+    <div class="reel">
+      <div class="phone">
+        <video class="film" src="anora-songwriting.mp4" poster="anora-songwriting.jpg" muted loop playsinline preload="metadata" aria-label="ANORA songwriting promo: hum it, sing it, and ANORA turns your ideas into lyrics."></video>
+        <button type="button" class="film-sound">Tap for sound</button>
+      </div>
+      <div>
+        <div class="tile anora" data-tilt><div class="plate-b"></div><img src="anora.png" alt="ANORA icon"><div class="shine"></div></div>
+        <p class="motto">A NOTE OF REMEMBRANCE, ALWAYS</p>
+        <ul>
+          <li>Talks with you out loud</li>
+          <li>Remembers your people and moments</li>
+          <li>Your songs and photos on your memories</li>
+          <li>Dreams about you while you're away</li>
+          <li>One gentle reminder, never a nag</li>
+          <li>No ads, nothing sold</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · ANORA story -->
+  <section class="page anora-p" data-name="I · ANORA" data-head="Chapter I|ANORA">
+    <div class="body">
+      <h2>You hold everyone's day. ANORA holds yours.</h2>
+      <p class="dropcap">Most journals are a box you drop words into. ANORA writes back. Tell her about your day in a sentence or out loud, and she answers in a warm voice, like a friend who was really paying attention. She remembers the people, plans and moments you share, and brings them back right when they matter.</p>
+      <p>Mention a song and she plays it, then brings it back with the memory it belongs to. While you're away, she dreams about you. No streaks, no guilt, and you can see, correct or delete anything she remembers.</p>
+      <div class="compare">
+        <h3>How ANORA compares</h3>
+        <div class="tabs" role="tablist" aria-label="Compare ANORA with">
+          <button role="tab" aria-selected="true" aria-controls="a1" id="a1t">Journaling apps</button>
+          <button role="tab" aria-selected="false" aria-controls="a2" id="a2t" tabindex="-1">AI journals</button>
+          <button role="tab" aria-selected="false" aria-controls="a3" id="a3t" tabindex="-1">AI companions</button>
+        </div>
+        <div class="pane" role="tabpanel" id="a1" aria-labelledby="a1t">
+          <div class="them"><b>Journaling apps</b>Keep what you write. You search it later yourself.</div>
+          <div class="us"><b>ANORA</b>Answers every page, talks out loud, and brings your memories back to you.</div>
+        </div>
+        <div class="pane" role="tabpanel" id="a2" aria-labelledby="a2t" hidden>
+          <div class="them"><b>AI journals</b>Smart reflections on what you wrote.</div>
+          <div class="us"><b>ANORA</b>A full voice conversation, plus your songs, photos, calendar and dreams about you.</div>
+        </div>
+        <div class="pane" role="tabpanel" id="a3" aria-labelledby="a3t" hidden>
+          <div class="them"><b>AI companions</b>Someone to chat with, and that's the whole product.</div>
+          <div class="us"><b>ANORA</b>A companion built around your real life, your people and your songs.</div>
+        </div>
+      </div>
+      <div class="act">
+        <a class="cta" href="https://anora-7sak.onrender.com">Get your ANORA invite</a>
+        <span class="store" title="ANORA is available on Google Play"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Available on</small>Google Play</span></span>
+        <span class="store" title="ANORA is available on the App Store"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Available on the</small>App Store</span></span>
+      </div>
+      <p class="fine">Invite only, ages 18 and up. ANORA is an AI: she can make mistakes, and she isn't a doctor or a therapist.</p>
+    </div>
+  </section>
+
+  <!-- 5 · Eden plate -->
+  <section class="page plate green eden-p" data-id="eden" data-name="II · Eden" data-head="Eden|Chapter II">
+    <div class="tile eden" data-tilt><div class="plate-b"></div><img src="eden.png" alt="Eden icon"><div class="shine"></div></div>
+    <p class="motto" style="color:#a8f0c9">ASK AND YOU SHALL RECEIVE</p>
+    <p class="big">Go ahead. Argue with Eden.</p>
+    <div class="screen">
+      <video class="film" src="eden-promo.mp4" poster="eden-promo.jpg" muted loop playsinline preload="metadata" aria-label="Eden promo: real back-and-forth, every tradition's eyes, zero made-up quotes."></video>
+      <button type="button" class="film-sound">Tap for sound</button>
+    </div>
+    <ul>
+      <li>16 faith traditions, one tap</li>
+      <li>Sources on every claim, checked against the real text</li>
+      <li>Talk out loud and hear Eden answer</li>
+    </ul>
+  </section>
+
+  <!-- 6 · Eden story -->
+  <section class="page eden-p" data-name="II · Eden" data-head="Chapter II|Eden">
+    <div class="body">
+      <h2>Other Bible apps let you read. Eden lets you dig in.</h2>
+      <p class="dropcap">Ask the question you were never brave enough to ask in church, then push back on the answer. Eden comes back with Scripture, scholars and history, then asks the best question of all: why do you believe what you believe?</p>
+      <p>See any passage through 16 traditions, each told the way its own people tell it. Eden explains every faith fairly and never tells you which one is true. Pastors can write sermons and preach right from their phone.</p>
+      <div class="compare">
+        <h3>How Eden compares</h3>
+        <div class="tabs" role="tablist" aria-label="Compare Eden with">
+          <button role="tab" aria-selected="true" aria-controls="e1" id="e1t">Reading apps</button>
+          <button role="tab" aria-selected="false" aria-controls="e2" id="e2t" tabindex="-1">Study software</button>
+          <button role="tab" aria-selected="false" aria-controls="e3" id="e3t" tabindex="-1">AI chatbots</button>
+        </div>
+        <div class="pane" role="tabpanel" id="e1" aria-labelledby="e1t">
+          <div class="them"><b>YouVersion, Bible Gateway</b>Great for reading plans and translations.</div>
+          <div class="us"><b>Eden</b>Talks it through with you verse by verse, and debates you.</div>
+        </div>
+        <div class="pane" role="tabpanel" id="e2" aria-labelledby="e2t" hidden>
+          <div class="them"><b>Logos, Accordance</b>Powerful, but costly and slow to learn.</div>
+          <div class="us"><b>Eden</b>You just ask. The depth comes to you, with sources you can tap.</div>
+        </div>
+        <div class="pane" role="tabpanel" id="e3" aria-labelledby="e3t" hidden>
+          <div class="them"><b>General AI chatbots</b>Fast, but they can invent a verse.</div>
+          <div class="us"><b>Eden</b>Checks every quote against the real text.</div>
+        </div>
+      </div>
+      <div class="act">
+        <a class="cta" href="https://argue-with-eden.onrender.com">Ask Eden something hard</a>
+        <span class="store" title="Eden is available on Google Play"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Available on</small>Google Play</span></span>
+        <span class="store" title="Eden is available on the App Store"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Available on the</small>App Store</span></span>
+      </div>
+      <p class="fine">A few free questions every day, no sign-in needed. Crisis care is always free.</p>
+    </div>
+  </section>
+
+  <!-- 7 · NGN photograph -->
+  <section class="page photo ngn-p" data-id="ngn" data-name="III · NGN ESTATES" data-head="NGN ESTATES|Chapter III" role="img" aria-label="The NGN estate at dusk: a stone and glass house glowing from inside, in a forest below snowy mountains">
+    <div class="veil"></div><div class="glow"></div>
+    <div class="cap"><h2>NGN ESTATES</h2><p>No Genre Necessary.</p></div>
+  </section>
+
+  <!-- 8 · NGN story -->
+  <section class="page ngn-p" data-name="III · NGN ESTATES" data-head="Chapter III|NGN ESTATES">
+    <div class="body">
+      <h2>The lights are on. The doors are open.</h2>
+      <p class="dropcap">And nobody is going to ask you what box you fit in. NGN is an estate for creators of every kind: musicians, chefs, designers, preachers, writers, filmmakers. Behind every door is a room made for the work, and Jackson, the estate's own DJ and host, greets you by voice and shows you around.</p>
+      <p>Today you walk it in your browser. Next, you step inside with virtual and augmented reality, as it grows into a world built on top of ours. The ones who walk in now get to say they were here first.</p>
+      <h3>Pick a door</h3>
+      <ul class="rooms" aria-label="Rooms at NGN">
+        <li><button type="button" aria-pressed="true" data-room="The Great Room|Where the night starts. Jackson spins the music, the big screen plays the news, and after 11 the party lights come on.">Great Room</button></li>
+        <li><button type="button" aria-pressed="false" data-room="Studio One|A real control room and vocal booth. Record your voice from any device, then add echo, reverb and pitch fixes.">Studio One</button></li>
+        <li><button type="button" aria-pressed="false" data-room="The DJ booth|Two decks, Apple Music, and Jackson's blends. Take over the night.">DJ booth</button></li>
+        <li><button type="button" aria-pressed="false" data-room="The Sanctuary|Pews, a pulpit and big screens with gospel concerts and sermons. Come as you are.">Sanctuary</button></li>
+        <li><button type="button" aria-pressed="false" data-room="The Library|More than a thousand books, a reading room, and a shelf for independent authors.">Library</button></li>
+        <li><button type="button" aria-pressed="false" data-room="Artist rooms|Every NGN artist gets a room of their own: their music, videos, photos and what they're dropping next.">Artist rooms</button></li>
+        <li><button type="button" aria-pressed="false" data-room="Hall of Fame|Gold on the walls for the work that changed everything.">Hall of Fame</button></li>
+        <li><button type="button" aria-pressed="false" data-room="Merch Salon|A showroom for what creators make.">Merch Salon</button></li>
+      </ul>
+      <div class="peek" aria-live="polite"><b>The Great Room</b><span>Where the night starts. Jackson spins the music, the big screen plays the news, and after 11 the party lights come on.</span></div>
+      <div class="act"><a class="cta" href="https://ngn-mockup.onrender.com">Step inside NGN</a></div>
+      <p class="fine">Opens in your browser. Nothing to install.</p>
+    </div>
+  </section>
+
+  <!-- 9 · Pricing: ANORA -->
+  <section class="page anora-p" data-id="pricing" data-name="IV · Pricing" data-head="Pricing|Chapter IV">
+    <div class="body">
+      <p class="kicker">Every paid plan starts with a 3-day free trial.</p>
+      <h2>Pricing</h2>
+      <div class="chapter-mark"><img src="anora.png" alt=""><span>ANORA</span></div>
+      <div class="plans">
+        <div class="plan"><h3>Free</h3><p class="what">Writing only.</p><p class="price">$0</p></div>
+        <div class="plan best"><h3>ANORA+ <span class="badge">Recommended</span></h3><p class="what">Everything ANORA does.</p><p class="price">$14.99<small>a month, or $119.99 a year</small></p></div>
+        <div class="plan"><h3>Premier</h3><p class="what">Her deepest model, for your hardest moments.</p><p class="price">$24.99<small>a month, or $199.99 a year</small></p></div>
+      </div>
+      <div class="act plans-cta"><a class="cta" href="https://anora-7sak.onrender.com">Get an invite</a></div>
+      <p class="fine">ANORA is invite only. You need an invite for any plan, free or paid.</p>
+    </div>
+  </section>
+
+  <!-- 10 · Pricing: Eden -->
+  <section class="page eden-p" data-name="IV · Pricing" data-head="Chapter IV|Pricing">
+    <div class="body">
+      <p class="kicker">&nbsp;</p>
+      <h2>&nbsp;</h2>
+      <div class="chapter-mark"><img src="eden.png" alt=""><span>EDEN</span></div>
+      <div class="plans">
+        <div class="plan"><h3>Free</h3><p class="what">3 questions a day. No sign-in.</p><p class="price">$0</p></div>
+        <div class="plan best"><h3>Eden Plus <span class="badge">Recommended</span></h3><p class="what">Unlimited questions, Eden's voice and live talk.</p><p class="price">$12.99<small>a month, or $99.99 a year</small></p></div>
+        <div class="plan"><h3>Eden Elite</h3><p class="what">Everything in Plus, and a plan to grow your church.</p><p class="price">$29.99<small>a month, or $249.99 a year</small></p></div>
+      </div>
+      <div class="act plans-cta"><a class="cta" href="https://argue-with-eden.onrender.com">Try Eden</a></div>
+      <p class="fine">Eden's paid plans start with a 3-day free trial.</p>
+    </div>
+  </section>
+
+  <!-- 11 · Contact -->
+  <section class="page contact anora-p" data-id="contact" data-name="V · Contact" data-head="Contact|Chapter V">
+    <div class="body">
+      <h2>Write to us.</h2>
+      <p>Questions about ANORA, Eden, NGN or ANDSYNX? We read every one.</p>
+      <form id="contact-form" action="mailto:hello@andsynx.com" method="post" enctype="text/plain">
+        <label>Name <input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Email <input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+        <label>Message <textarea name="message" maxlength="4000" required></textarea></label>
+        <button type="submit">Open in my email app</button>
+        <p class="note">This opens your own email app with the message ready to send to <a href="mailto:hello@andsynx.com">hello@andsynx.com</a>. Nothing is sent until you press send there.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 12 · Glossary and colophon -->
+  <section class="page gloss" data-id="glossary" data-name="Glossary" data-head="Glossary|">
+    <div class="body">
+      <h2>Glossary</h2>
+      <dl>
+        <dt><a href="#anora" data-go="anora">ANORA</a></dt><dd>A Note Of Remembrance, Always. The diary that listens, remembers you and talks back.</dd>
+        <dt><a href="#eden" data-go="eden">Eden</a></dt><dd>The Bible app that talks back. Its motto: Ask and You Shall Receive.</dd>
+        <dt><a href="#ngn" data-go="ngn">NGN</a></dt><dd>No Genre Necessary. An estate for creators of every kind.</dd>
+        <dt><a href="#ngn" data-go="ngn">Jackson</a></dt><dd>NGN's own DJ and host. He greets you at the door and shows you around.</dd>
+        <dt><a href="#pricing" data-go="pricing">Eden Elite</a></dt><dd>Eden's plan for pastors, with a plan to grow your church.</dd>
+        <dt><a href="#pricing" data-go="pricing">Founding invite</a></dt><dd>ANORA is invite only right now. An invite is your way in.</dd>
+      </dl>
+      <div class="colophon">
+        <p>&copy; 2026 ANDSYNX LLC, New Jersey, USA. Contact: <a href="mailto:hello@andsynx.com">hello@andsynx.com</a></p>
+        <p>Google Play is a trademark of Google LLC. App Store is a service mark of Apple Inc.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · Back cover -->
+  <section class="page backcover" data-name="Back cover">
+    <p class="gold">ANDSYNX</p>
+    <p>Thank you for reading.</p>
+    <p style="font-style:italic;opacity:.8">ANORA · Eden · NGN ESTATES</p>
+    <button class="open" type="button" data-go="contents">Back to the contents</button>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var book = document.getElementById('book');
+  var src = Array.prototype.slice.call(document.querySelectorAll('#pages > .page'));
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var single = false, leaves = [], turned = 0, busy = false, N = 0;
+
+  /* ---------- page-turn sound, made in the browser ---------- */
+  var actx = null, soundOn = localStorage.getItem('andsynx-sound') !== 'off';
+  function rustle(soft) {
+    if (!soundOn) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      var dur = soft ? .28 : .55, sr = actx.sampleRate, len = Math.floor(sr * dur);
+      var buf = actx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) {
+        var t = i / len;
+        var env = Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.15)), 1.6) * (0.55 + 0.45 * Math.sin(t * 38 + Math.sin(t * 11) * 3));
+        d[i] = (Math.random() * 2 - 1) * env * (t < .82 ? 1 : (1 - t) * 5.5);
+      }
+      var s = actx.createBufferSource(); s.buffer = buf;
+      var bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = .7;
+      bp.frequency.setValueAtTime(1400, actx.currentTime);
+      bp.frequency.linearRampToValueAtTime(4200, actx.currentTime + dur * .7);
+      var hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 500;
+      var g = actx.createGain(); g.gain.value = soft ? .16 : .3;
+      s.connect(bp); bp.connect(hp); hp.connect(g); g.connect(actx.destination); s.start();
+      // the soft thump as the page lands
+      var o = actx.createOscillator(), og = actx.createGain(); o.frequency.value = 90; o.type = 'sine';
+      og.gain.setValueAtTime(0, actx.currentTime + dur * .85);
+      og.gain.linearRampToValueAtTime(soft ? .05 : .09, actx.currentTime + dur * .88);
+      og.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + dur + .12);
+      o.connect(og); og.connect(actx.destination); o.start(actx.currentTime + dur * .84); o.stop(actx.currentTime + dur + .15);
+    } catch (e) {}
+  }
+  var soundBtn = document.getElementById('soundBtn');
+  function paintSound() {
+    soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    soundBtn.querySelector('span').textContent = soundOn ? 'Sound on' : 'Sound off';
+    document.getElementById('waves').style.display = soundOn ? '' : 'none';
+  }
+  soundBtn.addEventListener('click', function () { soundOn = !soundOn; localStorage.setItem('andsynx-sound', soundOn ? 'on' : 'off'); paintSound(); if (soundOn) rustle(true); });
+  paintSound();
+
+  /* ---------- size the book to the window ---------- */
+  function measure() {
+    var W = innerWidth, H = innerHeight;
+    single = W < 900 || W / H < 1.05;
+    var availH = H - 58 - 64, pw, ph;
+    if (single) { pw = Math.min(W - 24, availH * 0.68); ph = Math.min(availH, pw / 0.62); pw = Math.min(pw, ph * 0.72); }
+    else { pw = Math.min((W - 140) / 2, availH * 0.74); ph = pw / 0.74; }
+    book.style.setProperty('--pw', Math.round(pw) + 'px');
+    book.style.setProperty('--ph', Math.round(ph) + 'px');
+    book.style.setProperty('--fs', (single ? Math.min(pw / 25, ph / 50) : Math.min(pw / 35, ph / 50)).toFixed(2) + 'px');
+    book.classList.toggle('single', single);
+  }
+
+  /* ---------- bind the pages into leaves ---------- */
+  function blankBack() { var p = document.createElement('section'); p.className = 'page'; p.setAttribute('aria-hidden', 'true'); return p; }
+  function decorate(p, idx) {
+    if (p.dataset.done) return; p.dataset.done = '1';
+    var h = p.getAttribute('data-head');
+    if (h) { var parts = h.split('|'); var el = document.createElement('div'); el.className = 'head';
+      el.innerHTML = '<span></span><span></span>'; el.children[0].textContent = parts[0]; el.children[1].textContent = parts[1] || ''; p.prepend(el); }
+    if (idx > 1 && !p.classList.contains('backcover')) { var f = document.createElement('div'); f.className = 'folio'; f.textContent = String(idx); p.append(f); }
+  }
+  function bind() {
+    var keep = currentPageIndex();
+    leaves.forEach(function (l) { l.remove(); }); leaves = [];
+    src.forEach(function (p, i) { decorate(p, i); });
+    var pairs = [];
+    if (single) { src.forEach(function (p) { pairs.push([p, blankBack()]); }); }
+    else { for (var i = 0; i < src.length; i += 2) pairs.push([src[i], src[i + 1] || blankBack()]); }
+    N = pairs.length;
+    pairs.forEach(function (pr, k) {
+      var leaf = document.createElement('div'); leaf.className = 'leaf';
+      var f = document.createElement('div'); f.className = 'face front'; f.appendChild(pr[0]); f.insertAdjacentHTML('beforeend', '<div class="light"></div>');
+      var b = document.createElement('div'); b.className = 'face back'; b.appendChild(pr[1]); b.insertAdjacentHTML('beforeend', '<div class="light"></div>');
+      leaf.appendChild(f); leaf.appendChild(b); leaf._k = k;
+      book.insertBefore(leaf, book.querySelector('.tabs-index'));
+      leaves.push(leaf);
+    });
+    turned = leafForPage(keep);
+    leaves.forEach(function (l, k) { setAngle(l, k < turned ? -180 : 0); });
+    settle();
+  }
+  function leafForPage(i) { return single ? Math.min(i, N - 1) : Math.ceil(i / 2); }
+  function currentPageIndex() { if (!leaves.length) return 0; return single ? turned : Math.max(0, turned * 2 - 1); }
+
+  function setAngle(l, a) {
+    l._a = a; l.style.setProperty('--r', a);
+    var t = Math.sin(Math.abs(a) * Math.PI / 180);
+    l.querySelectorAll('.light').forEach(function (x) { x.style.setProperty('--lit', (t * .9).toFixed(3)); });
+  }
+  function settle() {
+    leaves.forEach(function (l, k) {
+      var done = k < turned;
+      l.style.zIndex = done ? (k + 1) : (N - k);
+      var vis = single ? k === turned : (k === turned || k === turned - 1);
+      l.style.visibility = (single && done) ? 'hidden' : '';
+      l.querySelectorAll('.face').forEach(function (f) { f.inert = !vis; f.setAttribute('aria-hidden', vis ? 'false' : 'true'); });
+      if (!single) {
+        l.querySelector('.face.front').inert = !(k === turned);
+        l.querySelector('.face.back').inert = !(k === turned - 1);
+      }
+    });
+    book.classList.toggle('closed-front', turned === 0 && !single);
+    book.classList.toggle('closed-back', turned === N && !single);
+    book.querySelectorAll('.cast').forEach(function (c) { c.style.opacity = 0; });
+    var p = currentPageIndex(), name = (src[p] && src[p].getAttribute('data-name')) || '';
+    if (!single && turned > 0 && turned < N) { var r = src[turned * 2]; if (r && r.getAttribute('data-name') !== name) name = name + ' / ' + r.getAttribute('data-name'); }
+    document.getElementById('where').textContent = name;
+    document.getElementById('prevBtn').disabled = turned === 0;
+    document.getElementById('nextBtn').disabled = single ? turned >= N - 1 : turned >= N;
+    var ch = chapterAt(p);
+    book.querySelectorAll('.tabs-index a').forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('data-go') === ch ? 'true' : 'false'); });
+    document.querySelectorAll('video.film').forEach(function (film) {
+      var filmPage = src.indexOf(film.closest('.page'));
+      var showing = single ? p === filmPage : (filmPage === turned * 2 - 1 || filmPage === turned * 2);
+      if (showing) { var pr = film.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      else if (!film.paused) { film.pause(); film.muted = true; film.parentNode.querySelector('.film-sound').textContent = 'Tap for sound'; }
+    });
+    var id = (src[p] && src[p].getAttribute('data-id')) || (ch || '');
+    if (id && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  }
+  function chapterAt(i) { var ch = ''; for (var k = 0; k <= i && k < src.length; k++) { var id = src[k].getAttribute('data-id'); if (id) ch = id; } return ch; }
+
+  /* ---------- turning ---------- */
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function animate(l, from, to, ms, done) {
+    if (still || document.hidden) { setAngle(l, to); done(); return; }
+    var start = performance.now(), cast = book.querySelector(to < from ? '.cast.r' : '.cast.l'), castOther = book.querySelector(to < from ? '.cast.l' : '.cast.r');
+    l.style.zIndex = 999; l.style.visibility = '';
+    (function step(now) {
+      var t = Math.min(1, (now - start) / ms), a = from + (to - from) * ease(t);
+      setAngle(l, a);
+      var prog = Math.abs(a) / 180;
+      if (!single) { cast.style.opacity = (prog < .5 ? prog * 1.4 : 0).toFixed(3); castOther.style.opacity = (prog > .5 ? (1 - prog) * 1.4 : 0).toFixed(3); }
+      else cast.style.opacity = (Math.sin(prog * Math.PI) * .6).toFixed(3);
+      if (t < 1) requestAnimationFrame(step); else done();
+    })(performance.now());
+  }
+  function next(soft, ms) {
+    var max = single ? N - 1 : N;
+    if (busy || turned >= max) return Promise.resolve();
+    busy = true; rustle(soft);
+    var l = leaves[turned];
+    return new Promise(function (res) { animate(l, l._a || 0, -180, ms || 900, function () { turned++; busy = false; settle(); res(); }); });
+  }
+  function prev(soft, ms) {
+    if (busy || turned <= 0) return Promise.resolve();
+    busy = true; rustle(soft);
+    var l = leaves[turned - 1];
+    return new Promise(function (res) { animate(l, l._a == null ? -180 : l._a, 0, ms || 900, function () { turned--; busy = false; settle(); res(); }); });
+  }
+  function goTo(id) {
+    var i = id === 0 || id === '0' ? 0 : src.findIndex(function (p) { return p.getAttribute('data-id') === id; });
+    if (i < 0) return;
+    var target = leafForPage(i);
+    if (busy || target === turned) return;
+    // jump straight there: no flipping through the pages in between
+    rustle(true);
+    leaves.forEach(function (l, k) { setAngle(l, k < target ? -180 : 0); });
+    turned = target; settle();
+  }
+
+  /* ---------- drag a page like paper ---------- */
+  var drag = null;
+  function interactive(el) { return el.closest('a, button, input, textarea, select, video, label, [role="tab"], .rooms'); }
+  book.addEventListener('pointerdown', function (e) {
+    if (busy || e.button > 0 || interactive(e.target)) return;
+    var r = book.getBoundingClientRect(), x = e.clientX - r.left, pw = parseFloat(book.style.getPropertyValue('--pw'));
+    var spine = single ? 0 : pw, side = x > spine ? 'r' : 'l';
+    if (single) side = x > pw * .5 ? 'r' : 'l';
+    var leaf = side === 'r' ? leaves[turned] : leaves[turned - 1];
+    if (!leaf || (single && side === 'r' && turned >= N - 1)) return;
+    drag = { side: side, leaf: leaf, x0: e.clientX, y0: e.clientY, left: r.left, pw: pw, moved: false, t0: performance.now() };
+    book.setPointerCapture(e.pointerId);
+  });
+  book.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+      drag.moved = true; rustle(true); drag.leaf.style.zIndex = 999; drag.leaf.style.visibility = '';
+    }
+    var span = single ? drag.pw : drag.pw * 2, p;
+    if (drag.side === 'r') { p = Math.max(0, Math.min(1, -dx / span)); setAngle(drag.leaf, -180 * p); }
+    else { p = Math.max(0, Math.min(1, dx / span)); setAngle(drag.leaf, -180 + 180 * p); }
+    drag.p = p;
+  });
+  function endDrag() {
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (!d.moved) { // a tap on the paper turns the page
+      if (d.side === 'r') next(); else prev();
+      return;
+    }
+    var fast = (performance.now() - d.t0) < 260 && d.p > .08;
+    var commit = d.p > .38 || fast;
+    busy = true;
+    if (d.side === 'r') animate(d.leaf, d.leaf._a, commit ? -180 : 0, 420, function () { if (commit) turned++; busy = false; settle(); });
+    else animate(d.leaf, d.leaf._a, commit ? 0 : -180, 420, function () { if (commit) turned--; busy = false; settle(); });
+  }
+  book.addEventListener('pointerup', endDrag);
+  book.addEventListener('pointercancel', endDrag);
+
+  /* a corner lifts when you reach for it */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !still) {
+    book.addEventListener('mousemove', function (e) {
+      if (drag || busy) return;
+      var r = book.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, pw = parseFloat(book.style.getPropertyValue('--pw'));
+      var right = leaves[turned], left = leaves[turned - 1], w = single ? pw : pw * 2;
+      var nearR = x > w - 70 && y > r.height - 110, nearL = !single && x < 70 && y > r.height - 110;
+      if (right && turned < (single ? N - 1 : N)) setAngle(right, nearR ? -14 : 0);
+      if (left && !single) setAngle(left, nearL ? -166 : -180);
+    });
+    book.addEventListener('mouseleave', function () { if (busy || drag) return; if (leaves[turned]) setAngle(leaves[turned], 0); if (leaves[turned - 1]) setAngle(leaves[turned - 1], -180); });
+  }
+
+  /* ---------- buttons, keys, links ---------- */
+  document.getElementById('nextBtn').addEventListener('click', function () { next(); });
+  document.getElementById('prevBtn').addEventListener('click', function () { prev(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowRight' && !e.target.closest('[role="tab"]')) { next(); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' && !e.target.closest('[role="tab"]')) { prev(); e.preventDefault(); }
+  });
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]'), n = e.target.closest('[data-next]');
+    if (n) { next(); return; }
+    if (!g) return;
+    e.preventDefault(); toc(false);
+    goTo(g.getAttribute('data-go'));
+  });
+  var pop = document.getElementById('tocPop'), tb = document.getElementById('tocBtn');
+  function toc(open) { pop.classList.toggle('open', open); tb.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  tb.addEventListener('click', function () {
+    if (single) toc(!pop.classList.contains('open')); else goTo('contents');
+  });
+
+  /* ---------- the commercial's sound ---------- */
+  document.querySelectorAll('.film-sound').forEach(function (fs) {
+    var film = fs.parentNode.querySelector('video.film');
+    fs.addEventListener('click', function () {
+      film.muted = !film.muted; fs.textContent = film.muted ? 'Tap for sound' : 'Sound off';
+      if (!film.muted) { film.currentTime = 0; film.play(); }
+    });
+  });
+
+  /* ---------- 3D icons lean toward the pointer ---------- */
+  if (!still && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('[data-tilt]').forEach(function (t) {
+      var zone = t.parentElement;
+      zone.addEventListener('pointermove', function (e) {
+        var r = t.getBoundingClientRect();
+        var x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        t.classList.add('live');
+        t.style.setProperty('--ry', ((x - .5) * 30).toFixed(1) + 'deg'); t.style.setProperty('--rx', ((.5 - y) * 30).toFixed(1) + 'deg');
+        t.style.setProperty('--gx', (x * 100).toFixed(0) + '%'); t.style.setProperty('--gy', (y * 100).toFixed(0) + '%');
+      });
+      zone.addEventListener('pointerleave', function () { t.classList.remove('live'); ['--rx', '--ry'].forEach(function (v) { t.style.setProperty(v, '0deg'); }); t.style.setProperty('--gx', '50%'); t.style.setProperty('--gy', '30%'); });
+    });
+  }
+
+  /* ---------- compare tabs and NGN doors ---------- */
+  document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    function pick(tab) { tabs.forEach(function (b) { var on = b === tab; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; }); }
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { pick(b); });
+      b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; var n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); e.preventDefault(); e.stopPropagation(); });
+    });
+  });
+  var peek = document.querySelector('.peek'), doors = document.querySelectorAll('.rooms button');
+  doors.forEach(function (b) { b.addEventListener('click', function () { var p = b.getAttribute('data-room').split('|'); doors.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); peek.querySelector('b').textContent = p[0]; peek.querySelector('span').textContent = p[1]; }); });
+
+  /* ---------- contact form opens the visitor's own email app ---------- */
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var el = e.target.elements, name = el['name'].value.trim(), email = el['email'].value.trim(), message = el['message'].value.trim();
+    var body = message + '\r\n\r\n--\r\n' + name + '\r\n' + email;
+    window.location.href = 'mailto:hello@andsynx.com?subject=' + encodeURIComponent('Message from ' + name + ' via andsynx.com') + '&body=' + encodeURIComponent(body);
+  });
+
+  /* ---------- start ---------- */
+  var start = location.hash.slice(1);
+  measure(); bind();
+  if (start && start !== 'cover') { var i = src.findIndex(function (p) { return p.getAttribute('data-id') === start; });
+    if (i > 0) { turned = leafForPage(i); leaves.forEach(function (l, k) { setAngle(l, k < turned ? -180 : 0); }); settle(); } }
+  addEventListener('hashchange', function () {
+    var id = location.hash.slice(1), cur = src[currentPageIndex()];
+    if (!id || (cur && cur.getAttribute('data-id') === id)) return;
+    goTo(id === 'cover' ? 0 : id);
+  });
+  var lastSingle = single;
+  addEventListener('resize', function () { measure(); if (single !== lastSingle) { lastSingle = single; bind(); } });
+})();
+</script>
+</body>
+</html>
