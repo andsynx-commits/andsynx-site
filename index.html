@@ -206,7 +206,7 @@
   #ngn .doors span { letter-spacing: .02em; }
 
   /* modern 3D: a bright gradient face, one clean depth layer and a coloured glow that keeps shifting */
-  .hero h1 .ch, .pagehead h2 .w, .sec h2 .w, .card h3 .w, .person h3 .w, .vs .col.us h4 {
+  .hero h1 .ch, .pagehead h2 .w, .sec h2 .w, .beat h2 .w, .card h3 .w, .person h3 .w, .vs .col.us h4 {
     color: transparent; background: linear-gradient(170deg, #fff 30%, color-mix(in srgb, var(--sh) 38%, #fff) 75%, color-mix(in srgb, var(--sh) 70%, #fff));
     -webkit-background-clip: text; background-clip: text;
     filter: drop-shadow(0 2px 1px color-mix(in srgb, var(--sh) 70%, #000)) drop-shadow(0 8px 16px color-mix(in srgb, var(--sh) 60%, transparent)) drop-shadow(0 0 26px color-mix(in srgb, var(--sh) 35%, transparent)); }
@@ -220,7 +220,7 @@
   #learn { --c1: #3d7bff; --c2: #2fd6ff; --c3: #8a6bff; }
   #consult { --c1: #ff4f6e; --c2: #ffb37a; --c3: #ff7ad1; }
   @keyframes shade { 0%, 100% { --sh: var(--c1); } 33% { --sh: var(--c2); } 66% { --sh: var(--c3); } }
-  .pagehead h2 .w, .sec h2 .w, .card h3 .w, .person h3 .w { animation: shade 6s linear infinite; animation-delay: calc(var(--wi) * -.45s); }
+  .pagehead h2 .w, .sec h2 .w, .beat h2 .w, .card h3 .w, .person h3 .w { animation: shade 6s linear infinite; animation-delay: calc(var(--wi) * -.45s); }
   .doors span { animation: shade 6s linear infinite; } .doors span:nth-child(2n) { animation-delay: -2s; } .doors span:nth-child(3n) { animation-delay: -4s; }
   .vs .col.us h4 { animation: shade 6s linear infinite; }
   @media (prefers-reduced-motion: reduce) { .w, .ch, .doors span, .shimmer { --sh: var(--c1); } }
@@ -297,6 +297,80 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .rise { opacity: 1; transform: none; }
   }
+
+  /* ---------- NGN: fly up to the estate as you scroll ---------- */
+  .fly { position: relative; height: 340vh; }
+  .fly-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .fly-view { position: absolute; inset: -4%; transform: translate3d(var(--px, 0), var(--py, 0), 0) scale(1.04); transition: transform .6s cubic-bezier(.2,.7,.2,1);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 74%, transparent 100%), linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 74%, transparent 100%), linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); mask-composite: intersect; }
+  .fly-view video, .fly-inside img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fly-view::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(120% 70% at 50% 0%, rgba(120,70,190,.35), transparent 60%), radial-gradient(80% 60% at 18% 85%, rgba(12,4,7,.8), transparent 70%), linear-gradient(0deg, rgba(12,4,7,.55), transparent 45%); mix-blend-mode: normal; }
+  .fly-inside { position: absolute; inset: 0; clip-path: inset(0 50% 0 50%); transition: clip-path 1.6s cubic-bezier(.7,0,.2,1); z-index: 1; }
+  .fly-inside img { transform: scale(1.12); transition: transform 3s cubic-bezier(.2,.7,.2,1); }
+  .fly-inside::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(12,4,7,.92) 8%, rgba(12,4,7,.45) 40%, transparent 65%), linear-gradient(90deg, rgba(12,4,7,.55), transparent 55%); }
+  .fly.opened .fly-inside { clip-path: inset(0 0 0 0); }
+  .fly.opened .fly-inside img { transform: scale(1); }
+  .fly-flies { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .fly-flies i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 10px 3px rgba(255,190,80,.7);
+    left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); opacity: 0; animation: firefly calc(6s + var(--d) * 1s) ease-in-out calc(var(--d) * -1s) infinite; }
+  .fly-flies i:nth-child(1){--x:12;--y:70;--d:1} .fly-flies i:nth-child(2){--x:22;--y:58;--d:3} .fly-flies i:nth-child(3){--x:34;--y:78;--d:5} .fly-flies i:nth-child(4){--x:46;--y:64;--d:2}
+  .fly-flies i:nth-child(5){--x:58;--y:74;--d:4} .fly-flies i:nth-child(6){--x:68;--y:60;--d:6} .fly-flies i:nth-child(7){--x:78;--y:72;--d:1.5} .fly-flies i:nth-child(8){--x:88;--y:62;--d:3.5}
+  .fly-flies i:nth-child(9){--x:8;--y:52;--d:5.5} .fly-flies i:nth-child(10){--x:40;--y:50;--d:2.5} .fly-flies i:nth-child(11){--x:62;--y:84;--d:4.5} .fly-flies i:nth-child(12){--x:92;--y:80;--d:.5}
+  @keyframes firefly { 0%,100% { opacity: 0; transform: translate(0,0); } 20% { opacity: .9; } 50% { opacity: .3; transform: translate(26px,-34px); } 75% { opacity: .95; transform: translate(-14px,-60px); } }
+  .fly-beats { position: absolute; inset: 0; z-index: 3; display: grid; align-items: end; padding: 0 clamp(18px, 6vw, 90px) clamp(90px, 16vh, 160px); pointer-events: none; }
+  .beat { grid-area: 1 / 1; max-width: 900px; opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .beat.lit { opacity: 1; transform: none; pointer-events: auto; }
+  .beat h2 { margin: 0; font: var(--hw) clamp(44px, 7.4vw, 118px)/.92 var(--hf); letter-spacing: .01em; text-transform: uppercase; }
+  .beat .lede { margin-top: 18px; }
+  .beat.lit .w { opacity: 1; transform: none; }
+  .beat .kicker { text-shadow: 0 2px 14px rgba(0,0,0,.8); }
+  .fly-bar { position: absolute; z-index: 3; left: clamp(18px, 6vw, 90px); right: clamp(18px, 6vw, 90px); bottom: 46px; height: 2px; background: rgba(255,244,234,.14); border-radius: 2px; }
+  .fly-bar i { display: block; height: 100%; width: 0; border-radius: 2px; background: linear-gradient(90deg, var(--t2), var(--t)); box-shadow: 0 0 12px var(--t); }
+  .fly-hint { position: absolute; z-index: 3; left: 50%; bottom: 62px; transform: translateX(-50%); margin: 0; font: 600 12px/1 var(--text); letter-spacing: .08em; color: var(--mute); animation: hint 2.2s ease-in-out infinite; transition: opacity .4s; }
+  .fly.going .fly-hint { opacity: 0; }
+  @keyframes hint { 50% { transform: translate(-50%, 6px); } }
+
+  .story h2 { font-size: clamp(34px, 4.6vw, 68px) !important; line-height: .98; max-width: 18ch; }
+  #ngn .story h2 { font-size: clamp(56px, 10vw, 150px) !important; line-height: .9; max-width: none; }
+  .story-cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 60px); margin-top: 30px; align-items: start; }
+  .story .big { margin: 0; font: 500 clamp(20px, 2vw, 27px)/1.45 var(--text); color: var(--paper); }
+  .story .body { max-width: none; }
+  .facts { list-style: none; padding: 0; margin: 44px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .facts li { padding: 22px; border-radius: 20px; background: rgba(28,10,16,.55); border: 1px solid color-mix(in srgb, var(--t) 22%, transparent); backdrop-filter: blur(10px); }
+  .facts b { display: block; font: 900 clamp(38px, 4.4vw, 60px)/1 var(--hf); color: var(--t); text-shadow: 0 0 24px var(--tg); }
+  .facts span { display: block; margin-top: 8px; color: var(--mute); font-size: 14px; }
+
+  .rooms { display: grid; grid-template-columns: 230px 1fr; gap: 22px; margin-top: 30px; }
+  .rooms-list { display: flex; flex-direction: column; gap: 6px; }
+  .rooms-list button { text-align: left; font: 700 clamp(19px, 1.7vw, 24px)/1 var(--hf); letter-spacing: .02em; text-transform: uppercase; color: var(--mute); background: transparent; border: 0; border-left: 2px solid rgba(255,244,234,.1);
+    padding: 11px 16px; cursor: pointer; transition: color .3s, border-color .3s, padding .3s, text-shadow .3s; }
+  .rooms-list button:hover { color: var(--paper); }
+  .rooms-list button[aria-selected="true"] { color: var(--t); border-left-color: var(--t); padding-left: 24px; text-shadow: 0 0 18px var(--tg); }
+  .room-window { position: relative; min-height: 560px; cursor: grab; touch-action: pan-y; margin: -40px -40px -20px 0; }
+  .room-img { -webkit-mask-image: radial-gradient(75% 70% at 55% 48%, #000 45%, transparent 100%); mask-image: radial-gradient(75% 70% at 55% 48%, #000 45%, transparent 100%); }
+  .room-window::before { content: ''; position: absolute; inset: 10% 14%; z-index: -1; background: radial-gradient(closest-side, var(--tg), transparent); filter: blur(40px); opacity: .7; }
+  .room-img { position: absolute; inset: 0; overflow: hidden; }
+  .room-img img { position: absolute; inset: -8%; width: 116%; height: 116%; object-fit: cover; transform: translate3d(var(--lx, 0), var(--ly, 0), 0); transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .6s ease, filter .6s ease; }
+  .room-img img.swap { opacity: 0; filter: blur(8px) brightness(1.6); }
+  .room-window::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(12,4,7,.85) 0%, rgba(12,4,7,.2) 34%, transparent 55%); }
+  .room-card { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: clamp(20px, 3vw, 40px) clamp(20px, 5vw, 70px); }
+  .room-card h3 { grid-column: 1 / -1; margin: 0 0 6px; font: 900 clamp(30px, 3.6vw, 52px)/1 var(--hf); text-transform: uppercase; letter-spacing: .01em; color: #fff; text-shadow: 0 0 30px var(--tg); }
+  .room-card p { margin: 0; max-width: 46ch; color: var(--paper); font-size: clamp(16px, 1.4vw, 19px); text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+  .room-card b { display: block; font: 600 12px/1.6 var(--text); letter-spacing: .08em; color: var(--t); }
+  @media (max-width: 860px) {
+    .fly { height: 280vh; }
+    .story-cols { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .rooms { grid-template-columns: 1fr; }
+    .rooms-list { flex-direction: row; overflow-x: auto; scrollbar-width: none; order: 2; padding-bottom: 4px; }
+    .rooms-list button { white-space: nowrap; border-left: 0; border-bottom: 2px solid rgba(255,244,234,.1); padding: 10px 12px !important; font-size: 18px; }
+    .rooms-list button[aria-selected="true"] { border-bottom-color: var(--t); }
+    .room-window { min-height: 440px; margin: -10px -18px 0; }
+    .fly-beats { padding-bottom: 110px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fly-flies { display: none; } .beat, .fly-inside, .fly-inside img, .room-img img { transition: none; } }
 </style>
 </head>
 <body>
@@ -348,6 +422,25 @@
           <a class="card" href="#learn" data-page="learn"><span class="go">Open</span><h3>AI courses</h3><p>PDF courses and short trainings: learn AI, and hand the boring parts of your work to it.</p></a>
         </div>
       </div>
+      <div class="sec story reveal">
+        <p class="kicker">Why we do this</p>
+        <h2>We don't just build it. We feel it first.</h2>
+        <div class="story-cols">
+          <p class="big">Every app and site we make starts the same way: with a feeling someone couldn't get out of their head. A diary that writes back. A Bible you can argue with. A church with no walls. We chased each one until it was real, on real phones and real screens.</p>
+          <div class="body"><p>That's the work: long nights, version after version, every screen tested until it doesn't just work, it feels right. We sweat the colour of a glow, the timing of a word, the second a song fades in, because that's where a vibe lives.</p><p>Bring us your idea and you get that same obsession, from the first sketch to launch day and every update after.</p></div>
+        </div>
+      </div>
+      <div class="sec reveal">
+        <p class="kicker">From your idea to launch</p>
+        <h2>How we vibe your idea out.</h2>
+        <div class="grid steps">
+          <div class="card"><span class="go">Step 1</span><h3>Listen</h3><p>A consultation where we find the feeling behind your idea: who it's for, what moment it serves, how it should feel.</p></div>
+          <div class="card"><span class="go">Step 2</span><h3>Design the vibe</h3><p>Colour, type, motion, sound and voice, every choice made to carry that feeling.</p></div>
+          <div class="card"><span class="go">Step 3</span><h3>Build it for real</h3><p>A working app or website, tested on real phones and computers, made for the App Store, Google Play or the web.</p></div>
+          <div class="card"><span class="go">Step 4</span><h3>Launch and grow</h3><p>We launch it with you, keep it running, and show you how AI keeps it fresh.</p></div>
+        </div>
+        <div class="actions"><a class="btn" href="#consult" data-page="consult">Start with a consultation</a></div>
+      </div>
       <footer><p>© 2026 ANDSYNX LLC, New Jersey, USA.</p><p>Google Play is a trademark of Google LLC. App Store is a service mark of Apple Inc.</p></footer>
     </div>
   </section>
@@ -380,6 +473,14 @@
           <div class="card note"><h3>Every song keeps its memory</h3><p>She saves the song with the moment it belongs to, and brings both back together. Each day she brings back a song from before.</p></div>
           <div class="card note"><h3>Your songbook</h3><p>Record voice memos and demos by asking. See the note live and the key after, keep your songs and words, and get help writing from your own conversations and dreams.</p></div>
           <div class="card note"><h3>She knows music</h3><p>Ask about any artist, a new release, music theory, history or the music business, and every song opens in Spotify, Apple Music or YouTube Music.</p></div>
+        </div>
+      </div>
+      <div class="sec story reveal">
+        <p class="kicker">Why we built ANORA</p>
+        <h2>Because the little moments deserve to be kept.</h2>
+        <div class="story-cols">
+          <p class="big">Life moves fast. The song that played on the best night of your year, the thing a friend said that changed your week, the plan you made at 2 a.m. So much of it slips away. We built ANORA so it doesn't.</p>
+          <div class="body"><p>Getting her right took months of building, testing and rewriting: teaching her to listen like a friend, to answer with warmth, to play the right song at the right moment, and to never sell a word you tell her.</p><p>Every feature had to pass one test before it shipped: does this make someone feel held?</p></div>
         </div>
       </div>
       <div class="sec reveal">
@@ -420,6 +521,14 @@
           <button type="button" class="sound">Tap for sound</button>
         </div></div>
       </div>
+      <div class="sec story reveal">
+        <p class="kicker">Why we built Eden</p>
+        <h2>Faith grows when questions are welcome.</h2>
+        <div class="story-cols">
+          <p class="big">So many people carry a question about God they were afraid to ask out loud. Eden is the place to ask it, and to push back on the answer, without being judged or brushed off.</p>
+          <div class="body"><p>Getting that right took real care. Every answer is grounded in Scripture and scholarship, every quote is checked against the text, and all 16 traditions are told the way their own people tell them.</p><p>We built Eden to be honest, fair and deep, because your questions deserve nothing less.</p></div>
+        </div>
+      </div>
       <div class="sec reveal">
         <div class="body">
           <p>Ask the question you were never brave enough to ask in church, then push back on the answer. Eden comes back with Scripture, scholars and history, then asks the best question of all: why do you believe what you believe?</p>
@@ -440,29 +549,102 @@
   </section>
 
   <section class="page" id="ngn" aria-label="NGN ESTATES">
-    <div class="wrap">
-      <div class="pagehead">
-        <div class="reveal">
-          <p class="kicker">No Genre Necessary</p>
-          <h2>The lights are on. The doors are open.</h2>
-          <p class="lede">And nobody is going to ask you what box you fit in.</p>
-          <div class="actions">
-            <a class="btn" href="https://ngn-mockup.onrender.com" target="_blank" rel="noopener">Step inside NGN</a>
-            <span class="fine" style="margin:0">Opens in your browser. Nothing to install.</span>
+    <div class="fly" id="fly">
+      <div class="fly-stick">
+        <div class="fly-view" id="flyView">
+          <video id="flyVid" data-scrub="1" src="ngn/flyover.mp4" poster="ngn/flyover.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+          <div class="fly-inside" id="flyInside" aria-hidden="true"><img src="ngn/great-room.jpg" alt=""></div>
+          <div class="fly-flies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="fly-beats">
+          <div class="beat" data-from="0" data-to=".27">
+            <p class="kicker">NGN ESTATES · No Genre Necessary</p>
+            <h2>Church, beyond walls.</h2>
+            <p class="lede">Scroll, and walk up to the estate.</p>
+          </div>
+          <div class="beat" data-from=".27" data-to=".55">
+            <p class="kicker">The new era of worship</p>
+            <h2>No building. No borders. No closed doors.</h2>
+          </div>
+          <div class="beat" data-from=".55" data-to=".82">
+            <p class="kicker">The God experience</p>
+            <h2>Not a service you watch. A place you walk into.</h2>
+          </div>
+          <div class="beat" data-from=".82" data-to="1.01">
+            <p class="kicker">You made it</p>
+            <h2>The doors are open.</h2>
+            <div class="actions">
+              <button class="btn" type="button" id="openDoors">Open the doors</button>
+              <a class="btn ghost" href="https://ngn-mockup.onrender.com" target="_blank" rel="noopener">Walk the real estate</a>
+            </div>
+          </div>
+          <div class="beat" data-from="2" data-to="3" id="welcomeBeat">
+            <p class="kicker">Welcome home</p>
+            <h2>Come on in. There's a room for you.</h2>
+            <div class="actions">
+              <a class="btn" href="https://ngn-mockup.onrender.com" target="_blank" rel="noopener">Step inside NGN</a>
+              <span class="fine" style="margin:0">Opens in your browser. Nothing to install.</span>
+            </div>
           </div>
         </div>
-        <div class="stage reveal"><div class="screen wide" data-tilt><img src="ngn-estate.jpg" alt="The NGN ESTATES mansion at night"></div></div>
+        <div class="fly-bar" aria-hidden="true"><i id="flyBar"></i></div>
+        <p class="fly-hint" aria-hidden="true">Scroll to walk up</p>
       </div>
-      <div class="doors reveal" aria-label="Rooms in the estate"><div>
-        <span>Great Room</span><span>Studio One</span><span>DJ booth</span><span>Sanctuary</span><span>Library</span><span>Artist rooms</span><span>Hall of Fame</span><span>Merch Salon</span>
-        <span aria-hidden="true">Great Room</span><span aria-hidden="true">Studio One</span><span aria-hidden="true">DJ booth</span><span aria-hidden="true">Sanctuary</span><span aria-hidden="true">Library</span><span aria-hidden="true">Artist rooms</span><span aria-hidden="true">Hall of Fame</span><span aria-hidden="true">Merch Salon</span>
-      </div></div>
+    </div>
+
+    <div class="wrap">
+      <div class="sec story reveal">
+        <p class="kicker">This is church in a different way</p>
+        <h2>Beyond walls.</h2>
+        <div class="story-cols">
+          <p class="big">For generations, church meant a building, a set time and a seat. NGN ESTATES keeps the heart of it and takes away the walls: an estate you walk into from your phone or computer, where worship, music, learning and creativity all live under one roof.</p>
+          <div class="body">
+            <p>Walk up the stone path and the doors open. Jackson, the estate's own host, greets you in his voice and walks you through. Step into the Sanctuary and praise is already playing on the big screens. Turn a corner and there's a studio waiting for your voice, a library of a thousand books, a DJ booth, and rooms built for the artists who carry the message.</p>
+            <p>No Genre Necessary means nobody gets turned away at the door. The seeker, the saint, the skeptic, the singer, the preacher with a word and nowhere to share it. Bring who you are. There's a room for that.</p>
+          </div>
+        </div>
+        <ul class="facts">
+          <li><b>12+</b><span>rooms to walk through</span></li>
+          <li><b>1,000+</b><span>books in the Library</span></li>
+          <li><b>24/7</b><span>open, day or night</span></li>
+          <li><b>0</b><span>downloads needed</span></li>
+        </ul>
+      </div>
+
       <div class="sec reveal">
-        <div class="body">
-          <p>NGN is an estate for creators of every kind: musicians, chefs, designers, preachers, writers, filmmakers. Behind every door is a room made for the work, and Jackson, the estate's own DJ and host, greets you by voice and shows you around.</p>
-          <p>Today you walk it in your browser. Next, you step inside with virtual and augmented reality, as it grows into a world built on top of ours.</p>
+        <p class="kicker">Walk the rooms</p>
+        <h2>Every room fills a need.</h2>
+        <p class="body">A taste of what's inside. Move your pointer over a room, or drag on your phone, to look around.</p>
+        <div class="rooms" id="rooms">
+          <div class="rooms-list" role="tablist" aria-label="Rooms in NGN ESTATES">
+            <button role="tab" type="button" data-img="ngn/sanctuary.jpg" data-name="The Sanctuary" data-say="Worship from anywhere, any hour. Praise on the big screens, the Word on the stage.">Sanctuary</button>
+            <button role="tab" type="button" data-img="ngn/studio.jpg" data-name="Studio One" data-say="Record your voice right in your browser, polish it, and take it home.">Studio One</button>
+            <button role="tab" type="button" data-img="ngn/library.jpg" data-name="The Library" data-say="A thousand books on the shelves and a quiet room to study them.">Library</button>
+            <button role="tab" type="button" data-img="ngn/artist-room.jpg" data-name="Artist Rooms" data-say="Every artist gets a room built around their sound, their story and their next release.">Artist Rooms</button>
+          </div>
+          <div class="room-window" id="roomWin">
+            <div class="room-img"><img id="roomImg" src="ngn/sanctuary.jpg" alt=""></div>
+            <div class="room-card" aria-live="polite">
+              <h3 id="roomName">The Sanctuary</h3>
+              <p id="roomSay"></p>
+            </div>
+          </div>
         </div>
       </div>
+
+      <div class="sec reveal">
+        <p class="kicker">A room for every creator</p>
+        <h2>Bring your gift. We built the room.</h2>
+        <div class="grid">
+          <div class="card"><h3>Preachers</h3><p>A pulpit that reaches past the city limits, with a Sanctuary that's open every hour.</p></div>
+          <div class="card"><h3>Worship leaders</h3><p>Lead praise in a room where the screens, the sound and the people are already there.</p></div>
+          <div class="card"><h3>Artists</h3><p>A room around your music, your videos and your next release, with a host who sends people your way.</p></div>
+          <div class="card"><h3>DJs and producers</h3><p>Decks, a studio and a crowd that came for the music.</p></div>
+          <div class="card"><h3>Authors and teachers</h3><p>A shelf in the Library and a table in the Reading Room.</p></div>
+          <div class="card"><h3>Makers and brands</h3><p>A salon to sell from, in a place people choose to spend time in.</p></div>
+        </div>
+      </div>
+
       <div class="sec reveal">
         <p class="kicker">Your site, built the NGN way</p>
         <h2>Don't make people read your website. Let them walk into it.</h2>
@@ -499,6 +681,14 @@
         <div class="card"><span class="go">PDF course</span><h3>Agents vs chatbots</h3><p>The real difference between a chatbot that answers and an agent that gets things done, and when you need each.</p></div>
         <div class="card"><span class="go">Short course</span><h3>AI in your workflow</h3><p>Hand the mundane, tedious parts of your job to AI, so your time goes to the work that needs you.</p></div>
       </div>
+      <div class="sec story reveal">
+        <p class="kicker">Why we teach</p>
+        <h2>AI shouldn't feel like a secret club.</h2>
+        <div class="story-cols">
+          <p class="big">We use AI every day to build apps, run a business and win hours of our lives back. We teach it the way we use it: in plain words, on real tasks, with no jargon.</p>
+          <div class="body"><p>Every course is written and tested by people who build with AI for a living. You'll know what AI can and can't do, the difference between a chatbot that talks and an agent that works, and which boring parts of your job to hand off first.</p><p>You leave with something you can use the very next morning.</p></div>
+        </div>
+      </div>
       <div class="sec reveal">
         <p class="kicker">Try it</p>
         <h2>Same request. Two very different helpers.</h2>
@@ -526,12 +716,20 @@
         <div class="reveal">
           <p class="kicker">Consultation</p>
           <h2>Bring the idea. Bring the vibe.</h2>
-          <p class="lede">Tell us what you want to build or learn. We'll set up a consultation, and that's where pricing is worked out.</p>
+          <p class="lede">Tell us what you want to build or learn. We'll sit down with you, find the feeling behind the idea, and map out how to make it real. Pricing is worked out in the consultation.</p>
         </div>
       </div>
       <div class="people reveal">
         <div class="person"><h3>Aaron Spradley</h3><p>ANDSYNX</p><a href="mailto:andsynx@gmail.com">andsynx@gmail.com</a></div>
         <div class="person"><h3>Jahospel</h3><p>NGN</p><a href="mailto:jahospelngn@gmail.com">jahospelngn@gmail.com</a></div>
+      </div>
+      <div class="sec reveal" style="padding-top:30px">
+        <h2>What you get when you work with us.</h2>
+        <div class="grid">
+          <div class="card"><h3>Builders, not just talkers</h3><p>We made ANORA, Eden and NGN ESTATES ourselves. The same hands build yours.</p></div>
+          <div class="card"><h3>Your vibe, protected</h3><p>The look, sound and feel stay true to your idea from the first sketch to launch.</p></div>
+          <div class="card"><h3>Straight talk</h3><p>A clear plan, honest timelines and pricing worked out with you, not sprung on you.</p></div>
+        </div>
       </div>
       <form class="brief reveal" id="brief">
         <label>Your name<input name="name" autocomplete="name" required></label>
@@ -691,6 +889,7 @@
     page.querySelectorAll('.reveal').forEach(function (el) { el.classList.remove('in'); io.unobserve(el); io.observe(el); });
     // videos only play while their page is showing
     document.querySelectorAll('video').forEach(function (v) {
+      if (v.dataset.scrub) return;
       var mine = page.contains(v);
       if (mine && !still) { v.play().catch(function () {}); }
       else { v.pause(); v.muted = true; var b = v.parentNode.querySelector('.sound'); if (b) b.textContent = 'Tap for sound'; }
@@ -797,6 +996,78 @@ revealPage(document.querySelector('.page.on'));
     var r = cta.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy);
     cta.style.transform = d < 160 ? 'translate(' + dx * .25 + 'px,' + dy * .25 + 'px)' : '';
   });
+})();
+
+/* ---------- NGN: scroll to fly up to the doors, open them, look around the rooms ---------- */
+(function () {
+  var fly = document.getElementById('fly'); if (!fly) return;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vid = document.getElementById('flyVid'), bar = document.getElementById('flyBar'), view = document.getElementById('flyView');
+  var beats = [].slice.call(fly.querySelectorAll('.beat')), welcome = document.getElementById('welcomeBeat');
+  var cur = 0, want = 0, primed = false;
+  function prime() { if (primed) return; primed = true; var p = vid.play(); if (p) p.then(function () { vid.pause(); }).catch(function () {}); }
+  addEventListener('scroll', prime, { passive: true, once: true }); addEventListener('pointerdown', prime, { once: true });
+  function progress() {
+    var r = fly.getBoundingClientRect(), span = r.height - innerHeight;
+    return Math.max(0, Math.min(1, -r.top / span));
+  }
+  function tick() {
+    if (document.body.dataset.page === 'ngn') {
+      var p = progress();
+      if (fly.classList.contains('opened') && p < .8) fly.classList.remove('opened');
+      var opened = fly.classList.contains('opened');
+      beats.forEach(function (b) {
+        var on = b === welcome ? opened : !opened && p >= +b.dataset.from && p < +b.dataset.to;
+        b.classList.toggle('lit', on);
+      });
+      fly.classList.toggle('going', p > .02);
+      bar.style.width = (p * 100).toFixed(1) + '%';
+      if (vid.duration) {
+        want = p * (vid.duration - .05);
+        cur += (want - cur) * (still ? 1 : .14);
+        if (Math.abs(vid.currentTime - cur) > .02 && !vid.seeking) vid.currentTime = cur;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  document.getElementById('openDoors').addEventListener('click', function () { fly.classList.add('opened'); });
+  if (!still) addEventListener('pointermove', function (e) {
+    if (document.body.dataset.page !== 'ngn') return;
+    view.style.setProperty('--px', ((.5 - e.clientX / innerWidth) * 26).toFixed(1) + 'px');
+    view.style.setProperty('--py', ((.5 - e.clientY / innerHeight) * 18).toFixed(1) + 'px');
+  });
+
+  // the room explorer
+  var box = document.getElementById('rooms'), tabs = [].slice.call(box.querySelectorAll('[role="tab"]'));
+  var img = document.getElementById('roomImg'), win = document.getElementById('roomWin');
+  var nm = document.getElementById('roomName'), say = document.getElementById('roomSay');
+  var auto = true, idx = 0;
+  tabs.forEach(function (t) { var i = new Image(); i.src = t.dataset.img; });
+  function pick(i, user) {
+    idx = i; var t = tabs[i]; if (user) auto = false;
+    tabs.forEach(function (x, k) { x.setAttribute('aria-selected', k === i ? 'true' : 'false'); x.tabIndex = k === i ? 0 : -1; });
+    img.classList.add('swap');
+    setTimeout(function () { img.src = t.dataset.img; img.alt = t.dataset.name; nm.textContent = t.dataset.name; say.textContent = t.dataset.say; img.classList.remove('swap'); }, still ? 0 : 320);
+    if (user && innerWidth < 860) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(i, true); });
+    t.addEventListener('keydown', function (e) {
+      var k = /Right|Down/.test(e.key) ? 1 : /Left|Up/.test(e.key) ? -1 : 0;
+      if (k) { e.preventDefault(); var n = (i + k + tabs.length) % tabs.length; tabs[n].focus(); pick(n, true); }
+    });
+  });
+  pick(0);
+  setInterval(function () { if (auto && document.body.dataset.page === 'ngn' && !document.hidden) pick((idx + 1) % tabs.length); }, 7000);
+  if (!still) {
+    win.addEventListener('pointermove', function (e) {
+      var r = win.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      img.style.setProperty('--lx', (-x * 12).toFixed(2) + '%'); img.style.setProperty('--ly', (-y * 9).toFixed(2) + '%');
+    });
+    win.addEventListener('pointerleave', function () { img.style.setProperty('--lx', 0); img.style.setProperty('--ly', 0); });
+    win.addEventListener('pointerdown', function () { auto = false; });
+  }
 })();
 </script>
 </body>
