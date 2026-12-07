@@ -58,7 +58,7 @@
      tips toward you on hover and glows when its page is open (Keyz, 2026-12-07) */
   nav.dock { gap: clamp(12px, 2.2vw, 30px); perspective: 600px; }
   nav.dock a { display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 0; opacity: 1;
-    animation: bob 4.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.73s); }
+    animation: dockbob 4.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.73s); }
   nav.dock a::after { content: none; }
   nav.dock .tile { position: relative; display: block; width: 50px; height: 50px; border-radius: 14px; overflow: hidden;
     background: var(--t2); transform: rotateX(16deg); transform-style: preserve-3d;
@@ -71,9 +71,6 @@
   nav.dock .tile::before { content: ''; position: absolute; inset: -40%; z-index: 1; pointer-events: none;
     background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%);
     transform: translateX(-120%); animation: sheen 6.5s ease-in-out infinite; animation-delay: calc(var(--i) * .55s); }
-  nav.dock .glyph { background: linear-gradient(145deg, var(--t), var(--t2)); display: grid; place-items: center; }
-  nav.dock .glyph svg { width: 27px; height: 27px; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
-    filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
   nav.dock b { font: var(--hw) 11px/1 var(--hf); letter-spacing: .08em; color: var(--t); text-shadow: 0 0 12px var(--tg), 0 1px 2px #0c0407; opacity: .85; transition: opacity .3s; }
   nav.dock a:hover .tile, nav.dock a:focus-visible .tile { transform: translateY(-7px) rotateX(-6deg) rotateY(-14deg) scale(1.13);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -4px 7px rgba(0,0,0,.3),
@@ -84,7 +81,22 @@
   nav.dock a:hover b, nav.dock a[aria-current="page"] b { opacity: 1; }
   nav.dock a:focus-visible { outline: none; }
   nav.dock a:focus-visible b { text-decoration: underline; }
-  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  /* Business, Courses and Consultation live in a drop-down beside the icons (Keyz, 2026-12-07) */
+  nav.dock .more { position: relative; align-self: flex-start; margin-top: 11px; }
+  .more-btn { display: flex; align-items: center; gap: 7px; font: 700 12px/1 var(--display); letter-spacing: .1em; color: var(--paper); cursor: pointer;
+    background: rgba(20,8,12,.55); border: 1px solid rgba(255,244,234,.22); border-radius: 99px; padding: 10px 14px; backdrop-filter: blur(10px);
+    transition: border-color .3s, box-shadow .3s; }
+  .more-btn svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+  .more-btn:hover, .more-btn[aria-expanded="true"], .more.here .more-btn { border-color: var(--amber); box-shadow: 0 0 18px rgba(255,120,80,.35); }
+  .more-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .more-menu { position: absolute; right: 0; top: calc(100% + 10px); min-width: 190px; padding: 8px; border-radius: 16px; display: grid; gap: 2px;
+    background: rgba(20,8,12,.94); border: 1px solid rgba(255,244,234,.14); backdrop-filter: blur(16px); box-shadow: 0 18px 40px rgba(0,0,0,.55);
+    opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .25s, transform .25s, visibility 0s .25s; }
+  .more-btn[aria-expanded="true"] + .more-menu { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .25s; }
+  nav.dock .more-menu a { display: block; font: var(--hw) 15px/1 var(--hf); letter-spacing: .03em; color: var(--t); padding: 13px 14px; border-radius: 10px;
+    animation: none; text-decoration: none; }
+  nav.dock .more-menu a:hover, nav.dock .more-menu a:focus-visible, nav.dock .more-menu a[aria-current="page"] { background: rgba(255,244,234,.07); text-shadow: 0 0 14px var(--tg); }
+  @keyframes dockbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
   @keyframes sheen { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
   @media (prefers-reduced-motion: reduce) { nav.dock a, nav.dock .tile::before { animation: none; } }
 
@@ -321,11 +333,10 @@
 
   @media (max-width: 760px) {
     header { flex-wrap: wrap; row-gap: 12px; padding-top: 14px; padding-bottom: 14px; }
-    nav.dock { width: 100%; justify-content: space-between; gap: 4px; }
+    nav.dock { width: 100%; justify-content: flex-start; align-items: flex-start; gap: 22px; }
+    nav.dock .more { margin-left: auto; }
     nav.dock .tile { width: 42px; height: 42px; border-radius: 12px; }
-    nav.dock .glyph svg { width: 23px; height: 23px; }
     nav.dock b { font-size: 9.5px; letter-spacing: .05em; }
-    nav.dock a[data-page="consult"] b { letter-spacing: 0; font-size: 9px; }
     .hero { grid-template-columns: 1fr; padding-top: 175px; }
     .hero ul { grid-column: 1; grid-row: 3; margin: 18px 0 70px; }
     .hero h1 { font-size: 8.2vw; }
@@ -457,9 +468,14 @@
     <a href="#anora" data-page="anora" style="--i:0"><span class="tile"><img src="anora.png" alt=""></span><b>ANORA</b></a>
     <a href="#eden" data-page="eden" style="--i:1"><span class="tile"><img src="eden.png" alt=""></span><b>EDEN</b></a>
     <a href="#ngn" data-page="ngn" style="--i:2"><span class="tile"><img src="ngn-icon.jpg" alt=""></span><b>NGN</b></a>
-    <a href="#business" data-page="business" style="--i:3"><span class="tile glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6V4.8C9 4.4 9.4 4 9.8 4h4.4c.4 0 .8.4.8.8V6"/><rect x="3" y="6.5" width="18" height="13" rx="2.6"/><path d="M3 12.2c5.6 2.4 12.4 2.4 18 0M12 12.6v2"/></svg></span><b>BUSINESS</b></a>
-    <a href="#learn" data-page="learn" style="--i:4"><span class="tile glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c3.3 2.6 7.7 2.6 11 0V11M21.5 9v5.5"/></svg></span><b>COURSES</b></a>
-    <a href="#consult" data-page="consult" style="--i:5"><span class="tile glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16c.6 0 1 .4 1 1v9.2c0 .6-.4 1-1 1h-8.6L7 20.2v-3.5H4c-.6 0-1-.4-1-1V6.5c0-.6.4-1 1-1z"/><path d="M8 10h8M8 13h5"/></svg></span><b>CONSULT</b></a>
+    <div class="more">
+      <button type="button" class="more-btn" aria-expanded="false" aria-controls="more-menu">SERVICES<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <div class="more-menu" id="more-menu">
+        <a href="#business" data-page="business">Business</a>
+        <a href="#learn" data-page="learn">Courses</a>
+        <a href="#consult" data-page="consult">Consultation</a>
+      </div>
+    </div>
   </nav>
 </header>
 
@@ -1075,9 +1091,17 @@
     document.querySelectorAll('nav a').forEach(function (a) {
       if (a.dataset.page === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    var mo = document.querySelector('.more'); if (mo) mo.classList.toggle('here', /^(business|learn|consult)$/.test(id));
     scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
   }
   addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  // the SERVICES drop-down: opens on tap, closes on a choice, a tap elsewhere or Esc
+  var more = document.querySelector('.more'), mb = more.querySelector('.more-btn');
+  function shut() { mb.setAttribute('aria-expanded', 'false'); }
+  mb.addEventListener('click', function (e) { e.stopPropagation(); mb.setAttribute('aria-expanded', mb.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); });
+  more.querySelector('.more-menu').addEventListener('click', shut);
+  document.addEventListener('click', function (e) { if (!more.contains(e.target)) shut(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
   show(location.hash.slice(1) || 'home');
 })();
 
