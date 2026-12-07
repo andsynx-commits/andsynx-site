@@ -304,7 +304,7 @@
   .fly-view { position: absolute; inset: -4%; transform: scale(1.04);
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 74%, transparent 100%), linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
     -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 74%, transparent 100%), linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); mask-composite: intersect; }
-  .fly-view video, .fly-inside img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fly-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #0c0407 url(ngn/flyover.jpg) center / cover; }
   .fly-view::after { content: ''; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(120% 70% at 50% 0%, rgba(120,70,190,.35), transparent 60%), radial-gradient(80% 60% at 18% 85%, rgba(12,4,7,.8), transparent 70%), linear-gradient(0deg, rgba(12,4,7,.55), transparent 45%); mix-blend-mode: normal; }
   .fly-inside { position: absolute; inset: 0; clip-path: inset(0 50% 0 50%); transition: clip-path 1.6s cubic-bezier(.7,0,.2,1); z-index: 1; }
@@ -340,7 +340,7 @@
   .beat.lit .w { opacity: 1; transform: none; }
   .beat .kicker { text-shadow: 0 2px 14px rgba(0,0,0,.8); }
   .fly-bar { position: absolute; z-index: 3; left: clamp(18px, 6vw, 90px); right: clamp(18px, 6vw, 90px); bottom: 46px; height: 2px; background: rgba(255,244,234,.14); border-radius: 2px; }
-  .fly-bar i { display: block; height: 100%; width: 0; border-radius: 2px; background: linear-gradient(90deg, var(--t2), var(--t)); box-shadow: 0 0 12px var(--t); }
+  .fly-bar i { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: 0 50%; border-radius: 2px; background: linear-gradient(90deg, var(--t2), var(--t)); box-shadow: 0 0 12px var(--t); }
   .fly-hint { position: absolute; z-index: 3; left: 50%; bottom: 62px; transform: translateX(-50%); margin: 0; font: 600 12px/1 var(--text); letter-spacing: .08em; color: var(--mute); animation: hint 2.2s ease-in-out infinite; transition: opacity .4s; }
   .fly.going .fly-hint { opacity: 0; }
   @keyframes hint { 50% { transform: translate(-50%, 6px); } }
@@ -544,7 +544,7 @@
     <div class="fly" id="fly">
       <div class="fly-stick">
         <div class="fly-view" id="flyView">
-          <video id="flyVid" data-scrub="1" src="ngn/flyover.mp4" poster="ngn/flyover.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+          <canvas id="flyCanvas" aria-hidden="true"></canvas>
           <div class="fly-inside" id="flyInside" aria-hidden="true"></div>
           <div class="fly-flies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
@@ -858,7 +858,6 @@
     page.querySelectorAll('.reveal').forEach(function (el) { el.classList.remove('in'); io.unobserve(el); io.observe(el); });
     // videos only play while their page is showing
     document.querySelectorAll('video').forEach(function (v) {
-      if (v.dataset.scrub) return;
       var mine = page.contains(v);
       if (mine && !still) { v.play().catch(function () {}); }
       else { v.pause(); v.muted = true; var b = v.parentNode.querySelector('.sound'); if (b) b.textContent = 'Tap for sound'; }
@@ -972,31 +971,72 @@ revealPage(document.querySelector('.page.on'));
 (function () {
   var fly = document.getElementById('fly'); if (!fly) return;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var vid = document.getElementById('flyVid'), bar = document.getElementById('flyBar'), view = document.getElementById('flyView');
+  var cv = document.getElementById('flyCanvas'), ctx = cv.getContext('2d'), bar = document.getElementById('flyBar');
   var beats = [].slice.call(fly.querySelectorAll('.beat')), welcome = document.getElementById('welcomeBeat');
-  var cur = 0, want = 0, primed = false;
-  function prime() { if (primed) return; primed = true; var p = vid.play(); if (p) p.then(function () { vid.pause(); }).catch(function () {}); }
-  addEventListener('scroll', prime, { passive: true, once: true }); addEventListener('pointerdown', prime, { once: true });
+  // the flight is 143 still frames, drawn with a soft blend between neighbours: smooth on every phone and browser
+  var N = 143, big = Math.min(screen.width, screen.height) * (devicePixelRatio || 1) > 900 || innerWidth > 900;
+  var dir = big ? 'ngn/f1280/' : 'ngn/f720/', imgs = new Array(N), ok = new Array(N), started = false;
+  function load() {
+    if (started) return; started = true;
+    var order = [], seen = {};
+    [32, 16, 8, 4, 2, 1].forEach(function (st) { for (var i = 0; i < N; i += st) if (!seen[i]) { seen[i] = 1; order.push(i); } });
+    if (!seen[N - 1]) order.splice(1, 0, N - 1);
+    var next = 0, busy = 0;
+    function pump() {
+      while (busy < 6 && next < order.length) {
+        (function (i) {
+          busy++; var im = new Image(); im.decoding = 'async';
+          im.onload = function () { ok[i] = true; busy--; dirty = true; pump(); };
+          im.onerror = function () { busy--; pump(); };
+          im.src = dir + String(i + 1).padStart(3, '0') + '.webp'; imgs[i] = im;
+        })(order[next++]);
+      }
+    }
+    pump();
+  }
+  if (document.body.dataset.page === 'ngn') load();
+  addEventListener('hashchange', function () { if (location.hash === '#ngn') load(); });
+  function near(i, d) { for (var k = 0; k < N; k++) { var j = i + d * k; if (j >= 0 && j < N && ok[j]) return j; } return -1; }
+  var W = 0, H = 0, dirty = true, cur = 0, last = 0, drawn = -1;
+  function size() {
+    var r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    W = Math.round(r.width * d); H = Math.round(r.height * d);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; dirty = true; }
+  }
+  addEventListener('resize', size);
+  function paint(im, alpha) {
+    var s = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+    ctx.globalAlpha = alpha; ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+  }
+  function draw(pos) {
+    var f = pos * (N - 1), a = Math.floor(f), t = f - a;
+    var ia = near(a, -1); if (ia < 0) ia = near(a, 1); if (ia < 0) return;
+    var ib = a + 1 < N && ok[a + 1] ? a + 1 : -1;
+    paint(imgs[ia], 1);
+    if (ib >= 0 && ia === a && t > .01) paint(imgs[ib], t);
+    ctx.globalAlpha = 1; drawn = pos;
+  }
   function progress() {
     var r = fly.getBoundingClientRect(), span = r.height - innerHeight;
     return Math.max(0, Math.min(1, -r.top / span));
   }
-  function tick() {
+  function tick(now) {
+    var dt = Math.min(.1, (now - (last || now)) / 1000); last = now;
     if (document.body.dataset.page === 'ngn') {
+      if (!W) size();
       var p = progress();
+      // ease toward the scroll position, the same feel at 30, 60 or 120 frames a second
+      cur = still ? p : cur + (p - cur) * (1 - Math.exp(-dt * 7));
+      if (Math.abs(p - cur) < .0004) cur = p;
+      if (dirty || Math.abs(cur - drawn) > .0003) { draw(cur); dirty = false; }
       if (fly.classList.contains('opened') && p < .8) fly.classList.remove('opened');
       var opened = fly.classList.contains('opened');
       beats.forEach(function (b) {
-        var on = b === welcome ? opened : !opened && p >= +b.dataset.from && p < +b.dataset.to;
+        var on = b === welcome ? opened : !opened && cur >= +b.dataset.from && cur < +b.dataset.to;
         b.classList.toggle('lit', on);
       });
       fly.classList.toggle('going', p > .02);
-      bar.style.width = (p * 100).toFixed(1) + '%';
-      if (vid.duration) {
-        want = p * (vid.duration - .05);
-        cur += (want - cur) * (still ? 1 : .14);
-        if (Math.abs(vid.currentTime - cur) > .02 && !vid.seeking) vid.currentTime = cur;
-      }
+      bar.style.transform = 'scaleX(' + cur.toFixed(4) + ')';
     }
     requestAnimationFrame(tick);
   }
