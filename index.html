@@ -1190,7 +1190,7 @@ revealPage(document.querySelector('.page.on'));
   // the flight is 132 still frames, drawn with a soft blend between neighbours: smooth on every phone and browser
   // pick the sharpest set this screen can show: the picture fills the screen, so a tall phone needs a wide frame too
   var N = 132, dprC = Math.min(devicePixelRatio || 1, 2), need = Math.max(innerWidth, innerHeight * 16 / 9) * dprC;
-  var dir = need > 2200 ? 'ngn/f2560/' : need > 1450 ? 'ngn/f1920/' : 'ngn/f1280/', imgs = new Array(N), ok = new Array(N), started = false;
+  var dir = need > 3000 ? 'ngn/f3840/' : need > 2200 ? 'ngn/f2560/' : need > 1450 ? 'ngn/f1920/' : 'ngn/f1280/', imgs = new Array(N), ok = new Array(N), started = false;
   function load() {
     if (started) return; started = true;
     var order = [], seen = {};
