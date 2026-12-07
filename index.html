@@ -237,6 +237,8 @@
   .reveal.in .w { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .w { opacity: 1; transform: none; } }
   /* NGN doors drift past like a marquee */
+  .soon { display: inline-block; margin-bottom: 12px; padding: 6px 11px; border-radius: 99px; font: 700 12px/1 var(--text); color: var(--t);
+    border: 1px solid color-mix(in srgb, var(--t) 55%, transparent); background: color-mix(in srgb, var(--t) 12%, transparent); }
   .doors { overflow: hidden; margin-top: 26px; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
   .doors div { display: flex; gap: 14px; width: max-content; animation: drift 38s linear infinite; }
   .doors span { font: var(--hw) clamp(22px, 2.8vw, 38px)/1 var(--hf); padding: 18px 26px; border-radius: 18px; white-space: nowrap;
@@ -385,7 +387,26 @@
   .debate .grid { margin-top: 26px; }
   @media (max-width: 760px) { .rounds li { max-width: 92%; } }
   @media (prefers-reduced-motion: reduce) { .rounds li { opacity: 1; transform: none; transition: none; } }
+  /* match the device: phones, tablets and slower computers get the calm version (no moving glow, no glass blur) so words never flicker */
+  .lite .hero h1 .ch, .lite .pagehead h2 .w, .lite .sec h2 .w, .lite .beat h2 .w, .lite .card h3 .w, .lite .person h3 .w, .lite .vs .col.us h4, .lite .hero h1 .shimmer {
+    --sh: var(--c1); animation: none; filter: drop-shadow(0 2px 10px color-mix(in srgb, var(--c1) 45%, transparent)); }
+  .lite .doors span { animation: none; --sh: var(--c1); }
+  .lite .w { transform: translateY(.4em); transition: opacity .5s ease, transform .6s ease; transition-delay: calc(var(--wi) * 30ms); }
+  .lite .reveal.in .w { transform: none; }
+  .lite .hero h1 { transition: none; will-change: auto; transform: none !important; }
+  .lite .cta { animation: none; will-change: auto; }
+  .lite *, .lite *::before, .lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .lite .card, .lite .vs, .lite .bubble, .lite .facts li, .lite .match, .lite .chips li, .lite .person, .lite .music { background-color: rgba(20,8,12,.86); }
+  .lite #waves { filter: none; }
 </style>
+<script>
+  /* decide once, before the page draws: touch screens, small screens, few cores, little memory or data saver -> calm version */
+  (function () {
+    var n = navigator, c = n.connection || {};
+    if (matchMedia('(pointer: coarse)').matches || innerWidth <= 900 || (n.hardwareConcurrency || 8) <= 4 || (n.deviceMemory || 8) <= 4 || c.saveData)
+      document.documentElement.classList.add('lite');
+  })();
+</script>
 </head>
 <body>
 <canvas id="waves" aria-hidden="true"></canvas>
@@ -670,6 +691,17 @@
       </div>
 
       <div class="sec reveal">
+        <p class="kicker">Coming soon</p>
+        <h2>Step all the way inside.</h2>
+        <p class="lede">NGN ESTATES is the first estate. Here's what's on the way.</p>
+        <div class="grid">
+          <div class="card"><span class="soon">Coming soon</span><h3>NGN in VR</h3><p>Put on a headset and walk the estate for real: the Sanctuary, the studio and the halls all around you.</p></div>
+          <div class="card"><span class="soon">Coming soon</span><h3>NGN in AR</h3><p>Point your phone and bring the estate into your own room: a stage on your table, worship on your wall.</p></div>
+          <div class="card"><span class="soon">Coming soon</span><h3>More properties</h3><p>New estates are being built, each with its own rooms, its own music and its own host to welcome you in.</p></div>
+        </div>
+      </div>
+
+      <div class="sec reveal">
         <p class="kicker">Your site, built the NGN way</p>
         <h2>Don't make people read your website. Let them walk into it.</h2>
         <div class="grid">
@@ -876,13 +908,16 @@
   var c = document.getElementById('waves'), g = c.getContext('2d');
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W, H, dpr, cols, rows, mx = -9999, my = -9999, pull = 0;
+  var lite = function () { return document.documentElement.classList.contains('lite'); };
   function size() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
+    dpr = lite() ? 1 : Math.min(devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
     c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cols = Math.round(Math.min(150, W / 9)); rows = Math.round(Math.min(70, H / 11));
+    cols = Math.round(lite() ? Math.min(90, W / 12) : Math.min(150, W / 9)); rows = Math.round(lite() ? Math.min(44, H / 15) : Math.min(70, H / 11));
   }
-  addEventListener('resize', size); size();
+  // a phone's address bar sliding in and out only changes the height a little: don't wipe the sea for that
+  addEventListener('resize', function () { if (innerWidth !== W || Math.abs(innerHeight - H) > 160) size(); }); size();
+  var last = 0, slow = 0, seen = 0;
   var surge = 1, sparks = [], yaw = 0, camH = .62;
   for (var q = 0; q < 46; q++) sparks.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, v: .25 + Math.random() * .8, r: .6 + Math.random() * 1.8, w: .5 + Math.random() });
   window.waveSurge = function () { surge = 1; };
@@ -909,8 +944,11 @@
     if (h < .8) return mix(sea[1], sea[2], (h - .45) / .35);
     return mix(sea[2], sea[3], (h - .8) / .2);
   }
-  function frame(t) {
-    t *= .001; blendSea();
+  function frame(ms) {
+    if (!still && lite() && ms - last < 30) { requestAnimationFrame(frame); return; }   // 30 frames a second is plenty on a phone
+    if (!lite() && last && seen < 240) { seen++; if (ms - last > 26) slow++; if (seen === 240 && slow > 90) { document.documentElement.classList.add('lite'); size(); } }
+    last = ms;
+    var t = ms * .001; blendSea();
     g.globalCompositeOperation = 'destination-out';
     g.fillStyle = 'rgba(0,0,0,.34)'; g.fillRect(0, 0, W, H);
     g.globalCompositeOperation = 'lighter';
@@ -984,9 +1022,22 @@
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // reveal things as they scroll into view
+  // in at 12% visible, out only once fully gone (no in-out-in flicker at the edge); on calm devices, once in it stays
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { e.target.classList.toggle('in', e.isIntersecting); });
-  }, { threshold: .12 });
+    es.forEach(function (e) {
+      if (e.intersectionRatio >= .12) e.target.classList.add('in');
+      else if (!e.isIntersecting && !document.documentElement.classList.contains('lite')) e.target.classList.remove('in');
+    });
+  }, { threshold: [0, .12] });
+  // backup for fast flicks and jumps the observer can miss: anything on screen is shown
+  var tick = 0;
+  function onScreen() {
+    tick = 0; var pg = document.querySelector('.page.on'); if (!pg) return;
+    pg.querySelectorAll('.reveal:not(.in)').forEach(function (el) {
+      var r = el.getBoundingClientRect(); if (r.top < innerHeight * .88 && r.bottom > innerHeight * .12) el.classList.add('in');
+    });
+  }
+  addEventListener('scroll', function () { if (!tick) tick = setTimeout(onScreen, 120); }, { passive: true });
   window.revealPage = function (page) {
     page.querySelectorAll('.reveal').forEach(function (el) { el.classList.remove('in'); io.unobserve(el); io.observe(el); });
     // videos only play while their page is showing
