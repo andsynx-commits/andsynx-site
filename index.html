@@ -6,7 +6,9 @@
 <title>ANDSYNX · The New Vibe Tech</title>
 <meta name="description" content="ANDSYNX LLC, the new vibe of urban tech. We build vibe tech: apps and websites made for how you want people to feel. Home of ANORA, Eden and NGN ESTATES, plus AI courses and workflow training.">
 <meta name="theme-color" content="#0c0407">
-<link rel="icon" href="eden.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="andsynx-logo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Sora:wght@600;700&family=Josefin+Sans:wght@600;700&family=Big+Shoulders+Display:wght@800;900&family=Space+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -43,8 +45,7 @@
   header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
     padding: 22px clamp(18px, 4vw, 48px); background: linear-gradient(rgba(12,4,7,.92), rgba(12,4,7,.6) 60%, transparent); }
   .logo { font: 800 17px/1 var(--display); letter-spacing: .08em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-  .logo i { width: 28px; height: 28px; border-radius: 50%; background: conic-gradient(from 200deg, var(--amber), var(--coral), var(--volt), var(--amber));
-    animation: spin 9s linear infinite; box-shadow: 0 0 18px rgba(255,120,80,.5); }
+  .logo img { width: 30px; height: 30px; border-radius: 22%; display: block; box-shadow: 0 0 16px rgba(126,200,255,.45); }
   @keyframes spin { to { transform: rotate(1turn); } }
   nav { display: flex; gap: clamp(14px, 3.4vw, 46px); }
   nav a { font: var(--hw) 15px/1 var(--hf); letter-spacing: .04em; text-decoration: none; opacity: .8; padding: 8px 2px; position: relative; transition: opacity .3s; }
@@ -417,7 +418,7 @@
 </svg>
 
 <header>
-  <a class="logo" href="#home" data-page="home"><i></i>ANDSYNX</a>
+  <a class="logo" href="#home" data-page="home"><img src="andsynx-logo.png" alt="" width="30" height="30">ANDSYNX</a>
   <nav aria-label="Main">
     <a href="#anora" data-page="anora">ANORA</a>
     <a href="#eden" data-page="eden">EDEN</a>
