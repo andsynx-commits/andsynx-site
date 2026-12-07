@@ -130,6 +130,8 @@
   .store svg { width: 20px; height: 20px; fill: #fff; }
   .store span { display: flex; flex-direction: column; font: 600 15px/1.05 var(--text); }
   .store small { font-size: 10px; font-weight: 400; opacity: .8; }
+  a.store { color: #fff; text-decoration: none; transition: border-color .2s, transform .2s; }
+  a.store:hover, a.store:focus-visible { border-color: rgba(255,255,255,.6); transform: translateY(-2px); }
   .fine { font-size: 13px; color: var(--mute); margin: 16px 0 0; max-width: 60ch; text-shadow: 0 1px 3px #0c0407, 0 0 12px #0c0407; }
 
   .sec { padding: 70px 0; }
@@ -522,7 +524,7 @@
           <ul class="chips"><li class="hot">Debates you like a pro</li><li>16 faith traditions, one tap</li><li>Sources on every claim</li><li>Checked against the real text</li><li>Talk out loud, hear Eden answer</li></ul>
           <div class="actions">
             <a class="btn" href="https://argue-with-eden.onrender.com" target="_blank" rel="noopener">Ask Eden something hard</a>
-            <span class="store"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Available on</small>Google Play</span></span>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.andsynx.wordalive" target="_blank" rel="noopener" aria-label="Get Eden on Google Play"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Available on</small>Google Play</span></a>
             <span class="store"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Available on the</small>App Store</span></span>
           </div>
         </div>
