@@ -1045,10 +1045,10 @@ revealPage(document.querySelector('.page.on'));
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cv = document.getElementById('flyCanvas'), ctx = cv.getContext('2d'), bar = document.getElementById('flyBar');
   var beats = [].slice.call(fly.querySelectorAll('.beat')), welcome = document.getElementById('welcomeBeat');
-  // the flight is 143 still frames, drawn with a soft blend between neighbours: smooth on every phone and browser
+  // the flight is 132 still frames, drawn with a soft blend between neighbours: smooth on every phone and browser
   // pick the sharpest set this screen can show: the picture fills the screen, so a tall phone needs a wide frame too
-  var N = 143, dprC = Math.min(devicePixelRatio || 1, 2), need = Math.max(innerWidth, innerHeight * 16 / 9) * dprC;
-  var dir = need > 900 ? 'ngn/f1280/' : 'ngn/f720/', imgs = new Array(N), ok = new Array(N), started = false;
+  var N = 132, dprC = Math.min(devicePixelRatio || 1, 2), need = Math.max(innerWidth, innerHeight * 16 / 9) * dprC;
+  var dir = need > 2200 ? 'ngn/f2560/' : need > 1450 ? 'ngn/f1920/' : 'ngn/f1280/', imgs = new Array(N), ok = new Array(N), started = false;
   function load() {
     if (started) return; started = true;
     var order = [], seen = {};
