@@ -166,6 +166,8 @@
     box-shadow: 0 0 0 1px rgba(255,79,110,.15), 0 30px 90px -20px rgba(255,79,110,.45), 0 0 120px -30px rgba(255,154,61,.5); }
   .screen.tall { width: min(330px, 80%); margin: 0 auto; aspect-ratio: 9 / 16; }
   .screen.wide { aspect-ratio: 16 / 9; }
+  .sec.reel { text-align: center; }
+  .sec.reel .stage { max-width: 1040px; margin: 28px auto 0; }
   .screen video, .screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .screen .sound { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font: 600 13px/1 var(--text); color: #fff; padding: 9px 16px; border-radius: 99px;
     border: 1px solid rgba(255,255,255,.35); background: rgba(12,4,7,.55); backdrop-filter: blur(6px); cursor: pointer; }
@@ -709,6 +711,14 @@
     </div>
 
     <div class="wrap">
+      <div class="sec reel reveal" aria-labelledby="ngn-reel-h">
+        <p class="kicker">The NGN ESTATES commercial</p>
+        <h2 id="ngn-reel-h">Take the tour with Jackson.</h2>
+        <div class="stage"><div class="screen wide">
+          <video src="ngn-promo.mp4" poster="ngn-promo.jpg" muted loop playsinline preload="metadata" aria-label="NGN ESTATES commercial, hosted by Jackson"></video>
+          <button type="button" class="sound">Tap for sound</button>
+        </div></div>
+      </div>
       <div class="sec story reveal">
         <p class="kicker">This is church in a different way</p>
         <h2>Beyond your imagination.</h2>
