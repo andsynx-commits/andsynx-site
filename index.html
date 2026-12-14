@@ -178,6 +178,11 @@
     background: linear-gradient(100deg, var(--amber), var(--coral)); color: #1a0608; transition: transform .3s, box-shadow .3s; box-shadow: 0 10px 30px -8px rgba(255,79,110,.6); border: 0; cursor: pointer; }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -8px rgba(255,79,110,.8); }
   .btn.ghost { background: transparent; color: var(--paper); border: 1px solid rgba(255,244,234,.3); box-shadow: none; }
+  a.badge { display: inline-flex; align-items: center; line-height: 0; transition: transform .2s; }
+  a.badge:hover, a.badge:focus-visible { transform: translateY(-2px); }
+  a.badge img { display: block; }
+  a.badge .apple { height: 46px; width: auto; }
+  a.badge .play { height: 68px; width: auto; margin: -11px; }
   .store { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 12px; background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.22); }
   .store svg { width: 20px; height: 20px; fill: #fff; }
   .store span { display: flex; flex-direction: column; font: 600 15px/1.05 var(--text); }
@@ -533,7 +538,7 @@
         </div>
         <div class="actions"><a class="btn" href="#consult" data-page="consult">Start with a consultation</a></div>
       </div>
-      <footer><p>© 2026 ANDSYNX LLC, New Jersey, USA.</p><p>Google Play is a trademark of Google LLC. App Store is a service mark of Apple Inc.</p></footer>
+      <footer><p>© 2026 ANDSYNX LLC, New Jersey, USA.</p><p>Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p></footer>
     </div>
   </section>
 
@@ -547,8 +552,8 @@
           <ul class="chips"><li class="hot">Plays your songs</li><li class="hot">Records your songs</li><li>Talks with you out loud</li><li>Remembers your people and moments</li><li>Your songs and photos on your memories</li><li>Dreams about you while you're away</li><li>No ads, nothing sold</li></ul>
           <div class="actions">
             <a class="btn" href="https://anora-7sak.onrender.com" target="_blank" rel="noopener">Try ANORA</a>
-            <a class="store" href="https://play.google.com/store/apps/details?id=app.anora.android" target="_blank" rel="noopener" aria-label="Get ANORA on Google Play"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Available on</small>Google Play</span></a>
-            <span class="store"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Coming soon to the</small>App Store</span></span>
+            <a class="badge" href="https://play.google.com/store/apps/details?id=app.anora.android" target="_blank" rel="noopener"><img class="play" src="google-play-badge.png" alt="Get ANORA on Google Play" width="646" height="250"></a>
+            <a class="badge" href="https://apps.apple.com/us/app/anora-my-ai-diary/id6835477642" target="_blank" rel="noopener"><img class="apple" src="app-store-badge.svg" alt="Download ANORA on the App Store" width="120" height="40"></a>
           </div>
         </div>
       </div>
@@ -608,8 +613,8 @@
           <ul class="chips"><li class="hot">Debates you like a pro</li><li>16 faith traditions, one tap</li><li>Sources on every claim</li><li>Checked against the real text</li><li>Talk out loud, hear Eden answer</li></ul>
           <div class="actions">
             <a class="btn" href="https://argue-with-eden.onrender.com" target="_blank" rel="noopener">Ask Eden something hard</a>
-            <a class="store" href="https://play.google.com/store/apps/details?id=com.andsynx.wordalive" target="_blank" rel="noopener" aria-label="Get Eden on Google Play"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Available on</small>Google Play</span></a>
-            <span class="store"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Coming soon to the</small>App Store</span></span>
+            <a class="badge" href="https://play.google.com/store/apps/details?id=com.andsynx.wordalive" target="_blank" rel="noopener"><img class="play" src="google-play-badge.png" alt="Get Eden on Google Play" width="646" height="250"></a>
+            <a class="badge" href="https://apps.apple.com/us/app/eden-aysr/id6840409161" target="_blank" rel="noopener"><img class="apple" src="app-store-badge.svg" alt="Download Eden on the App Store" width="120" height="40"></a>
           </div>
         </div>
       </div>
@@ -868,7 +873,7 @@
         <p class="fine">Pricing is worked out in the consultation, based on your business and what you want automated.</p>
         <div class="actions"><a class="btn" href="#consult" data-page="consult">Start with a consultation</a></div>
       </div>
-      <footer><p>© 2026 ANDSYNX LLC, New Jersey, USA.</p><p>Google Play is a trademark of Google LLC. App Store is a service mark of Apple Inc.</p></footer>
+      <footer><p>© 2026 ANDSYNX LLC, New Jersey, USA.</p><p>Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p></footer>
     </div>
   </section>
 
@@ -971,7 +976,7 @@
         <div class="full actions" style="margin:0"><button class="btn" type="submit">Open in my email app</button></div>
         <p class="full fine" style="margin:0">This opens your own email app with your message ready to send to Aaron and Jahospel. Nothing is sent until you press send there.</p>
       </form>
-      <footer><p>© 2026 ANDSYNX LLC, New Jersey, USA.</p><p>Google Play is a trademark of Google LLC. App Store is a service mark of Apple Inc.</p></footer>
+      <footer><p>© 2026 ANDSYNX LLC, New Jersey, USA.</p><p>Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p></footer>
     </div>
   </section>
 </main>
