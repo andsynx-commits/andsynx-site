@@ -411,6 +411,11 @@
   .story-cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 60px); margin-top: 30px; align-items: start; }
   .story .big { margin: 0; font: 500 clamp(20px, 2vw, 27px)/1.45 var(--text); color: var(--paper); }
   .story .body { max-width: none; }
+  /* NGN live features: the 2027 live-UI colors (blue #1D4ABF, sand #D8C7B5, mist #71858A on black) */
+  #ngn .ngn-live { --t: #D8C7B5; --tg: rgba(58,107,224,.45); --c1: #3A6BE0; --c2: #D8C7B5; --c3: #71858A; }
+  #ngn .ngn-live .card { background: #0b0b0b; border-color: rgba(113,133,138,.45); }
+  #ngn .ngn-live .pill { display: inline-block; margin-bottom: 12px; padding: 6px 12px; border-radius: 99px; font: 700 12px/1 var(--text); color: #fff; background: #1D4ABF; }
+  #ngn .ngn-live .card p { color: #D8C7B5; }
   .facts { list-style: none; padding: 0; margin: 44px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .facts li { padding: 22px; border-radius: 20px; background: rgba(28,10,16,.55); border: 1px solid color-mix(in srgb, var(--t) 22%, transparent); backdrop-filter: blur(10px); }
   .facts b { display: block; font: 900 clamp(38px, 4.4vw, 60px)/1 var(--hf); color: var(--t); text-shadow: 0 0 24px var(--tg); }
@@ -745,11 +750,52 @@
           </div>
         </div>
         <ul class="facts">
-          <li><b>12+</b><span>rooms to walk through</span></li>
+          <li><b>30</b><span>rooms to walk through</span></li>
           <li><b>1,000+</b><span>books in the Library</span></li>
           <li><b>24/7</b><span>open, day or night</span></li>
           <li><b>0</b><span>downloads needed</span></li>
         </ul>
+      </div>
+
+      <div class="sec reveal">
+        <p class="kicker">Inside the estate now</p>
+        <h2>A whole lot more rooms.</h2>
+        <p class="lede">NGN ESTATES keeps growing. The house is still the heart of it, and now there's a WareHouse next door, a dome theatre out back and a stage and memorial on the lawn.</p>
+        <div class="grid ngn-places">
+          <div class="card"><span class="soon">New</span><h3>The NGN WareHouse</h3><p>A whole second building. A lobby with live jazz, the NGN MUSIC store with its guitar wall, keyboards and DJ desk, the NGN Recording Studio, NGN Designs, a lounge, a dining table and an upstairs walkway with a unit for lease.</p></div>
+          <div class="card"><span class="soon">New</span><h3>The drum room</h3><p>Home of Kwesi "Ayo KWe" Robinson, NGN's Featured Ambassador Drummer. His name lights up in neon over the drumsticks, and his videos take turns with the hottest drum clips of the month.</p></div>
+          <div class="card"><span class="soon">New</span><h3>NGN Finance</h3><p>Wael Fouda's room. His lessons play on the wall, the laptops open the Ask Wael board for your questions, and the top finance videos play in between.</p></div>
+          <div class="card"><span class="soon">New</span><h3>The NGN Board Room</h3><p>A real meeting room. Members meet on video, and the cameras show up right on the Board Room wall. Owners can send guest passes for a day, a week or a month.</p></div>
+          <div class="card"><span class="soon">New</span><h3>Dr. Greene's office</h3><p>The President Ambassador's office. Walk in, read his bio and book a meeting, with his own smooth jazz radio playing. The desk stays his.</p></div>
+          <div class="card"><span class="soon">New</span><h3>NGN DST, the dome</h3><p>A concert dome behind the house. Walk the floor, climb to the top row or stand behind the drums, the keys or the DJ desk on stage.</p></div>
+          <div class="card"><h3>NGN MAIN STAGE</h3><p>An outdoor stage and giant screen on the lawn beside the house.</p></div>
+          <div class="card"><h3>Cloud of Witnesses</h3><p>A memorial wall on the lawn. Tap a panel to come close and read the names of the leaders who carried us here.</p></div>
+          <div class="card"><h3>NGN Culinary Arts</h3><p>The kitchen, with guest chef Chef Steph cooking on the screen behind the stove.</p></div>
+          <div class="card"><h3>And the house</h3><p>The Great Room, Studio One and the vocal booth, the DJ booth, the Sanctuary, the Library and Reading Room, the Art Gallery, the Hall of Fame, the artist rooms, creative rooms for rent and the Merch Salon.</p></div>
+        </div>
+      </div>
+
+      <div class="sec reveal ngn-live">
+        <p class="kicker">Go live inside NGN</p>
+        <h2>Live, together.</h2>
+        <p class="lede">NGN isn't only a place to walk through. It's a place to show up, talk and go live.</p>
+        <div class="grid">
+          <div class="card"><span class="pill">Live Now</span><h3>Swipe through who's live</h3><p>When someone goes live, a Live Now button appears. Swipe up through the shows, full screen, the way you already do on your phone.</p></div>
+          <div class="card"><span class="pill">Hearts + gifts</span><h3>Show love</h3><p>Double-tap to send hearts for free. Send a gift to the performer: $1 Love, $5 Crown, $10 Golden Mic or $25 The Estate.</p></div>
+          <div class="card"><span class="pill">Live Stage</span><h3>Go live from the dome</h3><p>Your show fills the whole NGN DST dome and the Main Stage, for every visitor on the estate. New members get their first 7 days free through January 31.</p></div>
+          <div class="card"><span class="pill">Lounges</span><h3>Always-open chat rooms</h3><p>The Lobby, Music, Faith, Business, Creators and Live Talk. Anyone can read along, and members sign in to post. The lounges stay clean: links, contact details and swearing are held back.</p></div>
+        </div>
+      </div>
+
+      <div class="sec reveal">
+        <p class="kicker">Always something new</p>
+        <h2>The rooms keep themselves fresh.</h2>
+        <div class="grid">
+          <div class="card"><h3>Top videos, every room</h3><p>The Sanctuary, the drum room, NGN Finance and the lounge play the most-watched videos on their subject, refreshed through the day, and they learn what visitors replay.</p></div>
+          <div class="card"><h3>Commercial breaks done right</h3><p>Short breaks of one or two spots, then a few minutes of rest. Never two at once, never over Jaxon, and the room goes quiet while they play.</p></div>
+          <div class="card"><h3>Get the apps</h3><p>ANORA and EDEN AYSR, right from the estate, on the App Store and Google Play.</p></div>
+          <div class="card"><h3>A safe, healthy site</h3><p>A lock and a green light in the top bar show the estate is running well. Tap it to see what's working.</p></div>
+        </div>
       </div>
 
       <div class="sec reveal">
