@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NGN ESTATES · A world beyond your imagination | ANDSYNX · The New Vibe Tech</title>
+<meta name="description" content="ANDSYNX LLC, the new vibe of urban tech. We build vibe tech: apps and websites made for how you want people to feel. Home of ANORA, Eden and NGN ESTATES, plus AI courses and workflow training.">
+<meta name="theme-color" content="#0c0407">
+<link rel="icon" href="favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" href="andsynx-logo.png?v=3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Sora:wght@600;700&family=Josefin+Sans:wght@600;700&family=Big+Shoulders+Display:wght@800;900&family=Space+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0c0407;        /* ember black: the picture's navy, reversed */
+    --deep: #1c0a10;
+    --amber: #ff9a3d;      /* the picture's cyan, reversed */
+    --coral: #ff4f6e;
+    --volt: #3d7bff;       /* the picture's red/yellow sparks, reversed */
+    --paper: #fff4ea;
+    --mute: #c9b3aa;
+    --display: 'Syne', system-ui, sans-serif;
+    --hf: 'Syne', system-ui, sans-serif; --hw: 800;
+    --text: 'Instrument Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--ink); color: var(--paper); font: 400 17px/1.6 var(--text); }
+  body { overflow-x: hidden; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; border-radius: 4px; }
+
+  /* the live wave field sits behind every page */
+  body::before { content: ''; position: fixed; inset: -10%; z-index: 0; pointer-events: none;
+    background: radial-gradient(40% 45% at 45% 48%, var(--tg, rgba(255,79,110,.30)), transparent 70%), radial-gradient(30% 35% at 62% 40%, rgba(255,154,61,.22), transparent 70%),
+      radial-gradient(25% 30% at 30% 62%, rgba(61,123,255,.18), transparent 70%);
+    animation: haze 16s ease-in-out infinite alternate; }
+  @keyframes haze { to { transform: translate3d(4%, -3%, 0) scale(1.08); } }
+  #waves { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; filter: saturate(1.35); }
+  .grain { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(120% 90% at 50% 40%, transparent 40%, rgba(12,4,7,.75) 100%); }
+
+  /* top bar */
+  header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+    padding: 22px clamp(18px, 4vw, 48px); background: linear-gradient(rgba(12,4,7,.92), rgba(12,4,7,.6) 60%, transparent); }
+  .logo { font: 800 17px/1 var(--display); letter-spacing: .08em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo img { width: 30px; height: 30px; border-radius: 22%; display: block; box-shadow: 0 0 16px rgba(126,200,255,.45); }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  nav { display: flex; gap: clamp(14px, 3.4vw, 46px); }
+  nav a { font: var(--hw) 15px/1 var(--hf); letter-spacing: .04em; text-decoration: none; opacity: .8; padding: 8px 2px; position: relative; transition: opacity .3s; }
+  nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--amber), var(--coral));
+    transform: scaleX(0); transform-origin: left; transition: transform .4s; }
+  nav a:hover, nav a[aria-current="page"] { opacity: 1; }
+  nav a[aria-current="page"]::after, nav a:hover::after { transform: scaleX(1); }
+
+  /* the menu is a row of 3D app icons with their names under them: each one floats, catches a light sweep,
+     tips toward you on hover and glows when its page is open (Keyz, 2026-12-07) */
+  nav.dock { gap: clamp(12px, 2.2vw, 30px); perspective: 600px; }
+  nav.dock a { display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 0; opacity: 1;
+    animation: dockbob 4.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.73s); }
+  nav.dock a::after { content: none; }
+  nav.dock .tile { position: relative; display: block; width: 50px; height: 50px; border-radius: 14px; overflow: hidden;
+    background: var(--t2); transform: rotateX(16deg); transform-style: preserve-3d;
+    transition: transform .45s cubic-bezier(.2,.9,.25,1.25), box-shadow .45s;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -4px 7px rgba(0,0,0,.35),
+      0 4px 0 color-mix(in srgb, var(--t2) 55%, #000), 0 7px 0 rgba(0,0,0,.35), 0 14px 22px rgba(0,0,0,.6), 0 0 16px var(--tg); }
+  nav.dock .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  nav.dock .tile::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(160deg, rgba(255,255,255,.5), rgba(255,255,255,.1) 36%, transparent 52%); }
+  nav.dock .tile::before { content: ''; position: absolute; inset: -40%; z-index: 1; pointer-events: none;
+    background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%);
+    transform: translateX(-120%); animation: sheen 6.5s ease-in-out infinite; animation-delay: calc(var(--i) * .55s); }
+  nav.dock b { font: var(--hw) 11px/1 var(--hf); letter-spacing: .08em; color: var(--t); text-shadow: 0 0 12px var(--tg), 0 1px 2px #0c0407; opacity: .85; transition: opacity .3s; }
+  nav.dock a:hover .tile, nav.dock a:focus-visible .tile { transform: translateY(-7px) rotateX(-6deg) rotateY(-14deg) scale(1.13);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -4px 7px rgba(0,0,0,.3),
+      0 4px 0 color-mix(in srgb, var(--t2) 55%, #000), 0 10px 0 rgba(0,0,0,.25), 0 22px 30px rgba(0,0,0,.6), 0 0 30px var(--tg); }
+  nav.dock a[aria-current="page"] .tile { transform: rotateX(0) scale(1.08);
+    box-shadow: 0 0 0 2px var(--t), inset 0 1px 0 rgba(255,255,255,.5), 0 4px 0 color-mix(in srgb, var(--t2) 55%, #000),
+      0 14px 24px rgba(0,0,0,.6), 0 0 34px var(--tg), 0 0 60px var(--tg); }
+  nav.dock a:hover b, nav.dock a[aria-current="page"] b { opacity: 1; }
+  nav.dock a:focus-visible { outline: none; }
+  nav.dock a:focus-visible b { text-decoration: underline; }
+  /* Business, Courses and Consultation live in a drop-down beside the icons (Keyz, 2026-12-07) */
+  nav.dock .more { position: relative; align-self: flex-start; margin-top: 11px; }
+  .more-btn { display: flex; align-items: center; gap: 7px; font: 700 12px/1 var(--display); letter-spacing: .1em; color: var(--paper); cursor: pointer;
+    background: rgba(20,8,12,.55); border: 1px solid rgba(255,244,234,.22); border-radius: 99px; padding: 10px 14px; backdrop-filter: blur(10px);
+    transition: border-color .3s, box-shadow .3s; }
+  .more-btn svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+  .more-btn:hover, .more-btn[aria-expanded="true"], .more.here .more-btn { border-color: var(--amber); box-shadow: 0 0 18px rgba(255,120,80,.35); }
+  .more-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .more-menu { position: absolute; right: 0; top: calc(100% + 10px); min-width: 190px; padding: 8px; border-radius: 16px; display: grid; gap: 2px;
+    background: rgba(20,8,12,.94); border: 1px solid rgba(255,244,234,.14); backdrop-filter: blur(16px); box-shadow: 0 18px 40px rgba(0,0,0,.55);
+    opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .25s, transform .25s, visibility 0s .25s; }
+  .more-btn[aria-expanded="true"] + .more-menu { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .25s; }
+  nav.dock .more-menu a { display: block; font: var(--hw) 15px/1 var(--hf); letter-spacing: .03em; color: var(--t); padding: 13px 14px; border-radius: 10px;
+    animation: none; text-decoration: none; }
+  nav.dock .more-menu a:hover, nav.dock .more-menu a:focus-visible, nav.dock .more-menu a[aria-current="page"] { background: rgba(255,244,234,.07); text-shadow: 0 0 14px var(--tg); }
+  @keyframes dockbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @keyframes sheen { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+  @media (prefers-reduced-motion: reduce) { nav.dock a, nav.dock .tile::before { animation: none; } }
+
+  /* pages fade in and out */
+  main { position: relative; z-index: 2; }
+  .page { position: absolute; inset: 0 0 auto 0; min-height: 100vh; opacity: 0; visibility: hidden; transform: translateY(18px) scale(.99);
+    transition: opacity .7s ease, transform .9s cubic-bezier(.2,.7,.2,1), visibility 0s linear .7s; }
+  .page.on { position: relative; opacity: 1; visibility: visible; transform: none; transition: opacity .8s ease .15s, transform 1s cubic-bezier(.2,.7,.2,1) .15s, visibility 0s; }
+
+  /* home banner */
+  .hero { min-height: 100vh; padding: 150px clamp(18px, 4vw, 48px) 40px; display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto auto; gap: 0 40px; }
+  .hero h1 { grid-column: 1 / -1; grid-row: 2; align-self: end; margin: 0; font: var(--hw) min(7.4vw, 13vh, 132px)/1 var(--hf); letter-spacing: -.03em; text-transform: uppercase; }
+  .hero h1 .l1 { display: block; white-space: nowrap; }
+  .hero h1 .l2 { display: block; text-align: right; white-space: nowrap; }
+  .hero h1 span span { display: inline-block; }
+  .shimmer { background: linear-gradient(100deg, var(--paper) 0 38%, var(--amber) 46%, var(--coral) 52%, var(--paper) 60% 100%);
+    background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s ease-in-out infinite; }
+  @keyframes sheen { 0%,100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+  .hero .tag { grid-column: 1; grid-row: 3; max-width: 34ch; margin: 22px 0 0; font-size: clamp(17px, 1.6vw, 22px); color: var(--paper); }
+  .hero .tag b { font-weight: 600; color: var(--amber); }
+  .hero ul { grid-column: 2; grid-row: 1; align-self: end; list-style: none; margin: 0 0 24px; text-shadow: 0 1px 3px #0c0407, 0 0 14px #0c0407, 0 0 24px #0c0407; padding: 0; font-size: 15px; line-height: 1.8; text-align: left; }
+  .hero ul li { opacity: .9; }
+  .hero .means { grid-column: 1; grid-row: 1; align-self: end; margin: 0 0 24px; font: italic 400 clamp(16px, 1.5vw, 20px)/1.4 var(--text); color: #ecd9cf; text-shadow: 0 1px 12px #0c0407; }
+  .hero .means b { font: 800 .85em/1 var(--display); font-style: normal; letter-spacing: .06em; color: var(--amber); margin-right: .4em; }
+  .hero h1 { transform-style: preserve-3d; transition: transform .4s ease-out; will-change: transform; }
+  .hero h1 .shimmer { text-shadow: none; filter: drop-shadow(0 2px 1px color-mix(in srgb, var(--sh) 70%, #000)) drop-shadow(0 8px 16px color-mix(in srgb, var(--sh) 60%, transparent)) drop-shadow(0 0 26px color-mix(in srgb, var(--sh) 35%, transparent)); animation: sheen 7s ease-in-out infinite, shade 6s linear infinite; }
+  .on .hero h1 .shimmer { animation: rise 1.1s cubic-bezier(.2,.7,.2,1) .32s forwards, sheen 7s ease-in-out infinite, shade 6s linear infinite; }
+  .hero h1 .ch { display: inline-block; animation: bob 4.2s ease-in-out infinite, shade 6s linear infinite; animation-delay: calc(var(--i) * -.23s), calc(var(--i) * -.3s); }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-.06em) rotate(-1.2deg); } }
+  .occ { display: inline-block; color: var(--amber); font-weight: 600; transition: opacity .45s, transform .45s, filter .45s; }
+  .occ.out { opacity: 0; transform: translateY(-.5em); filter: blur(4px); }
+  .cta { will-change: transform; animation: glowpulse 2.8s ease-in-out infinite; }
+  @keyframes glowpulse { 50% { box-shadow: 0 10px 50px rgba(61,123,255,.85), 0 0 0 6px rgba(61,123,255,.15); } }
+  .cta { position: fixed; right: clamp(18px, 3vw, 36px); bottom: clamp(18px, 3vw, 30px); z-index: 11; font: 700 15px/1 var(--display); text-decoration: none;
+    padding: 16px 26px; border-radius: 99px; background: var(--volt); color: #fff; box-shadow: 0 10px 34px rgba(61,123,255,.45); transition: transform .3s, box-shadow .3s; }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 44px rgba(61,123,255,.65); }
+
+  .rise { opacity: 0; transform: translateY(40px); }
+  .on .rise { animation: rise 1.1s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--d, 0) * 120ms + 200ms); }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  /* each page tints the sea differently */
+  #waves { transition: filter 1.4s ease, opacity 1.4s ease; }
+  body[data-page="anora"] #waves { opacity: .55; }
+  body[data-page="eden"] #waves { opacity: .5; }
+  body[data-page="ngn"] #waves { opacity: .6; }
+  body[data-page="business"] #waves { opacity: .5; }
+  body[data-page="learn"] #waves { opacity: .5; }
+  body[data-page="consult"] #waves { opacity: .45; }
+
+  .wrap { width: min(1180px, 100% - 2 * clamp(18px, 4vw, 48px)); margin: 0 auto; }
+  .pagehead { padding: 170px 0 40px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .kicker { font: 500 15px/1.4 var(--text); color: var(--amber); margin: 0 0 14px; }
+  .pagehead h2, .sec h2 { margin: 0; font: var(--hw) clamp(34px, 4.6vw, 70px)/1.05 var(--hf); font-style: var(--hs, normal); letter-spacing: 0;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s ease-out; transform-style: preserve-3d; }
+  .sec h2 { font-size: clamp(28px, 3.6vw, 50px); }
+  .lede { font-size: clamp(18px, 1.6vw, 21px); color: var(--paper); max-width: 36ch; margin: 22px 0 0; }
+  .body { color: #e3cfc6; max-width: 60ch; text-shadow: 0 1px 3px #0c0407, 0 0 14px #0c0407; }
+  .body p { margin: 0 0 1em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .chips li { padding: 9px 15px; border-radius: 99px; font-size: 14px; background: rgba(255,244,234,.06); border: 1px solid rgba(255,244,234,.14); backdrop-filter: blur(8px); }
+
+  /* the "experience it" stage: a glowing screen that tilts toward the pointer */
+  .stage { position: relative; perspective: 1000px; }
+  .screen { position: relative; border-radius: 26px; overflow: hidden; transform-style: preserve-3d; transition: transform .25s ease-out;
+    background: #000; border: 1px solid rgba(255,244,234,.16);
+    box-shadow: 0 0 0 1px rgba(255,79,110,.15), 0 30px 90px -20px rgba(255,79,110,.45), 0 0 120px -30px rgba(255,154,61,.5); }
+  .screen.tall { width: min(330px, 80%); margin: 0 auto; aspect-ratio: 9 / 16; }
+  .screen.wide { aspect-ratio: 16 / 9; }
+  .sec.reel { text-align: center; }
+  .sec.reel .stage { max-width: 1040px; margin: 28px auto 0; }
+  .sec.reel .screen.tall { width: min(400px, 86%); }
+  .pagehead.solo { grid-template-columns: 1fr; max-width: 860px; padding-bottom: 10px; }
+  .screen video, .screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .screen .sound { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font: 600 13px/1 var(--text); color: #fff; padding: 9px 16px; border-radius: 99px;
+    border: 1px solid rgba(255,255,255,.35); background: rgba(12,4,7,.55); backdrop-filter: blur(6px); cursor: pointer; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 30px 0 0; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: var(--hw) 15px/1 var(--hf); text-decoration: none; padding: 15px 24px; border-radius: 99px;
+    background: linear-gradient(100deg, var(--amber), var(--coral)); color: #1a0608; transition: transform .3s, box-shadow .3s; box-shadow: 0 10px 30px -8px rgba(255,79,110,.6); border: 0; cursor: pointer; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -8px rgba(255,79,110,.8); }
+  .btn.ghost { background: transparent; color: var(--paper); border: 1px solid rgba(255,244,234,.3); box-shadow: none; }
+  a.badge { display: inline-flex; align-items: center; line-height: 0; transition: transform .2s; }
+  a.badge:hover, a.badge:focus-visible { transform: translateY(-2px); }
+  a.badge img { display: block; }
+  a.badge .apple { height: 46px; width: auto; }
+  a.badge .play { height: 68px; width: auto; margin: -11px; }
+  .store { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 12px; background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.22); }
+  .store svg { width: 20px; height: 20px; fill: #fff; }
+  .store span { display: flex; flex-direction: column; font: 600 15px/1.05 var(--text); }
+  .store small { font-size: 10px; font-weight: 400; opacity: .8; }
+  a.store { color: #fff; text-decoration: none; transition: border-color .2s, transform .2s; }
+  a.store:hover, a.store:focus-visible { border-color: rgba(255,255,255,.6); transform: translateY(-2px); }
+  .fine { font-size: 13px; color: var(--mute); margin: 16px 0 0; max-width: 60ch; text-shadow: 0 1px 3px #0c0407, 0 0 12px #0c0407; }
+
+  .sec { padding: 70px 0; }
+  .sec > p.body { margin-top: 14px; }
+
+  /* comparison: pick a category, see how it stacks up */
+  .vs { margin-top: 30px; border-radius: 24px; padding: clamp(18px, 3vw, 34px); background: rgba(28,10,16,.62); border: 1px solid rgba(255,244,234,.1); backdrop-filter: blur(14px); }
+  .vs [role="tablist"] { display: flex; flex-wrap: wrap; gap: 8px; }
+  .vs [role="tab"] { font: 500 14px/1 var(--text); color: var(--paper); padding: 11px 17px; border-radius: 99px; background: transparent; border: 1px solid rgba(255,244,234,.2); cursor: pointer; transition: background .3s, color .3s; }
+  .vs [role="tab"][aria-selected="true"] { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .vs .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+  .vs .col { border-radius: 18px; padding: 20px 22px; transition: opacity .45s, transform .45s; }
+  .vs .them { background: rgba(255,244,234,.05); border: 1px solid rgba(255,244,234,.08); }
+  .vs .us { background: linear-gradient(140deg, rgba(255,154,61,.16), rgba(255,79,110,.16)); border: 1px solid rgba(255,120,90,.4); }
+  .vs .col h4 { margin: 0 0 8px; font: var(--hw) 15px/1.3 var(--hf); letter-spacing: .02em; }
+  .vs .col p { margin: 0; }
+  .vs .them p { color: var(--mute); }
+  .vs .swap .col { opacity: 0; transform: translateY(10px); }
+
+  /* cards that glow where the pointer is */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 30px; }
+  .card { position: relative; display: block; text-decoration: none; padding: 26px; border-radius: 22px; overflow: hidden; min-height: 210px;
+    background: rgba(28,10,16,.6); border: 1px solid rgba(255,244,234,.1); backdrop-filter: blur(12px); transition: transform .35s, border-color .35s; }
+  .card::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s;
+    background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(255,140,80,.22), transparent 60%); }
+  .card:hover { transform: translateY(-4px); border-color: rgba(255,140,80,.45); }
+  .card:hover::before { opacity: 1; }
+  .card img { width: 54px; height: 54px; border-radius: 14px; object-fit: cover; display: block; margin-bottom: 18px; }
+  .card h3 { margin: 0 0 8px; font: var(--hw) 22px/1.2 var(--hf); font-style: var(--hs, normal); }
+  .card p { margin: 0; color: var(--mute); font-size: 15px; }
+  .card .go { position: absolute; right: 22px; top: 24px; font: 600 12px/1 var(--text); color: var(--amber); }
+  .card .go + h3 { margin-top: 22px; }
+
+  /* ANORA's music: an equalizer that never stops */
+  .chips li.hot { background: linear-gradient(100deg, var(--amber), var(--coral)); color: #1a0608; border-color: transparent; font-weight: 600; }
+  .music { position: relative; margin-top: 10px; padding: clamp(28px, 4vw, 54px); border-radius: 30px; overflow: hidden;
+    background: radial-gradient(120% 140% at 0% 0%, rgba(255,154,61,.22), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(255,79,110,.24), transparent 55%), rgba(28,10,16,.72);
+    border: 1px solid rgba(255,140,80,.35); backdrop-filter: blur(14px); }
+  .music h2 { max-width: 16ch; }
+  .music .card.note { background: rgba(12,4,7,.55); }
+  .music .card.note h3 { color: var(--amber); }
+  .eq { position: absolute; right: clamp(20px, 4vw, 54px); top: clamp(24px, 4vw, 50px); display: flex; align-items: flex-end; gap: 5px; height: 110px; opacity: .9; }
+  .eq i { width: 7px; height: 100%; border-radius: 4px; background: linear-gradient(var(--volt), var(--coral) 45%, var(--amber)); transform-origin: bottom;
+    animation: bar 1.1s ease-in-out infinite alternate; }
+  .eq i:nth-child(odd) { animation-duration: .8s; } .eq i:nth-child(3n) { animation-duration: 1.4s; } .eq i:nth-child(4n+1) { animation-delay: -.5s; } .eq i:nth-child(5n+2) { animation-delay: -.9s; }
+  @keyframes bar { from { transform: scaleY(.12); } to { transform: scaleY(1); } }
+  @media (max-width: 760px) { .eq { position: static; height: 60px; margin-bottom: 18px; } }
+  /* every subject wears its own theme colour */
+  [data-page="anora"], #anora { --t: #f08cff; --t2: #8a4dff; --tg: rgba(214,110,255,.5); --hf: 'Sora', system-ui, sans-serif; --hw: 700; }
+  [data-page="eden"], #eden { --t: #4fe39a; --t2: #0b8a52; --tg: rgba(70,230,150,.45); --hf: 'Josefin Sans', system-ui, sans-serif; --hw: 700; }
+  [data-page="ngn"], #ngn { --t: #f3b54a; --t2: #c9781c; --tg: rgba(240,170,60,.45); --hf: 'Big Shoulders Display', system-ui, sans-serif; --hw: 900; }
+  [data-page="business"], #business { --t: #3fe6cf; --t2: #0aa596; --tg: rgba(50,225,200,.45); --hf: 'Space Grotesk', system-ui, sans-serif; --hw: 700; }
+  [data-page="learn"], #learn { --t: #78a2ff; --t2: #3d7bff; --tg: rgba(61,123,255,.5); --hf: 'Space Grotesk', system-ui, sans-serif; --hw: 700; }
+  [data-page="consult"], #consult { --t: #ff7a8e; --t2: #ff4f6e; --tg: rgba(255,79,110,.45); --hf: 'Syne', system-ui, sans-serif; --hw: 800; }
+  nav a[data-page] { color: var(--t); opacity: .9; }
+  nav a[data-page]::after { background: var(--t); box-shadow: 0 0 12px var(--tg); }
+  nav a[aria-current="page"] { text-shadow: 0 0 18px var(--tg); }
+  .page[id] .kicker, .page[id] .music .card.note h3 { color: var(--t); }
+  .page[id] .btn { background: linear-gradient(100deg, var(--t), var(--t2)); color: #0c0407; box-shadow: 0 10px 30px -8px var(--tg); }
+  .page[id] .btn.ghost { background: transparent; color: var(--paper); }
+  .page[id] .chips li.hot { background: linear-gradient(100deg, var(--t), var(--t2)); color: #0c0407; }
+  .page[id] .vs .us { background: linear-gradient(140deg, color-mix(in srgb, var(--t) 18%, transparent), color-mix(in srgb, var(--t2) 18%, transparent)); border-color: color-mix(in srgb, var(--t) 50%, transparent); }
+  .page[id] .screen { box-shadow: 0 0 0 1px color-mix(in srgb, var(--t) 25%, transparent), 0 30px 90px -20px var(--tg), 0 0 120px -30px var(--tg); }
+  .page[id] .card:hover { border-color: color-mix(in srgb, var(--t) 55%, transparent); }
+  .page[id] .card::before { background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--t) 24%, transparent), transparent 60%); }
+  #home .card[data-page] .go, .page[id] .card .go { color: var(--t); }
+  #anora .music { background: radial-gradient(120% 140% at 0% 0%, rgba(150,90,255,.28), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(255,90,200,.24), transparent 55%), rgba(20,10,30,.72);
+    border-color: rgba(169,139,255,.4); }
+  #anora .eq i { background: linear-gradient(#ff7ad9, #c77dff 45%, #7b3fe4); }
+  .music .grid { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 760px) { .music .grid { grid-template-columns: 1fr; } }
+  #home, [data-page="home"] { --t: #ff9a3d; --t2: #ff4f6e; --tg: rgba(255,79,110,.4); --hf: 'Syne', system-ui, sans-serif; --hw: 800; --hs: normal; }
+  nav a[data-page] { font-style: normal; }
+  #ngn .pagehead h2, #ngn .sec h2 { font-size: clamp(40px, 5.6vw, 86px); letter-spacing: .01em; }
+  #ngn .doors span { letter-spacing: .02em; }
+
+  /* modern 3D: a bright gradient face, one clean depth layer and a coloured glow that keeps shifting */
+  .hero h1 .ch, .pagehead h2 .w, .sec h2 .w, .beat h2 .w, .card h3 .w, .person h3 .w, .vs .col.us h4 {
+    color: transparent; background: linear-gradient(170deg, #fff 30%, color-mix(in srgb, var(--sh) 38%, #fff) 75%, color-mix(in srgb, var(--sh) 70%, #fff));
+    -webkit-background-clip: text; background-clip: text;
+    filter: drop-shadow(0 2px 1px color-mix(in srgb, var(--sh) 70%, #000)) drop-shadow(0 8px 16px color-mix(in srgb, var(--sh) 60%, transparent)) drop-shadow(0 0 26px color-mix(in srgb, var(--sh) 35%, transparent)); }
+  .doors span { text-shadow: 0 0 22px color-mix(in srgb, var(--sh) 70%, transparent), 0 2px 0 color-mix(in srgb, var(--sh) 60%, #000); }
+  /* the shading behind header words keeps changing colour, rolling from word to word */
+  @property --sh { syntax: '<color>'; inherits: true; initial-value: #ff4f6e; }
+  :root, #home { --c1: #ff4f6e; --c2: #ff9a3d; --c3: #3d7bff; }
+  #anora { --c1: #8a4dff; --c2: #ff4fc3; --c3: #c78bff; }
+  #eden { --c1: #0b8a52; --c2: #2fe3a0; --c3: #d9b46a; }
+  #ngn { --c1: #a5591a; --c2: #ffc94a; --c3: #ff7a2e; }
+  #learn { --c1: #3d7bff; --c2: #2fd6ff; --c3: #8a6bff; }
+  #consult { --c1: #ff4f6e; --c2: #ffb37a; --c3: #ff7ad1; }
+  @keyframes shade { 0%, 100% { --sh: var(--c1); } 33% { --sh: var(--c2); } 66% { --sh: var(--c3); } }
+  .pagehead h2 .w, .sec h2 .w, .beat h2 .w, .card h3 .w, .person h3 .w { animation: shade 6s linear infinite; animation-delay: calc(var(--wi) * -.45s); }
+  .doors span { animation: shade 6s linear infinite; } .doors span:nth-child(2n) { animation-delay: -2s; } .doors span:nth-child(3n) { animation-delay: -4s; }
+  .vs .col.us h4 { animation: shade 6s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .w, .ch, .doors span, .shimmer { --sh: var(--c1); } }
+  /* a pinch of urban: city-signage letters on the banner's last line and the small lines above headers */
+  .hero h1 .l2 { font-family: 'Big Shoulders Display', system-ui, sans-serif; font-weight: 900; font-size: 1.3em; letter-spacing: .01em; line-height: .9; padding-right: .08em; }
+  .kicker { font: 800 clamp(17px, 1.5vw, 21px)/1.2 'Big Shoulders Display', system-ui, sans-serif; letter-spacing: .04em; }
+  /* words slide in, and slide back out when they leave */
+  .w { display: inline-block; opacity: 0; transform: translateY(.6em) rotateX(-75deg) scale(.96); transform-origin: 50% 100%;
+    transition: opacity .6s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--wi) * 55ms); }
+  .reveal.in .w { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .w { opacity: 1; transform: none; } }
+  /* NGN doors drift past like a marquee */
+  .soon { display: inline-block; margin-bottom: 12px; padding: 6px 11px; border-radius: 99px; font: 700 12px/1 var(--text); color: var(--t);
+    border: 1px solid color-mix(in srgb, var(--t) 55%, transparent); background: color-mix(in srgb, var(--t) 12%, transparent); }
+  .doors { overflow: hidden; margin-top: 26px; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .doors div { display: flex; gap: 14px; width: max-content; animation: drift 38s linear infinite; }
+  .doors span { font: var(--hw) clamp(22px, 2.8vw, 38px)/1 var(--hf); padding: 18px 26px; border-radius: 18px; white-space: nowrap;
+    border: 1px solid rgba(255,244,234,.14); background: rgba(28,10,16,.5); }
+  .doors span:nth-child(3n+2) { color: var(--amber); }
+  @keyframes drift { to { transform: translateX(-50%); } }
+
+  /* agent vs chatbot demo */
+  .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; }
+  .bubble { border-radius: 20px; padding: 22px; min-height: 230px; background: rgba(28,10,16,.62); border: 1px solid rgba(255,244,234,.1); backdrop-filter: blur(12px); }
+  .bubble h4 { margin: 0 0 12px; font: var(--hw) 17px/1.2 var(--hf); }
+  .bubble ol { margin: 0; padding-left: 20px; color: var(--mute); }
+  .bubble ol li { opacity: 0; transform: translateX(-8px); transition: opacity .4s, transform .4s; }
+  .bubble ol li.lit { opacity: 1; transform: none; color: var(--paper); }
+  .bubble .said { color: var(--mute); margin: 0; }
+
+  /* consult */
+  .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 30px; }
+  .person { padding: 26px; border-radius: 22px; background: linear-gradient(150deg, rgba(255,154,61,.14), rgba(61,123,255,.12)); border: 1px solid rgba(255,244,234,.16); }
+  .person h3 { margin: 0; font: var(--hw) 26px/1.2 var(--hf); }
+  .person p { margin: 4px 0 16px; color: var(--mute); }
+  .person a { font: 600 16px/1 var(--text); color: var(--amber); }
+  form.brief { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 30px; padding: clamp(18px, 3vw, 32px); border-radius: 24px;
+    background: rgba(28,10,16,.66); border: 1px solid rgba(255,244,234,.1); backdrop-filter: blur(14px); }
+  form.brief label { display: grid; gap: 6px; font-size: 14px; color: var(--mute); }
+  form.brief .full { grid-column: 1 / -1; }
+  form.brief input, form.brief select, form.brief textarea { font: 400 16px/1.4 var(--text); color: var(--paper); background: rgba(12,4,7,.7); border: 1px solid rgba(255,244,234,.18);
+    border-radius: 12px; padding: 12px 14px; }
+  form.brief textarea { min-height: 120px; resize: vertical; }
+  form.brief input:focus, form.brief select:focus, form.brief textarea:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 3px rgba(255,154,61,.2); }
+
+  footer { padding: 50px 0 110px; color: var(--mute); font-size: 13px; border-top: 1px solid rgba(255,244,234,.08); }
+  footer p { margin: 4px 0; }
+
+  .reveal { opacity: 0; transform: translateY(34px); transition: opacity 1s ease, transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .pagehead { grid-template-columns: 1fr; padding-top: 175px; gap: 34px; }
+    .vs .pair, .demo, form.brief { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+  }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .doors div { animation: none; } }
+
+  @media (max-width: 760px) {
+    header { flex-wrap: wrap; row-gap: 12px; padding-top: 14px; padding-bottom: 14px; }
+    nav.dock { width: 100%; justify-content: flex-start; align-items: flex-start; gap: 22px; }
+    nav.dock .more { margin-left: auto; }
+    nav.dock .tile { width: 42px; height: 42px; border-radius: 12px; }
+    nav.dock b { font-size: 9.5px; letter-spacing: .05em; }
+    .hero { grid-template-columns: 1fr; padding-top: 175px; }
+    .hero ul { grid-column: 1; grid-row: 3; margin: 18px 0 70px; }
+    .hero h1 { font-size: 8.2vw; }
+    .hero .means, .hero ul { text-shadow: 0 1px 3px #0c0407, 0 0 14px #0c0407; }
+    #waves { opacity: .75; }
+    .card { min-height: 0; }
+    .hero .tag { grid-row: 4; display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rise { opacity: 1; transform: none; }
+  }
+
+  /* ---------- NGN: fly up to the estate as you scroll ---------- */
+  .fly { position: relative; height: 340vh; }
+  .fly-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .fly-view { position: absolute; inset: -4%; transform: scale(1.04);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 74%, transparent 100%), linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 74%, transparent 100%), linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); mask-composite: intersect; }
+  .fly-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #0c0407 url(ngn/flyover.jpg) center / cover; }
+  .fly-view::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(120% 70% at 50% 0%, rgba(120,70,190,.35), transparent 60%), radial-gradient(80% 60% at 18% 85%, rgba(12,4,7,.8), transparent 70%), linear-gradient(0deg, rgba(12,4,7,.55), transparent 45%); mix-blend-mode: normal; }
+  .fly-inside { position: absolute; inset: 0; clip-path: inset(0 50% 0 50%); transition: clip-path 1.6s cubic-bezier(.7,0,.2,1); z-index: 1; }
+  .fly-inside { background: radial-gradient(60% 70% at 50% 45%, #f0a040 0%, #b8561a 30%, #5a1e08 62%, #1c0805 85%, #0c0407 100%); }
+  .fly-inside::after { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 40%, transparent 30%, rgba(12,4,7,.75) 100%), linear-gradient(0deg, rgba(12,4,7,.7), transparent 50%); }
+  .beat.push { justify-self: center; text-align: center; max-width: 720px; align-self: center; }
+  .beat.push .lede { margin: 16px auto 0; text-shadow: 0 2px 10px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9); }
+  .beat.push .fine { color: var(--paper); text-shadow: 0 1px 6px rgba(0,0,0,.9); }
+  .beat.push h2 .w { filter: drop-shadow(0 2px 2px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(0,0,0,.5)); }
+  .redbtn { position: relative; display: grid; place-items: center; width: clamp(150px, 20vw, 200px); aspect-ratio: 1; margin: 30px auto 14px; border-radius: 50%; text-decoration: none;
+    background: radial-gradient(circle at 35% 28%, #ff8a8a 0%, #ff2a2a 28%, #c40000 62%, #6e0000 100%);
+    box-shadow: 0 14px 0 #5a0000, 0 18px 30px rgba(0,0,0,.6), 0 0 0 10px #1c0a10, 0 0 0 13px #3a1a20, 0 0 60px 20px rgba(255,30,30,.45), inset 0 -10px 22px rgba(0,0,0,.35), inset 0 8px 16px rgba(255,255,255,.35);
+    transition: transform .12s ease, box-shadow .12s ease; animation: redpulse 1.6s ease-in-out infinite; }
+  .redbtn span { font: 900 clamp(30px, 4vw, 42px)/.9 'Big Shoulders Display', system-ui, sans-serif; letter-spacing: .04em; color: #fff; text-shadow: 0 2px 0 #7a0000, 0 0 18px rgba(255,255,255,.5); }
+  .redbtn:hover { transform: translateY(2px) scale(1.03); }
+  .redbtn:active { transform: translateY(12px); box-shadow: 0 2px 0 #5a0000, 0 6px 12px rgba(0,0,0,.6), 0 0 0 10px #1c0a10, 0 0 0 13px #3a1a20, 0 0 90px 30px rgba(255,30,30,.7), inset 0 -6px 16px rgba(0,0,0,.4), inset 0 6px 12px rgba(255,255,255,.3); }
+  .redbtn:focus-visible { outline: 3px solid #fff; outline-offset: 18px; }
+  @keyframes redpulse { 50% { box-shadow: 0 14px 0 #5a0000, 0 18px 30px rgba(0,0,0,.6), 0 0 0 10px #1c0a10, 0 0 0 13px #3a1a20, 0 0 100px 36px rgba(255,30,30,.7), inset 0 -10px 22px rgba(0,0,0,.35), inset 0 8px 16px rgba(255,255,255,.35); } }
+  @media (prefers-reduced-motion: reduce) { .redbtn { animation: none; } }
+  .fly.opened .fly-inside { clip-path: inset(0 0 0 0); }
+  .fly-flies { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .fly-flies i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 10px 3px rgba(255,190,80,.7);
+    left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); opacity: 0; animation: firefly calc(6s + var(--d) * 1s) ease-in-out calc(var(--d) * -1s) infinite; }
+  .fly-flies i:nth-child(1){--x:12;--y:70;--d:1} .fly-flies i:nth-child(2){--x:22;--y:58;--d:3} .fly-flies i:nth-child(3){--x:34;--y:78;--d:5} .fly-flies i:nth-child(4){--x:46;--y:64;--d:2}
+  .fly-flies i:nth-child(5){--x:58;--y:74;--d:4} .fly-flies i:nth-child(6){--x:68;--y:60;--d:6} .fly-flies i:nth-child(7){--x:78;--y:72;--d:1.5} .fly-flies i:nth-child(8){--x:88;--y:62;--d:3.5}
+  .fly-flies i:nth-child(9){--x:8;--y:52;--d:5.5} .fly-flies i:nth-child(10){--x:40;--y:50;--d:2.5} .fly-flies i:nth-child(11){--x:62;--y:84;--d:4.5} .fly-flies i:nth-child(12){--x:92;--y:80;--d:.5}
+  @keyframes firefly { 0%,100% { opacity: 0; transform: translate(0,0); } 20% { opacity: .9; } 50% { opacity: .3; transform: translate(26px,-34px); } 75% { opacity: .95; transform: translate(-14px,-60px); } }
+  .fly-beats { position: absolute; inset: 0; z-index: 3; display: grid; align-items: end; padding: 0 clamp(18px, 6vw, 90px) clamp(90px, 16vh, 160px); pointer-events: none; }
+  .beat { grid-area: 1 / 1; max-width: 900px; opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .beat.lit { opacity: 1; transform: none; pointer-events: auto; }
+  .beat h2 { margin: 0; font: var(--hw) clamp(44px, 7.4vw, 118px)/.92 var(--hf); letter-spacing: .01em; text-transform: uppercase; }
+  .beat .lede { margin-top: 18px; }
+  .beat.lit .w { opacity: 1; transform: none; }
+  .beat .kicker { text-shadow: 0 2px 14px rgba(0,0,0,.8); }
+  .fly-bar { position: absolute; z-index: 3; left: clamp(18px, 6vw, 90px); right: clamp(18px, 6vw, 90px); bottom: 46px; height: 2px; background: rgba(255,244,234,.14); border-radius: 2px; }
+  .fly-bar i { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: 0 50%; border-radius: 2px; background: linear-gradient(90deg, var(--t2), var(--t)); box-shadow: 0 0 12px var(--t); }
+  .fly-hint { position: absolute; z-index: 3; left: 50%; bottom: 62px; transform: translateX(-50%); margin: 0; font: 600 12px/1 var(--text); letter-spacing: .08em; color: var(--mute); animation: hint 2.2s ease-in-out infinite; transition: opacity .4s; }
+  .fly.going .fly-hint { opacity: 0; }
+  @keyframes hint { 50% { transform: translate(-50%, 6px); } }
+
+  .story h2 { font-size: clamp(34px, 4.6vw, 68px) !important; line-height: .98; max-width: 18ch; }
+  #ngn .story h2 { font-size: clamp(56px, 10vw, 150px) !important; line-height: .9; max-width: none; }
+  .story-cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 60px); margin-top: 30px; align-items: start; }
+  .story .big { margin: 0; font: 500 clamp(20px, 2vw, 27px)/1.45 var(--text); color: var(--paper); }
+  .story .body { max-width: none; }
+  /* NGN live features: the 2027 live-UI colors (blue #1D4ABF, sand #D8C7B5, mist #71858A on black) */
+  #ngn .ngn-live { --t: #D8C7B5; --tg: rgba(58,107,224,.45); --c1: #3A6BE0; --c2: #D8C7B5; --c3: #71858A; }
+  #ngn .ngn-live .card { background: #0b0b0b; border-color: rgba(113,133,138,.45); }
+  #ngn .ngn-live .pill { display: inline-block; margin-bottom: 12px; padding: 6px 12px; border-radius: 99px; font: 700 12px/1 var(--text); color: #fff; background: #1D4ABF; }
+  #ngn .ngn-live .card p { color: #D8C7B5; }
+  .facts { list-style: none; padding: 0; margin: 44px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .facts li { padding: 22px; border-radius: 20px; background: rgba(28,10,16,.55); border: 1px solid color-mix(in srgb, var(--t) 22%, transparent); backdrop-filter: blur(10px); }
+  .facts b { display: block; font: 900 clamp(38px, 4.4vw, 60px)/1 var(--hf); color: var(--t); text-shadow: 0 0 24px var(--tg); }
+  .facts span { display: block; margin-top: 8px; color: var(--mute); font-size: 14px; }
+
+  @media (max-width: 860px) {
+    .fly { height: 280vh; }
+    .story-cols { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .fly-beats { padding-bottom: 110px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fly-flies { display: none; } .beat, .fly-inside, .fly-inside img { transition: none; } }
+  #ngn h2, #ngn .card { transform: none !important; }
+
+  /* Eden's debate: a round that plays out */
+  .match { margin-top: 34px; padding: clamp(18px, 3vw, 32px); border-radius: 26px; background: rgba(8,24,16,.6); border: 1px solid color-mix(in srgb, var(--t) 28%, transparent); backdrop-filter: blur(14px); box-shadow: 0 30px 90px -40px var(--tg); }
+  .match-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .motion { margin: 0; font: 600 clamp(16px, 1.5vw, 19px)/1.4 var(--text); color: var(--paper); }
+  .motion b { display: block; font: 600 12px/1.6 var(--text); letter-spacing: .08em; color: var(--t); }
+  .rounds { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
+  .rounds li { max-width: 78%; padding: 14px 18px; border-radius: 18px; font-size: 16px; line-height: 1.5; color: var(--paper); opacity: 0; transform: translateY(10px) scale(.98); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+  .rounds li b { display: block; font: 700 12px/1.6 var(--text); letter-spacing: .06em; margin-bottom: 2px; }
+  .rounds li.you { justify-self: end; background: rgba(255,244,234,.08); border: 1px solid rgba(255,244,234,.14); border-bottom-right-radius: 6px; }
+  .rounds li.you b { color: var(--mute); }
+  .rounds li.eden { justify-self: start; background: linear-gradient(140deg, rgba(79,227,154,.16), rgba(11,138,82,.14)); border: 1px solid color-mix(in srgb, var(--t) 40%, transparent); border-bottom-left-radius: 6px; }
+  .rounds li.eden b, .rounds li.score b { color: var(--t); }
+  .rounds li.score { justify-self: center; max-width: 92%; text-align: center; background: rgba(217,180,106,.1); border: 1px dashed rgba(217,180,106,.5); }
+  .rounds li.on { opacity: 1; transform: none; }
+  .debate .grid { margin-top: 26px; }
+  @media (max-width: 760px) { .rounds li { max-width: 92%; } }
+  @media (prefers-reduced-motion: reduce) { .rounds li { opacity: 1; transform: none; transition: none; } }
+  /* match the device: phones, tablets and slower computers get the calm version (no moving glow, no glass blur) so words never flicker */
+  .lite .hero h1 .ch, .lite .pagehead h2 .w, .lite .sec h2 .w, .lite .beat h2 .w, .lite .card h3 .w, .lite .person h3 .w, .lite .vs .col.us h4, .lite .hero h1 .shimmer {
+    --sh: var(--c1); animation: none; filter: drop-shadow(0 2px 10px color-mix(in srgb, var(--c1) 45%, transparent)); }
+  .lite .doors span { animation: none; --sh: var(--c1); }
+  .lite .w { transform: translateY(.4em); transition: opacity .5s ease, transform .6s ease; transition-delay: calc(var(--wi) * 30ms); }
+  .lite .reveal.in .w { transform: none; }
+  .lite .hero h1 { transition: none; will-change: auto; transform: none !important; }
+  .lite .cta { animation: none; will-change: auto; }
+  .lite *, .lite *::before, .lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .lite .card, .lite .vs, .lite .bubble, .lite .facts li, .lite .match, .lite .chips li, .lite .person, .lite .music { background-color: rgba(20,8,12,.86); }
+  .lite #waves { filter: none; }
+
+  /* NGN picture gallery */
+  .ngn-gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+  .ngn-gal figure { margin: 0; border-radius: 16px; overflow: hidden; background: #0c0407; border: 1px solid rgba(243,181,74,.25); cursor: zoom-in; }
+  .ngn-gal img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; transition: transform .5s ease; }
+  .ngn-gal figure:hover img { transform: scale(1.04); }
+  .ngn-gal figcaption { padding: 12px 14px 14px; font: 400 14px/1.4 var(--text); color: rgba(255,255,255,.72); }
+  .ngn-gal figcaption b { display: block; color: #fff; font-weight: 700; margin-bottom: 3px; }
+  @media (max-width: 900px) { .ngn-gal { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .ngn-gal { grid-template-columns: 1fr; } }
+  .ngn-big { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.92); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+  .ngn-big img { max-width: 100%; max-height: 82vh; border-radius: 12px; }
+  .ngn-big p { color: #fff; font: 600 15px/1.4 var(--text); margin-top: 14px; text-align: center; }
+  /* SMOKE music button */
+  .tune { position: fixed; left: 16px; bottom: 16px; z-index: 80; display: flex; align-items: center; gap: 9px; padding: 10px 16px 10px 12px; border-radius: 99px; border: 1px solid rgba(255,255,255,.28);
+    background: rgba(12,12,14,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; font: 700 13px/1 var(--text); cursor: pointer; box-shadow: 0 8px 28px rgba(0,0,0,.45); }
+  .tune .bars { display: flex; gap: 2px; align-items: flex-end; height: 14px; }
+  .tune .bars i { width: 3px; height: 4px; background: #fff; border-radius: 2px; }
+  .tune.on .bars i { animation: tuneb .8s ease-in-out infinite; }
+  .tune.on .bars i:nth-child(2) { animation-delay: .15s; } .tune.on .bars i:nth-child(3) { animation-delay: .3s; } .tune.on .bars i:nth-child(4) { animation-delay: .45s; }
+  @keyframes tuneb { 0%,100% { height: 4px; } 50% { height: 14px; } }
+  .tune.ask { animation: tunep 1.6s ease-in-out infinite; }
+  @keyframes tunep { 0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,.35); } 50% { box-shadow: 0 0 0 10px rgba(255,255,255,0); } }
+  @media (prefers-reduced-motion: reduce) { .tune.on .bars i, .tune.ask { animation: none; } }
+</style>
+<script>
+  /* decide once, before the page draws: touch screens, small screens, few cores, little memory or data saver -> calm version */
+  (function () {
+    var n = navigator, c = n.connection || {};
+    if (matchMedia('(pointer: coarse)').matches || innerWidth <= 900 || (n.hardwareConcurrency || 8) <= 4 || (n.deviceMemory || 8) <= 4 || c.saveData)
+      document.documentElement.classList.add('lite');
+  })();
+</script>
+<script>if(location.hash!=='#ngn')history.replaceState(null,'','#ngn');</script>
+<style>
+  header, .dock, .cta { display: none !important; }
+  .fl-cue { position: fixed; left: 50%; bottom: 74px; z-index: 80; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 10px 20px 8px; border-radius: 99px; background: rgba(12,4,7,.82); border: 1px solid rgba(243,181,74,.6); color: #f3b54a; text-decoration: none;
+    font: 800 15px/1.1 'Big Shoulders Display', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 0 22px rgba(240,170,60,.35);
+    transition: opacity .4s ease; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .fl-cue i { font-style: normal; font-size: 20px; line-height: .8; animation: flBob 1.3s ease-in-out infinite; }
+  .fl-cue.gone { opacity: 0; pointer-events: none; }
+  @keyframes flBob { 0%,100% { transform: translateY(-2px); } 50% { transform: translateY(5px); } }
+  @media (prefers-reduced-motion: reduce) { .fl-cue i { animation: none; } }
+  .fl-end { text-align: center; }
+  .fl-end h2, .fl-end .lede { margin-left: auto; margin-right: auto; }
+  .fl-qr { display: inline-flex; align-items: center; gap: 18px; margin-top: 8px; padding: 14px 18px; border-radius: 16px; background: rgba(12,4,7,.7); border: 1px solid rgba(243,181,74,.3); text-align: left; }
+  .fl-qr img { border-radius: 8px; background: #fff; }
+  .fl-qr p { margin: 0; color: rgba(255,255,255,.8); font: 400 15px/1.5 system-ui, sans-serif; } .fl-qr b { color: #fff; font-size: 22px; }
+  .fl-top button { margin-top: 26px; padding: 10px 18px; border-radius: 99px; border: 1px solid rgba(243,181,74,.6); background: none; color: #f3b54a; font: 700 15px/1 system-ui, sans-serif; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="waves" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="#00d7fe" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#ffce00" d="m16.8 8.6 3.4 1.9c1.1.6 1.1 2.4 0 3l-3.4 1.9L13.4 12z"/><path fill="#ff3a44" d="M3.6 22.2 13.4 12l3.4 3.4-11.5 6.6c-.6.4-1.2.4-1.7.2z"/><path fill="#00f076" d="M3.6 1.8c.5-.2 1.1-.2 1.7.2l11.5 6.6-3.4 3.4z"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="#fff" d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></symbol>
+</svg>
+
+<header>
+  <a class="logo" href="#home" data-page="home"><img src="andsynx-logo.png?v=3" alt="" width="30" height="30">ANDSYNX</a>
+  <nav class="dock" aria-label="Main">
+    <a href="#anora" data-page="anora" style="--i:0"><span class="tile"><img src="anora.png" alt=""></span><b>ANORA</b></a>
+    <a href="#eden" data-page="eden" style="--i:1"><span class="tile"><img src="eden.png" alt=""></span><b>EDEN</b></a>
+    <a href="#ngn" data-page="ngn" style="--i:2"><span class="tile"><img src="ngn-icon.jpg" alt=""></span><b>NGN</b></a>
+    <div class="more">
+      <button type="button" class="more-btn" aria-expanded="false" aria-controls="more-menu">SERVICES<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <div class="more-menu" id="more-menu">
+        <a href="#business" data-page="business">Business</a>
+        <a href="#learn" data-page="learn">Courses</a>
+        <a href="#consult" data-page="consult">Consultation</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="page" id="home" aria-label="Home">
+    <div class="hero">
+      <ul class="rise" style="--d:3">
+        <li>Vibe tech apps</li>
+        <li>Vibe tech websites</li>
+        <li>AI courses, plain and practical</li>
+        <li>AI for your everyday workflow</li>
+        <li>Small business automation</li>
+      </ul>
+      <p class="means rise" style="--d:3"><b>AND-SYN-X</b> (n.) having foresight beyond your eyes.</p>
+      <h1 aria-label="AND-SYN-X, the new vibe tech">
+        <span class="l1 rise" style="--d:0" aria-hidden="true">AND-SYN-X,</span>
+        <span class="l1 rise shimmer" style="--d:1" aria-hidden="true">The new</span>
+        <span class="l2 rise" style="--d:2" aria-hidden="true">vibe tech</span>
+      </h1>
+      <p class="tag rise" style="--d:4">We create your <b>perfect vibes.</b> Apps and websites built around how you want people to feel, for <span class="occ" id="occ">every occasion</span>.</p>
+    </div>
+    <div class="wrap">
+      <div class="sec reveal">
+        <p class="kicker">ANDSYNX LLC</p>
+        <h2>The new vibe of urban tech.</h2>
+        <p class="body">We innovate, build and create through technology, and every build captures a vibe. Most apps and websites are made to work. Ours are made to work and to feel a certain way: calm, bold, sacred, loud, playful, whatever the moment calls for. You bring the idea and the vibe. We build the app or website that carries it, and we show you how to use AI to keep it running.</p>
+        <div class="grid">
+          <a class="card" href="#anora" data-page="anora"><span class="go">Open</span><img src="anora.png" alt=""><h3>ANORA</h3><p>The diary that talks back, remembers you and plays the songs of your life.</p></a>
+          <a class="card" href="#eden" data-page="eden"><span class="go">Open</span><img src="eden.png" alt=""><h3>Eden</h3><p>The Bible app that talks back, and debates you like a friendly pro. Challenge Eden today.</p></a>
+          <a class="card" href="#ngn" data-page="ngn"><span class="go">Open</span><img src="ngn-tile.jpg" alt=""><h3>NGN ESTATES</h3><p>No Genre Necessary. An estate for creators you can walk through.</p></a>
+          <a class="card" href="#business" data-page="business"><span class="go">Open</span><h3>Small business automation</h3><p>For solo owners and teams up to 20: we automate the busywork and build the website that brings customers in.</p></a>
+          <a class="card" href="#learn" data-page="learn"><span class="go">Open</span><h3>AI courses</h3><p>PDF courses and short trainings: learn AI, and hand the boring parts of your work to it.</p></a>
+        </div>
+      </div>
+      <div class="sec story reveal">
+        <p class="kicker">Why we do this</p>
+        <h2>We don't just build it. We feel it first.</h2>
+        <div class="story-cols">
+          <p class="big">Every app and site we make starts the same way: with a feeling someone couldn't get out of their head. A diary that writes back. A Bible you can argue with. A church with no walls. We chased each one until it was real, on real phones and real screens.</p>
+          <div class="body"><p>That's the work: long nights, version after version, every screen tested until it doesn't just work, it feels right. We sweat the colour of a glow, the timing of a word, the second a song fades in, because that's where a vibe lives.</p><p>Bring us your idea and you get that same obsession, from the first sketch to launch day and every update after.</p></div>
+        </div>
+      </div>
+      <div class="sec reveal">
+        <p class="kicker">From your idea to launch</p>
+        <h2>How we vibe your idea out.</h2>
+        <div class="grid steps">
+          <div class="card"><span class="go">Step 1</span><h3>Listen</h3><p>A consultation where we find the feeling behind your idea: who it's for, what moment it serves, how it should feel.</p></div>
+          <div class="card"><span class="go">Step 2</span><h3>Design the vibe</h3><p>Colour, type, motion, sound and voice, every choice made to carry that feeling.</p></div>
+          <div class="card"><span class="go">Step 3</span><h3>Build it for real</h3><p>A working app or website, tested on real phones and computers, made for the App Store, Google Play or the web.</p></div>
+          <div class="card"><span class="go">Step 4</span><h3>Launch and grow</h3><p>We launch it with you, keep it running, and show you how AI keeps it fresh.</p></div>
+        </div>
+        <div class="actions"><a class="btn" href="#consult" data-page="consult">Start with a consultation</a></div>
+      </div>
+      <footer><p>© 2026 ANDSYNX LLC, New Jersey, USA.</p><p>Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p></footer>
+    </div>
+  </section>
+
+  <section class="page" id="anora" aria-label="ANORA">
+    <div class="wrap">
+      <div class="pagehead solo">
+        <div class="reveal">
+          <p class="kicker">A Note Of Remembrance, Always</p>
+          <h2>You hold everyone's day. ANORA holds yours.</h2>
+          <p class="lede">Most journals are a box you drop words into. ANORA writes back, and plays the songs of your life.</p>
+          <ul class="chips"><li class="hot">Plays your songs</li><li class="hot">Records your songs</li><li>Talks with you out loud</li><li>Remembers your people and moments</li><li>Your songs and photos on your memories</li><li>Dreams about you while you're away</li><li>No ads, nothing sold</li></ul>
+          <div class="actions">
+            <a class="btn" href="https://anora-7sak.onrender.com" target="_blank" rel="noopener">Try ANORA</a>
+            <a class="badge" href="https://play.google.com/store/apps/details?id=app.anora.android" target="_blank" rel="noopener"><img class="play" src="google-play-badge.png" alt="Get ANORA on Google Play" width="646" height="250"></a>
+            <a class="badge" href="https://apps.apple.com/us/app/anora-my-ai-diary/id6835477642" target="_blank" rel="noopener"><img class="apple" src="app-store-badge.svg" alt="Download ANORA on the App Store" width="120" height="40"></a>
+          </div>
+        </div>
+      </div>
+      <div class="sec reel reveal" aria-labelledby="anora-reel-h">
+        <p class="kicker">The ANORA commercial</p>
+        <h2 id="anora-reel-h">Meet ANORA.</h2>
+        <div class="stage"><div class="screen tall">
+          <video src="anora-commercial.mp4" poster="anora-commercial.jpg" muted loop playsinline preload="metadata" aria-label="ANORA commercial, in ANORA's own voice"></video>
+          <button type="button" class="sound">Tap for sound</button>
+        </div></div>
+      </div>
+      <div class="sec music reveal" aria-labelledby="music-h">
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="kicker">Music is how ANORA remembers</p>
+        <h2 id="music-h">Your life has a soundtrack. ANORA keeps it playing.</h2>
+        <div class="grid">
+          <div class="card note"><h3>Say a song. It plays.</h3><p>Mention a song and it fades in right after she answers, and keeps going on every screen.</p></div>
+          <div class="card note"><h3>Every song keeps its memory</h3><p>She saves the song with the moment it belongs to, and brings both back together. Each day she brings back a song from before.</p></div>
+          <div class="card note"><h3>Your songbook</h3><p>Record voice memos and demos by asking. See the note live and the key after, keep your songs and words, and get help writing from your own conversations and dreams.</p></div>
+          <div class="card note"><h3>She knows music</h3><p>Ask about any artist, a new release, music theory, history or the music business, and every song opens in Spotify, Apple Music or YouTube Music.</p></div>
+        </div>
+      </div>
+      <div class="sec story reveal">
+        <p class="kicker">Why we built ANORA</p>
+        <h2>Because the little moments deserve to be kept.</h2>
+        <div class="story-cols">
+          <p class="big">Life moves fast. The song that played on the best night of your year, the thing a friend said that changed your week, the plan you made at 2 a.m. So much of it slips away. We built ANORA so it doesn't.</p>
+          <div class="body"><p>Getting her right took months of building, testing and rewriting: teaching her to listen like a friend, to answer with warmth, to play the right song at the right moment, and to never sell a word you tell her.</p><p>Every feature had to pass one test before it shipped: does this make someone feel held?</p></div>
+        </div>
+      </div>
+      <div class="sec reveal">
+        <div class="body">
+          <p>Tell her about your day in a sentence or out loud, and she answers in a warm voice, like a friend who was really paying attention. She remembers the people, plans and moments you share, and brings them back right when they matter.</p>
+          <p>Mention a song and she plays it, then brings it back with the memory it belongs to. No streaks, no guilt, and you can see, correct or delete anything she remembers.</p>
+        </div>
+        <div class="vs" data-vs>
+          <h2>How ANORA compares</h2>
+          <div role="tablist" aria-label="Compare ANORA with">
+            <button role="tab" type="button" data-them="Keep what you write. You search it later yourself." data-us="Answers every page, talks out loud, and brings your memories back to you.">Journaling apps</button>
+            <button role="tab" type="button" data-them="Smart reflections on what you wrote." data-us="A full voice conversation, plus your songs, photos, calendar and dreams about you.">AI journals</button>
+            <button role="tab" type="button" data-them="Someone to chat with, and that's the whole product." data-us="A companion built around your real life, your people and your songs.">AI companions</button>
+          </div>
+          <div class="pair"><div class="col them"><h4></h4><p></p></div><div class="col us"><h4>ANORA</h4><p></p></div></div>
+        </div>
+        <p class="fine">Invite only, ages 18 and up. Plans: Free (writing only), ANORA+ $14.99 a month, Premier $24.99 a month; paid plans start with a 3-day free trial. ANORA is an AI: she can make mistakes, and she isn't a doctor or a therapist.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="eden" aria-label="Eden">
+    <div class="wrap">
+      <div class="pagehead solo">
+        <div class="reveal">
+          <p class="kicker">Ask and you shall receive</p>
+          <h2>Go ahead. Argue with Eden.</h2>
+          <p class="lede">Other Bible apps let you read. Eden lets you dig in.</p>
+          <ul class="chips"><li class="hot">Debates you like a pro</li><li>16 faith traditions, one tap</li><li>Sources on every claim</li><li>Checked against the real text</li><li>Talk out loud, hear Eden answer</li></ul>
+          <div class="actions">
+            <a class="btn" href="https://argue-with-eden.onrender.com" target="_blank" rel="noopener">Ask Eden something hard</a>
+            <a class="badge" href="https://play.google.com/store/apps/details?id=com.andsynx.wordalive" target="_blank" rel="noopener"><img class="play" src="google-play-badge.png" alt="Get Eden on Google Play" width="646" height="250"></a>
+            <a class="badge" href="https://apps.apple.com/us/app/eden-aysr/id6840409161" target="_blank" rel="noopener"><img class="apple" src="app-store-badge.svg" alt="Download Eden on the App Store" width="120" height="40"></a>
+          </div>
+        </div>
+      </div>
+      <div class="sec reel reveal" aria-labelledby="eden-reel-h">
+        <p class="kicker">The Eden commercial</p>
+        <h2 id="eden-reel-h">Watch Eden talk back.</h2>
+        <div class="stage"><div class="screen tall">
+          <video src="eden-commercial.mp4" poster="eden-commercial.jpg" muted loop playsinline preload="metadata" aria-label="Eden commercial"></video>
+          <button type="button" class="sound">Tap for sound</button>
+        </div></div>
+      </div>
+      <div class="sec debate reveal">
+        <p class="kicker">Debate mode</p>
+        <h2>Eden debates with you.</h2>
+        <div class="story-cols">
+          <p class="big">Say "debate me" and Eden takes a side and argues it round by round, like a friendly professional. Eden isn't there to beat you. Eden is there to make you think harder than you ever have about what you believe.</p>
+          <div class="body"><p>Eden puts your argument better than you did, finds the one claim everything rests on, and presses there. When you land a good point, Eden says so out loud and changes its mind. Ask "who won?" and you get a fair scorecard: each side's best points, what went unanswered, and books to read next.</p><p>God's existence, suffering, miracles, the meaning of a verse: it's all fair ground, argued fairly from every side, and never mocked.</p></div>
+        </div>
+        <div class="match" id="match">
+          <div class="match-head">
+            <p class="motion"><b>Sample round</b> Motion: "If God is good, why does suffering exist?"</p>
+            <button class="btn" type="button" id="playDebate">Watch a round</button>
+          </div>
+          <ol class="rounds" id="rounds" aria-live="polite">
+            <li class="you"><b>You</b>A good God wouldn't allow this much pain. Case closed.</li>
+            <li class="eden"><b>Eden</b>Let me put your side at its strongest first: if God is all-good and all-powerful, then needless suffering is the one thing we shouldn't see. Fair?</li>
+            <li class="you"><b>You</b>Exactly. And we see it everywhere.</li>
+            <li class="eden"><b>Eden</b>Then everything rests on one word: needless. How would we know a piece of suffering has no reason we can't see? That's where I'll push.</li>
+            <li class="you"><b>You</b>A child's cancer can't have a good reason.</li>
+            <li class="eden"><b>Eden</b>Okay, that one's good, and it lands. It's the hardest case on my side, and I won't wave it away. Here's how the strongest thinkers answer it...</li>
+            <li class="score"><b>Who won?</b>Scorecard: your best point was the child's suffering. Eden's was the burden on "needless". Unanswered: whether any reason could be enough. Read next: Plantinga, Hume, and the Book of Job.</li>
+          </ol>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>Steelmans you first</h3><p>Eden says your view better than you did, and checks before pushing back.</p></div>
+          <div class="card"><h3>Presses the weak spot</h3><p>One strong point at a time, aimed at the claim your whole argument stands on.</p></div>
+          <div class="card"><h3>Concedes out loud</h3><p>A good point gets a real "okay, that one's good", and Eden's view moves.</p></div>
+          <div class="card"><h3>Remembers your debates</h3><p>"Last month you argued the opposite." Eden keeps track, so every match picks up where you left off.</p></div>
+        </div>
+        <div class="actions"><a class="btn" href="https://argue-with-eden.onrender.com" target="_blank" rel="noopener">Challenge Eden today</a><span class="fine" style="margin:0">Say "debate me" to start, and "who won?" for the score.</span></div>
+      </div>
+      <div class="sec story reveal">
+        <p class="kicker">Why we built Eden</p>
+        <h2>Faith grows when questions are welcome.</h2>
+        <div class="story-cols">
+          <p class="big">So many people carry a question about God they were afraid to ask out loud. Eden is the place to ask it, and to push back on the answer, without being judged or brushed off.</p>
+          <div class="body"><p>Getting that right took real care. Every answer is grounded in Scripture and scholarship, every quote is checked against the text, and all 16 traditions are told the way their own people tell them.</p><p>We built Eden to be honest, fair and deep, because your questions deserve nothing less.</p></div>
+        </div>
+      </div>
+      <div class="sec reveal">
+        <div class="body">
+          <p>Ask the question you were never brave enough to ask in church, then push back on the answer. Eden comes back with Scripture, scholars and history, then asks the best question of all: why do you believe what you believe?</p>
+          <p>See any passage through 16 traditions, each told the way its own people tell it. Eden explains every faith fairly and never tells you which one is true. Pastors can write sermons and preach right from their phone.</p>
+        </div>
+        <div class="vs" data-vs>
+          <h2>How Eden compares</h2>
+          <div role="tablist" aria-label="Compare Eden with">
+            <button role="tab" type="button" data-label="YouVersion, Bible Gateway" data-them="Great for reading plans and translations." data-us="Talks it through with you verse by verse, and debates you.">Reading apps</button>
+            <button role="tab" type="button" data-label="Logos, Accordance" data-them="Powerful, but costly and slow to learn." data-us="You just ask. The depth comes to you, with sources you can tap.">Study software</button>
+            <button role="tab" type="button" data-label="General AI chatbots" data-them="Fast, but they can invent a verse." data-us="Checks every quote against the real text.">AI chatbots</button>
+          </div>
+          <div class="pair"><div class="col them"><h4></h4><p></p></div><div class="col us"><h4>Eden</h4><p></p></div></div>
+        </div>
+        <p class="fine">A few free questions every day, no sign-in needed. Eden Plus $12.99 a month, Eden Elite for pastors $29.99 a month; paid plans start with a 3-day free trial. Crisis care is always free.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="ngn" aria-label="NGN ESTATES">
+    <div class="fly" id="fly">
+      <div class="fly-stick">
+        <div class="fly-view" id="flyView">
+          <canvas id="flyCanvas" aria-hidden="true"></canvas>
+          <div class="fly-inside" id="flyInside" aria-hidden="true"></div>
+          <div class="fly-flies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="fly-beats">
+          <div class="beat" data-from="0" data-to=".27">
+            <p class="kicker">NGN ESTATES · No Genre Necessary</p>
+            <h2>A world beyond your imagination.</h2>
+            <p class="lede">Scroll, and walk up to the estate.</p>
+          </div>
+          <div class="beat" data-from=".27" data-to=".55">
+            <p class="kicker">The new era of worship</p>
+            <h2>No building. No borders. No closed doors.</h2>
+          </div>
+          <div class="beat" data-from=".55" data-to=".82">
+            <p class="kicker">The God experience</p>
+            <h2>Not a service you watch. A place you walk into.</h2>
+          </div>
+          <div class="beat" data-from=".82" data-to="1.01">
+            <p class="kicker">You made it</p>
+            <h2>The doors are open.</h2>
+            <div class="actions">
+              <button class="btn" type="button" id="openDoors">Open the doors</button>
+            </div>
+          </div>
+          <div class="beat push" data-from="2" data-to="3" id="welcomeBeat">
+            <p class="kicker">Welcome to NGN ESTATES</p>
+            <h2>The rooms are waiting inside.</h2>
+            <p class="lede">The Sanctuary, the studio, the library and every artist's room live on the NGN website. Push the big red button to step inside.</p>
+            <a class="redbtn" href="https://ngnestates.com/" target="_blank" rel="noopener" aria-label="Push it: open the NGN ESTATES website"><span>PUSH<br>IT</span></a>
+            <p class="fine">Opens the NGN ESTATES website in a new tab. Nothing to install.</p>
+          </div>
+        </div>
+        <div class="fly-bar" aria-hidden="true"><i id="flyBar"></i></div>
+        <p class="fly-hint" aria-hidden="true">Scroll to walk up</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="sec reel reveal" aria-labelledby="ngn-reel-h">
+        <p class="kicker">The NGN ESTATES commercial</p>
+        <h2 id="ngn-reel-h">Take the tour with Jaxon.</h2>
+        <div class="stage"><div class="screen wide">
+          <video src="ngn-promo.mp4" poster="ngn-promo.jpg" muted loop playsinline preload="metadata" aria-label="NGN ESTATES commercial, hosted by Jaxon"></video>
+          <button type="button" class="sound">Tap for sound</button>
+        </div></div>
+      </div>
+      <div class="sec reveal">
+        <p class="kicker">See inside</p>
+        <h2>Pictures from the estate.</h2>
+        <p class="lede">Every picture here is a real place on ngnestates.com. Tap one to see it bigger.</p>
+        <div class="ngn-gal">
+          <figure><img src="ngn/pics/estate-800.jpg" srcset="ngn/pics/estate-800.jpg 800w, ngn/pics/estate.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="The whole estate, NGN ESTATES"><figcaption><b>The whole estate</b>The house, the WareHouse, the NGN DST dome and the Main Stage on the lawn.</figcaption></figure>
+          <figure><img src="ngn/pics/greatroom-800.jpg" srcset="ngn/pics/greatroom-800.jpg 800w, ngn/pics/greatroom.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="The Great Room, NGN ESTATES"><figcaption><b>The Great Room</b>In real 3D now, by day, at sunset and at night.</figcaption></figure>
+          <figure><img src="ngn/pics/dome-800.jpg" srcset="ngn/pics/dome-800.jpg 800w, ngn/pics/dome.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="NGN DST, the dome, NGN ESTATES"><figcaption><b>NGN DST, the dome</b>The concert dome. Go live here and your show fills the sky.</figcaption></figure>
+          <figure><img src="ngn/pics/mainstage-800.jpg" srcset="ngn/pics/mainstage-800.jpg 800w, ngn/pics/mainstage.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="NGN MAIN STAGE, NGN ESTATES"><figcaption><b>NGN MAIN STAGE</b>The outdoor stage and its giant screens.</figcaption></figure>
+          <figure><img src="ngn/pics/keysroom-800.jpg" srcset="ngn/pics/keysroom-800.jpg 800w, ngn/pics/keysroom.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="The NGN Keyboard Room, NGN ESTATES"><figcaption><b>The NGN Keyboard Room</b>Ten keyboards behind glass. Tap one and play it.</figcaption></figure>
+          <figure><img src="ngn/pics/drumoff-800.jpg" srcset="ngn/pics/drumoff-800.jpg 800w, ngn/pics/drumoff.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="The Drum-Off room, NGN ESTATES"><figcaption><b>The Drum-Off room</b>Neon, a cymbal wall and the kit in the middle. Sign up at the stand.</figcaption></figure>
+          <figure><img src="ngn/pics/jahospel-800.jpg" srcset="ngn/pics/jahospel-800.jpg 800w, ngn/pics/jahospel.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="The JAHOSPEL Room, NGN ESTATES"><figcaption><b>The JAHOSPEL Room</b>A real fire, a fish tank, a 70s record player and a living video wall.</figcaption></figure>
+          <figure><img src="ngn/pics/stevie-800.jpg" srcset="ngn/pics/stevie-800.jpg 800w, ngn/pics/stevie.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="Stevie Spradley's room, NGN ESTATES"><figcaption><b>Stevie Spradley's room</b>Music stands, his posters and his story, in real 3D.</figcaption></figure>
+          <figure><img src="ngn/pics/library-800.jpg" srcset="ngn/pics/library-800.jpg 800w, ngn/pics/library.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="The Library, NGN ESTATES"><figcaption><b>The Library</b>A thousand books, shelf after shelf.</figcaption></figure>
+          <figure><img src="ngn/pics/readingroom-800.jpg" srcset="ngn/pics/readingroom-800.jpg 800w, ngn/pics/readingroom.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="The Reading Room, NGN ESTATES"><figcaption><b>The Reading Room</b>A podium and a quiet table for authors and teachers.</figcaption></figure>
+          <figure><img src="ngn/pics/kitchen-800.jpg" srcset="ngn/pics/kitchen-800.jpg 800w, ngn/pics/kitchen.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="NGN Culinary Arts, NGN ESTATES"><figcaption><b>NGN Culinary Arts</b>Chef Steph cooking on the screen behind the stove.</figcaption></figure>
+          <figure><img src="ngn/pics/memorial-800.jpg" srcset="ngn/pics/memorial-800.jpg 800w, ngn/pics/memorial.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="Cloud of Witnesses, NGN ESTATES"><figcaption><b>Cloud of Witnesses</b>The memorial wall of the leaders who carried us here.</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="sec reveal">
+        <p class="kicker">New at NGN</p>
+        <h2>Play it. Win it. Walk it.</h2>
+        <div class="grid">
+          <div class="card"><span class="soon">Open now</span><h3>The Drum-Off and the Keys-Off</h3><p>Two contests, open December 28 to January 27. Press the button on the sign-up stand in the drum room or the keyboard room, send in your video and show us your chops. Every video is looked at before it goes up.</p></div>
+          <div class="card"><span class="soon">New</span><h3>The NGN Keyboard Room</h3><p>A room of its own behind glass in the WareHouse: ten keyboards, a TV across the whole back wall playing keys, and a lit KEYS-OFF sign.</p></div>
+          <div class="card"><span class="soon">New</span><h3>Play the instruments</h3><p>Sit at the drums, the keys, a guitar or the DJ decks and play them right on your screen. One button gets you back up and walking.</p></div>
+          <div class="card"><span class="soon">New</span><h3>Real 3D rooms</h3><p>The Great Room, the whole NGN Music store, NGN DESIGNS, the memorial and the WareHouse lobby, halls and stairs are real 3D now. Walk anywhere with one stick, and things look solid as you move.</p></div>
+          <div class="card"><span class="soon">New</span><h3>Artists' own rooms</h3><p>The JAHOSPEL Room and Stevie Spradley's room, built around each artist. Owners walk straight into their own room when they arrive.</p></div>
+          <div class="card"><span class="soon">New</span><h3>The Map</h3><p>Find any room or contest by name and go right to it.</p></div>
+        </div>
+      </div>
+
+      <div class="sec reveal">
+        <p class="kicker">Rent a room at NGN</p>
+        <h2>Your own room, your own Jaxon.</h2>
+        <p class="lede">Creators and businesses can rent a room or an office on the estate and make it theirs.</p>
+        <div class="grid">
+          <div class="card"><h3>Three plans</h3><p>Starter $14.99, Featured $29.99 and Estate Partner $39.99 a month, or yearly at $149, $299 and $399. Every plan starts with 7 days free.</p></div>
+          <div class="card"><h3>A Jaxon of your own</h3><p>Renters get a personal Jaxon who learns about your work, only after you say yes, and coaches you on your launch. 30 minutes, 75 minutes or 2 hours of talk a month, by plan.</p></div>
+          <div class="card"><span class="soon">Coming soon</span><h3>Sell from your room</h3><p>Your own shop inside your room. The money goes straight to your own account, and NGN never holds it.</p></div>
+        </div>
+      </div>
+
+      <div class="sec story reveal">
+        <p class="kicker">This is church in a different way</p>
+        <h2>Beyond your imagination.</h2>
+        <div class="story-cols">
+          <p class="big">For generations, church meant a building, a set time and a seat. NGN ESTATES keeps the heart of it and takes away the walls: an estate you walk into from your phone or computer, where worship, music, learning and creativity all live under one roof.</p>
+          <div class="body">
+            <p>Walk up the stone path and the doors open. Jaxon, the estate's own host, greets you in his voice and walks you through. Step into the Sanctuary and praise is already playing on the big screens. Turn a corner and there's a studio waiting for your voice, a library of a thousand books, a DJ booth, and rooms built for the artists who carry the message.</p>
+            <p>No Genre Necessary means nobody gets turned away at the door. The seeker, the saint, the skeptic, the singer, the preacher with a word and nowhere to share it. Bring who you are. There's a room for that.</p>
+          </div>
+        </div>
+        <ul class="facts">
+          <li><b>130+</b><span>places to walk through</span></li>
+          <li><b>1,000+</b><span>books in the Library</span></li>
+          <li><b>24/7</b><span>open, day or night</span></li>
+          <li><b>0</b><span>downloads needed</span></li>
+        </ul>
+      </div>
+
+      <div class="sec reveal">
+        <p class="kicker">Inside the estate now</p>
+        <h2>A whole lot more rooms.</h2>
+        <p class="lede">NGN ESTATES keeps growing. The house is still the heart of it, and now there's a WareHouse next door, a dome theatre out back and a stage and memorial on the lawn.</p>
+        <div class="grid ngn-places">
+          <div class="card"><span class="soon">New</span><h3>The NGN WareHouse</h3><p>A whole second building. A lobby with live jazz, the NGN MUSIC store with its guitar wall, keyboards and DJ desk, the NGN Recording Studio, NGN Designs, a lounge, a dining table and an upstairs walkway with a unit for lease.</p></div>
+          <div class="card"><span class="soon">New</span><h3>The drum room</h3><p>Home of Kwesi "Ayo KWe" Robinson, NGN's Featured Ambassador Drummer. His name lights up in neon over the drumsticks, and his videos take turns with the hottest drum clips of the month.</p></div>
+          <div class="card"><span class="soon">New</span><h3>NGN Finance</h3><p>Wael Fouda's room. His lessons play on the wall, the laptops open the Ask Wael board for your questions, and the top finance videos play in between.</p></div>
+          <div class="card"><span class="soon">New</span><h3>The NGN Board Room</h3><p>A real meeting room. Members meet on video, and the cameras show up right on the Board Room wall. Owners can send guest passes for a day, a week or a month.</p></div>
+          <div class="card"><span class="soon">New</span><h3>Dr. Greene's office</h3><p>The President Ambassador's office. Walk in, read his bio and book a meeting, with his own smooth jazz radio playing. The desk stays his.</p></div>
+          <div class="card"><span class="soon">New</span><h3>NGN DST, the dome</h3><p>A concert dome behind the house. Walk the floor, climb to the top row or stand behind the drums, the keys or the DJ desk on stage.</p></div>
+          <div class="card"><h3>NGN MAIN STAGE</h3><p>An outdoor stage and giant screen on the lawn beside the house.</p></div>
+          <div class="card"><h3>Cloud of Witnesses</h3><p>A memorial wall on the lawn. Tap a panel to come close and read the names of the leaders who carried us here.</p></div>
+          <div class="card"><h3>NGN Culinary Arts</h3><p>The kitchen, with guest chef Chef Steph cooking on the screen behind the stove.</p></div>
+          <div class="card"><h3>And the house</h3><p>The Great Room, Studio One and the vocal booth, the DJ booth, the Sanctuary, the Library and Reading Room, the Art Gallery, the Hall of Fame, the artist rooms, creative rooms for rent and NGN DESIGNS.</p></div>
+        </div>
+      </div>
+
+      <div class="sec reveal ngn-live">
+        <p class="kicker">Go live inside NGN</p>
+        <h2>Live, together.</h2>
+        <p class="lede">NGN isn't only a place to walk through. It's a place to show up, talk and go live.</p>
+        <div class="grid">
+          <div class="card"><span class="pill">Live Now</span><h3>Swipe through who's live</h3><p>When someone goes live, a Live Now button appears. Swipe up through the shows, full screen, the way you already do on your phone.</p></div>
+          <div class="card"><span class="pill">Hearts + gifts</span><h3>Show love</h3><p>Double-tap to send hearts for free. Send a gift to the performer: $1 Love, $5 Crown, $10 Golden Mic or $25 The Estate.</p></div>
+          <div class="card"><span class="pill">Live Stage</span><h3>Go live from the dome</h3><p>Your show fills the whole NGN DST dome and the Main Stage, for every visitor on the estate. New members get their first 7 days free through January 31.</p></div>
+          <div class="card"><span class="pill">Lounges</span><h3>Always-open chat rooms</h3><p>The Lobby, Music, Faith, Business, Creators and Live Talk. Anyone can read along, and members sign in to post. The lounges stay clean: links, contact details and swearing are held back.</p></div>
+        </div>
+      </div>
+
+      <div class="sec reveal">
+        <p class="kicker">Always something new</p>
+        <h2>The rooms keep themselves fresh.</h2>
+        <div class="grid">
+          <div class="card"><h3>Top videos, every room</h3><p>The Sanctuary, the drum room, NGN Finance and the lounge play the most-watched videos on their subject, refreshed through the day, and they learn what visitors replay.</p></div>
+          <div class="card"><h3>Commercial breaks done right</h3><p>Short breaks of one or two spots, then a few minutes of rest. Never two at once, never over Jaxon, and the room goes quiet while they play.</p></div>
+          <div class="card"><h3>Get the apps</h3><p>ANORA and EDEN AYSR, right from the estate, on the App Store and Google Play.</p></div>
+          <div class="card"><h3>A safe, healthy site</h3><p>A lock and a green light in the top bar show the estate is running well. Tap it to see what's working.</p></div>
+        </div>
+      </div>
+
+      <div class="sec reveal">
+        <p class="kicker">Meet Jaxon, your host</p>
+        <h2>Ask Jaxon anything.</h2>
+        <p class="lede">Jaxon isn't a recording. He's a smart host who listens, talks back in his own voice and answers your questions, from "where's the Sanctuary?" to the hard ones artists ask behind closed doors.</p>
+        <div class="grid">
+          <div class="card"><h3>Knows the estate</h3><p>Every room, every artist and every event. Ask where to go and he walks you there.</p></div>
+          <div class="card"><h3>Knows the music business</h3><p>Publishing, royalties, splits, contracts, distribution, licensing, marketing a release: ask the professional questions and get straight answers.</p></div>
+          <div class="card"><h3>Knows the faith and the craft</h3><p>Worship, songwriting, production and performance, explained plainly for beginners and in depth for pros.</p></div>
+          <div class="card"><h3>Always on</h3><p>Day or night, Jaxon is there to answer, guide and send you to the right room or the right person.</p></div>
+          <div class="card"><span class="soon">New</span><h3>Texts like your phone</h3><p>Jaxon's window now works like your messages app: bubbles, typing dots, Delivered and Read, and you can hold a bubble to react.</p></div>
+        </div>
+        <p class="body" style="margin-top:22px"><span class="soon" style="margin:0 10px 0 0">Coming soon</span>Walk the estate with Jaxon in the VR and AR experience.</p>
+      </div>
+
+      <div class="sec reveal">
+        <p class="kicker">Make real music inside</p>
+        <h2>The studio actually works.</h2>
+        <p class="lede">These rooms aren't for show. Step into the studio and make music for real, with the songs you already love from your Apple Music or Spotify account.</p>
+        <div class="grid">
+          <div class="card"><h3>Record in the booth</h3><p>Step up to the mic and lay down your vocals in the booth, right from your phone or computer.</p></div>
+          <div class="card"><h3>Work the mixing board</h3><p>Ride the faders, set the levels and shape your sound on a real mixing board.</p></div>
+          <div class="card"><h3>Spin on the DJ decks</h3><p>Connect your Apple Music or Spotify account and mix real songs on the DJ equipment.</p></div>
+        </div>
+      </div>
+
+      <div class="sec reveal">
+        <p class="kicker">A room for every creator</p>
+        <h2>Bring your gift. Build your own room.</h2>
+        <p class="lede" style="margin:10px 0 18px">Customize it the way you want. Want it even more your flavor? Stop by Keyz Spradley's office in the ANDSYNX office at the NGN WareHouse.</p>
+        <div class="grid">
+          <div class="card"><h3>Preachers</h3><p>A pulpit that reaches past the city limits, with a Sanctuary that's open every hour.</p></div>
+          <div class="card"><h3>Worship leaders</h3><p>Lead praise in a room where the screens, the sound and the people are already there.</p></div>
+          <div class="card"><h3>Artists</h3><p>A room around your music, your videos and your next release, with a host who sends people your way.</p></div>
+          <div class="card"><h3>DJs and producers</h3><p>Decks, a studio and a crowd that came for the music.</p></div>
+          <div class="card"><h3>Authors and teachers</h3><p>A shelf in the Library and a table in the Reading Room.</p></div>
+          <div class="card"><h3>Makers and brands</h3><p>A salon to sell from, in a place people choose to spend time in.</p></div>
+        </div>
+      </div>
+
+      <div class="sec reveal">
+        <p class="kicker">Coming soon</p>
+        <h2>The VR and AR experience.</h2>
+        <p class="lede">Step all the way inside. NGN ESTATES is the first estate, and here's what's on the way.</p>
+        <div class="grid">
+          <div class="card"><span class="soon">Coming soon</span><h3>NGN in VR</h3><p>Put on a headset and walk the estate for real, with Jaxon beside you: the Sanctuary, the studio and the halls all around you.</p></div>
+          <div class="card"><span class="soon">Coming soon</span><h3>NGN in AR</h3><p>Point your phone and bring the estate into your own room: a stage on your table, worship on your wall.</p></div>
+          <div class="card"><span class="soon">Coming soon</span><h3>More properties</h3><p>New estates are being built, each with its own rooms, its own music and its own host to welcome you in.</p></div>
+        </div>
+      </div>
+
+      <div class="sec reveal fl-end">
+        <p class="kicker">You made it to the bottom</p>
+        <h2>Now walk in. It's free.</h2>
+        <p class="lede">Make your free account at ngnestates.com. Nothing to download. Every room plan starts with 7 days free.</p>
+        <a class="redbtn" href="https://ngnestates.com/" target="_blank" rel="noopener" aria-label="Push it: open the NGN ESTATES website"><span>PUSH<br>IT</span></a>
+        <div class="fl-qr"><img src="ngn/flyer-qr.png" alt="QR code for ngnestates.com" width="150" height="150"><p><b>ngnestates.com</b><br>Scan to walk in</p></div>
+        <p class="fl-top"><button type="button" onclick="scrollTo({top:0,behavior:'smooth'})">Back to the top &uarr;</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="business" aria-label="Small business automation">
+    <div class="wrap">
+      <div class="pagehead" style="grid-template-columns:1fr">
+        <div class="reveal">
+          <p class="kicker">For small businesses</p>
+          <h2>Your business, running itself.</h2>
+          <p class="lede">For solo owners and teams of up to 20 people. We take the repeat work off your plate with AI automation, and we build the website that brings customers to your door.</p>
+        </div>
+      </div>
+      <div class="sec story reveal">
+        <p class="kicker">Why we do this</p>
+        <h2>Big companies have whole tech teams. You have you.</h2>
+        <div class="story-cols">
+          <p class="big">Small business owners lose their evenings to the same jobs every week: chasing invoices, answering the same questions, booking and rebooking, copying numbers from one place to another. That's time you should spend on your craft, your customers and your family.</p>
+          <div class="body"><p>We run our own businesses with AI every day, so we know which jobs a machine can take and which ones need you. We set it up around the tools you already use, in plain words, and we stay with you until it runs on its own.</p><p>No jargon, no giant software contract, nothing your team can't understand.</p></div>
+        </div>
+      </div>
+      <div class="sec reveal">
+        <p class="kicker">What we automate</p>
+        <h2>The busywork, handled.</h2>
+        <div class="grid">
+          <div class="card"><h3>Bookings and reminders</h3><p>Customers book themselves, and reminders go out on their own, so fewer people forget to show up.</p></div>
+          <div class="card"><h3>Invoices and follow-ups</h3><p>Invoices go out on time and polite reminders follow up on late payments, so you stop chasing money.</p></div>
+          <div class="card"><h3>Customer questions</h3><p>An AI helper answers the questions you get every day, by text, email or on your website, and hands the real ones to you.</p></div>
+          <div class="card"><h3>Social posts and reviews</h3><p>Posts drafted in your voice for your OK, and every new review answered kindly and quickly.</p></div>
+          <div class="card"><h3>Paperwork and data entry</h3><p>Forms, receipts and orders read and filed for you, with no more copying the same numbers twice.</p></div>
+          <div class="card"><h3>A weekly snapshot</h3><p>One short summary each week: money in, money owed, what's booked and what needs you.</p></div>
+        </div>
+      </div>
+      <div class="sec reveal">
+        <p class="kicker">Websites for small businesses</p>
+        <h2>A website that works as hard as you do.</h2>
+        <div class="grid">
+          <div class="card"><h3>Looks like your business</h3><p>Built around your vibe, so it feels like walking into your shop, not a template.</p></div>
+          <div class="card"><h3>Brings customers in</h3><p>Easy to find on Google, fast on every phone, with booking, ordering or contact right where people look.</p></div>
+          <div class="card"><h3>Answers for you</h3><p>An AI helper on your site that knows your hours, prices and services, day and night.</p></div>
+          <div class="card"><h3>Yours to keep up</h3><p>We show you how to change it yourself, and AI helps keep it fresh.</p></div>
+        </div>
+      </div>
+      <div class="sec reveal">
+        <p class="kicker">How it works</p>
+        <h2>From busy to running smooth.</h2>
+        <div class="grid steps">
+          <div class="card"><span class="go">Step 1</span><h3>Look at your week</h3><p>We talk through how a normal week goes and find the jobs that eat your time.</p></div>
+          <div class="card"><span class="go">Step 2</span><h3>Pick the wins</h3><p>We start with the few changes that save the most hours, with a clear price for each.</p></div>
+          <div class="card"><span class="go">Step 3</span><h3>Build and connect</h3><p>We set it up with the tools you already use, test it with you, and launch your website.</p></div>
+          <div class="card"><span class="go">Step 4</span><h3>Train and support</h3><p>Your team learns it in plain words, and we stay on call while it settles in.</p></div>
+        </div>
+        <p class="fine">Pricing is worked out in the consultation, based on your business and what you want automated.</p>
+        <div class="actions"><a class="btn" href="#consult" data-page="consult">Start with a consultation</a></div>
+      </div>
+      <footer><p>© 2026 ANDSYNX LLC, New Jersey, USA.</p><p>Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p></footer>
+    </div>
+  </section>
+
+  <section class="page" id="learn" aria-label="Courses">
+    <div class="wrap">
+      <div class="pagehead" style="grid-template-columns:1fr">
+        <div class="reveal">
+          <p class="kicker">Courses</p>
+          <h2>Learn AI. Then let it do the boring parts.</h2>
+          <p class="lede">Plain-language PDF courses and short hands-on trainings for people who want AI to actually help.</p>
+        </div>
+      </div>
+      <div class="grid reveal">
+        <div class="card"><span class="go">PDF course</span><h3>Learning AI</h3><p>What AI is, what it can and can't do, and how to start using it with confidence.</p></div>
+        <div class="card"><span class="go">PDF course</span><h3>Agents vs chatbots</h3><p>The real difference between a chatbot that answers and an agent that gets things done, and when you need each.</p></div>
+        <div class="card"><span class="go">Short course</span><h3>AI in your workflow</h3><p>Hand the mundane, tedious parts of your job to AI, so your time goes to the work that needs you.</p></div>
+      </div>
+      <div class="sec story reveal">
+        <p class="kicker">Why we teach</p>
+        <h2>AI shouldn't feel like a secret club.</h2>
+        <div class="story-cols">
+          <p class="big">We use AI every day to build apps, run a business and win hours of our lives back. We teach it the way we use it: in plain words, on real tasks, with no jargon.</p>
+          <div class="body"><p>Every course is written and tested by people who build with AI for a living. You'll know what AI can and can't do, the difference between a chatbot that talks and an agent that works, and which boring parts of your job to hand off first.</p><p>You leave with something you can use the very next morning.</p></div>
+        </div>
+      </div>
+      <div class="sec reveal">
+        <p class="kicker">Try it</p>
+        <h2>Same request. Two very different helpers.</h2>
+        <p class="body">You ask both: "Get my week's social posts ready." Press play and watch.</p>
+        <div class="actions"><button class="btn" type="button" id="playDemo">Play</button></div>
+        <div class="demo">
+          <div class="bubble"><h4>A chatbot</h4><p class="said" id="botSaid">Waiting for your request.</p></div>
+          <div class="bubble"><h4>An agent</h4><ol id="agentSteps">
+            <li>Reads your calendar for the week's events</li>
+            <li>Drafts a post for each one in your voice</li>
+            <li>Picks a time for each post</li>
+            <li>Lines them up for your OK</li>
+            <li>Tells you: "Five posts ready. Want to look?"</li>
+          </ol></div>
+        </div>
+        <p class="fine">Prices for every course are set in a consultation, based on what you and your team need.</p>
+        <div class="actions"><a class="btn" href="#consult" data-page="consult">Ask about a course</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="consult" aria-label="Consult and contact">
+    <div class="wrap">
+      <div class="pagehead" style="grid-template-columns:1fr">
+        <div class="reveal">
+          <p class="kicker">Consultation</p>
+          <h2>Bring the idea. We bring the vibe.</h2>
+          <p class="lede">Tell us what you want to build or learn. We'll sit down with you, find the feeling behind the idea, and map out how to make it real. Pricing is worked out in the consultation.</p>
+        </div>
+      </div>
+      <div class="people reveal">
+        <div class="person"><h3>Aaron Spradley</h3><p>ANDSYNX · The build</p><a href="mailto:andsynx@gmail.com">andsynx@gmail.com</a></div>
+        <div class="person"><h3>Jahospel</h3><p>NGN · The consultation</p><a href="mailto:jahospelngn@gmail.com">jahospelngn@gmail.com</a></div>
+      </div>
+      <div class="sec story reveal">
+        <p class="kicker">The consultation</p>
+        <h2>Talk it out. Walk away with a real product.</h2>
+        <div class="story-cols">
+          <p class="big">Most ideas never leave the notes app. They stay a feeling you can't quite explain. In a consultation we talk it out with you, out loud and in plain words, until that feeling becomes a plan you can see: a real vibe tech product, built for people to use.</p>
+          <div>
+            <p>Come with a sketch, a voice memo, a verse, a song or just a hunch. We ask the questions that find what the idea is really about, who it's for and how it should feel the first time someone opens it.</p>
+            <p>You leave knowing what we'd build, how it would look and sound, how long it takes and what it costs. No jargon, no pressure, and your idea stays yours.</p>
+          </div>
+        </div>
+        <div class="grid steps">
+          <div class="card"><span class="go">Step 1</span><h3>Tell us the idea</h3><p>However it lives in your head right now. Rough is fine. That's where every product we've built started.</p></div>
+          <div class="card"><span class="go">Step 2</span><h3>Find the vibe</h3><p>We dig into the feeling, the people and the moment it's made for, and say it back to you until it clicks.</p></div>
+          <div class="card"><span class="go">Step 3</span><h3>Shape the product</h3><p>App, website, AI helper or all three. We sketch the screens and the must-haves together.</p></div>
+          <div class="card"><span class="go">Step 4</span><h3>Get your plan</h3><p>A clear build plan with timeline and price, ready to start whenever you are.</p></div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="mailto:jahospelngn@gmail.com?subject=Consultation%3A%20I%20have%20an%20idea">Talk it out with Jahospel</a>
+          <a class="btn ghost" href="mailto:andsynx@gmail.com?subject=Build%3A%20I%27m%20ready%20to%20build">Ready to build? Contact Aaron S</a>
+        </div>
+        <p class="fine" style="margin-top:14px">Jahospel leads the consultation. Aaron S leads the actual build.</p>
+      </div>
+      <div class="sec reveal" style="padding-top:30px">
+        <h2>What you get when you work with us.</h2>
+        <div class="grid">
+          <div class="card"><h3>Builders, not just talkers</h3><p>We made ANORA, Eden and NGN ESTATES ourselves. The same hands build yours.</p></div>
+          <div class="card"><h3>Your vibe, protected</h3><p>The look, sound and feel stay true to your idea from the first sketch to launch.</p></div>
+          <div class="card"><h3>Straight talk</h3><p>A clear plan, honest timelines and pricing worked out with you, not sprung on you.</p></div>
+        </div>
+      </div>
+      <form class="brief reveal" id="brief">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+        <label>What you want
+          <select name="kind">
+            <option>An app</option><option>A website</option><option>An AI course</option><option>AI in my workflow</option><option>Automate my small business</option><option>A website for my business</option><option>Something else</option>
+          </select>
+        </label>
+        <label>The vibe or occasion<input name="vibe" placeholder="A wedding, a church, a launch party..."></label>
+        <label class="full">Tell us the idea<textarea name="idea" required></textarea></label>
+        <div class="full actions" style="margin:0"><button class="btn" type="submit">Open in my email app</button></div>
+        <p class="full fine" style="margin:0">This opens your own email app with your message ready to send to Aaron and Jahospel. Nothing is sent until you press send there.</p>
+      </form>
+      <footer><p>© 2026 ANDSYNX LLC, New Jersey, USA.</p><p>Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p></footer>
+    </div>
+  </section>
+</main>
+
+<a class="cta" href="#consult" data-page="consult">Book a consult</a>
+
+<script>
+/* ---------- words that slide, headers that tilt ---------- */
+(function () {
+  document.querySelectorAll('.page h2, .page .kicker, .page .lede, .card h3, .person h3, .bubble h4').forEach(function (el) {
+    if (el.children.length) return;
+    var words = el.textContent.trim().split(/\s+/); el.textContent = '';
+    words.forEach(function (w, i) {
+      var sp = document.createElement('span'); sp.className = 'w'; sp.style.setProperty('--wi', i); sp.textContent = w;
+      el.appendChild(sp); if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var root = document.documentElement;
+  addEventListener('pointermove', function (e) {
+    root.style.setProperty('--ry', ((e.clientX / innerWidth - .5) * 12).toFixed(2) + 'deg');
+    root.style.setProperty('--rx', ((.5 - e.clientY / innerHeight) * 8).toFixed(2) + 'deg');
+  });
+})();
+
+/* ---------- live wave field ---------- */
+(function () {
+  var c = document.getElementById('waves'), g = c.getContext('2d');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W, H, dpr, cols, rows, mx = -9999, my = -9999, pull = 0;
+  var lite = function () { return document.documentElement.classList.contains('lite'); };
+  function size() {
+    var nat = devicePixelRatio || 1;
+    dpr = lite() ? Math.min(nat, 3) : Math.min(3, Math.max(nat, 3840 / Math.max(innerWidth, innerHeight)));   // at least 4K on computers
+    W = innerWidth; H = innerHeight;
+    c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.round(lite() ? Math.min(100, W / 9) : Math.min(150, W / 9)); rows = Math.round(lite() ? Math.min(44, H / 15) : Math.min(70, H / 11));
+  }
+  // a phone's address bar sliding in and out only changes the height a little: don't wipe the sea for that
+  addEventListener('resize', function () { if (innerWidth !== W || Math.abs(innerHeight - H) > 160) size(); }); size();
+  var last = 0, slow = 0, seen = 0;
+  var surge = 1, sparks = [], yaw = 0, camH = .62;
+  for (var q = 0; q < 46; q++) sparks.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, v: .25 + Math.random() * .8, r: .6 + Math.random() * 1.8, w: .5 + Math.random() });
+  window.waveSurge = function () { surge = 1; };
+  addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; pull = 1; });
+  addEventListener('pointerleave', function () { pull = 0; });
+  // each page has its own sea: low, mid, high and crest colours, blended smoothly when the page changes
+  var SEAS = {
+    home:    [[255, 90, 40], [255, 150, 60], [255, 80, 120], [70, 125, 255]],
+    anora:   [[110, 40, 230], [190, 90, 255], [255, 95, 200], [255, 170, 235]],
+    eden:    [[10, 120, 70], [60, 220, 140], [150, 255, 190], [235, 215, 120]],
+    ngn:     [[170, 90, 20], [245, 170, 60], [255, 215, 120], [255, 245, 210]],
+    business: [[10, 110, 100], [40, 200, 185], [110, 245, 220], [220, 255, 245]],
+    learn:   [[30, 60, 200], [70, 130, 255], [110, 210, 255], [220, 240, 255]],
+    consult: [[220, 50, 80], [255, 100, 120], [255, 160, 110], [255, 220, 180]]
+  };
+  var sea = SEAS.home.map(function (c) { return c.slice(); });
+  function blendSea() {
+    var want = SEAS[document.body.dataset.page] || SEAS.home;
+    for (var k = 0; k < 4; k++) for (var n = 0; n < 3; n++) sea[k][n] += (want[k][n] - sea[k][n]) * .04;
+  }
+  function mix(a, b, f) { return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; }
+  function hue(h) {
+    if (h < .45) return mix(sea[0], sea[1], h / .45);
+    if (h < .8) return mix(sea[1], sea[2], (h - .45) / .35);
+    return mix(sea[2], sea[3], (h - .8) / .2);
+  }
+  function frame(ms) {
+    if (!still && lite() && ms - last < 30) { requestAnimationFrame(frame); return; }   // 30 frames a second is plenty on a phone
+    if (!lite() && last && seen < 240) { seen++; if (ms - last > 26) slow++; if (seen === 240 && slow > 90) { document.documentElement.classList.add('lite'); size(); } }
+    last = ms;
+    var t = ms * .001; blendSea();
+    g.globalCompositeOperation = 'destination-out';
+    g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(0, 0, W, H);   // long silky trails
+    g.globalCompositeOperation = 'lighter';
+    var sway = Math.sin(t * .35) * 1.6;            // the whole sea drifts back and forth
+    var breathe = 1 + Math.sin(t * .42) * .22;                       // the sea slowly breathes in and out
+    var ox = .5 + Math.sin(t * .11) * .28, oy = .45 + Math.cos(t * .083) * .22;   // the eye of the rings wanders slowly
+    var wantYaw = Math.sin(t * .09) * .34 + (pull ? (mx / W - .5) * .7 : 0), wantH = .62 + (pull ? (my / H - .5) * .25 : 0);
+    yaw += (wantYaw - yaw) * .04; camH += (wantH - camH) * .04;
+    var cy = Math.cos(yaw), sy = Math.sin(yaw);
+    surge *= .965; var lift = Math.min(scrollY, H) * .18;
+    var beat = document.body.dataset.page === 'anora' ? 1 + Math.pow(Math.max(0, Math.sin(t * Math.PI * 2 * 1.05)), 6) * .45 : 1;  // on ANORA's page the sea moves to a beat
+    for (var j = 0; j < rows; j++) {
+      var v = j / (rows - 1), depth = .35 + v * .65;  // far rows small, near rows big
+      for (var i = 0; i < cols; i++) {
+        var u = i / (cols - 1);
+        var z = Math.sin(u * 7 + t * .9 + sway) * .45
+              + Math.sin(u * 3.1 - v * 4 - t * .6) * .35
+              + Math.sin((u + v) * 11 + t * 1.7 + sway * 2) * .12;
+        var rx = u - ox, ry = (v - oy) * 1.3, rd = Math.sqrt(rx * rx + ry * ry);
+        z += Math.sin(rd * 26 - t * 1.6) * .2 * Math.exp(-rd * 1.6);          // rings pulse out from a wandering centre
+        z += Math.sin(Math.atan2(ry, rx) * 3 + rd * 9 - t * .7) * .07;          // a slow spiral turning through them
+        z *= breathe * beat * (1 + surge * 1.1);
+        // true 3D: the sea is a surface in space, seen by a camera the pointer steers
+        var X = (u - .5) * 3, Zw = (.5 - v) * 2.4, Y = z * .32;
+        var x1 = X * cy + Zw * sy, zr = -X * sy + Zw * cy + 2.1;
+        if (zr < .35) continue;
+        var f = (W > H ? Math.max(W, H * 1.2) * .5 : W * .62) / zr;
+        var x = W / 2 + x1 * f;
+        var y = H * (W > H ? .16 : .2) + (camH * (W > H ? 1 : 2.6) - Y) * f - lift * (1.2 - v);
+        depth = Math.min(1.4, 1.25 / zr);
+        if (pull) {                                   // a ripple follows the cursor
+          var dx = x - mx, dy = y - my, d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 220) { var p = (1 - d / 220); y -= Math.sin(d * .06 - t * 6) * 26 * p; z += p * .6; }
+        }
+        var h = Math.max(0, Math.min(1, (z + 1) / 2 + Math.sin(u * 4 + v * 3 - t * .5) * .12));   // bands of colour drift across
+        var gx = (u - .5 - Math.sin(t * .3) * .12) / .32, gy = (v - .45) / .5, glow = Math.exp(-(gx * gx + gy * gy));
+        var col = hue(h), s = (1.6 + h * 3) * depth * (.75 + glow * .9), a = Math.min(1, (.18 + h * .7) * (.5 + glow * 1.3));
+        g.fillStyle = 'rgba(' + (col[0] | 0) + ',' + (col[1] | 0) + ',' + (col[2] | 0) + ',' + a.toFixed(2) + ')';
+        g.fillRect(x - s / 2, y - s / 2, s, s);
+      }
+    }
+    // sparks rise out of the sea
+    for (var q = 0; q < sparks.length; q++) {
+      var sp = sparks[q]; sp.y -= sp.v * (1 + surge * 3); sp.x += Math.sin(t * sp.w + q) * .3;
+      if (sp.y < -10) { sp.y = H + 10; sp.x = Math.random() * W; }
+      var fl = .35 + .65 * Math.abs(Math.sin(t * 2 + q)), sc = sea[q % 2 ? 2 : 3];
+      g.fillStyle = 'rgba(' + (sc[0] | 0) + ',' + (sc[1] | 0) + ',' + (sc[2] | 0) + ',' + (fl * .8).toFixed(2) + ')';
+      g.beginPath(); g.arc(sp.x, sp.y, sp.r, 0, 6.283); g.fill();
+    }
+    if (!still) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- pages that fade in and out ---------- */
+(function () {
+  var pages = [].slice.call(document.querySelectorAll('.page'));
+  function show(id) {
+    if (!document.getElementById(id)) id = 'home';
+    pages.forEach(function (p) { if (p.id !== id) p.querySelectorAll('.reveal.in').forEach(function (e) { e.classList.remove('in'); }); });
+    pages.forEach(function (p) { p.classList.toggle('on', p.id === id); });
+    document.body.dataset.page = id;
+    if (window.waveSurge) waveSurge();
+    if (window.revealPage) revealPage(document.getElementById(id));
+    document.querySelectorAll('nav a').forEach(function (a) {
+      if (a.dataset.page === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    var mo = document.querySelector('.more'); if (mo) mo.classList.toggle('here', /^(business|learn|consult)$/.test(id));
+    scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
+  }
+  addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  // the SERVICES drop-down: opens on tap, closes on a choice, a tap elsewhere or Esc
+  var more = document.querySelector('.more'), mb = more.querySelector('.more-btn');
+  function shut() { mb.setAttribute('aria-expanded', 'false'); }
+  mb.addEventListener('click', function (e) { e.stopPropagation(); mb.setAttribute('aria-expanded', mb.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); });
+  more.querySelector('.more-menu').addEventListener('click', shut);
+  document.addEventListener('click', function (e) { if (!more.contains(e.target)) shut(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+  show(location.hash.slice(1) || 'home');
+})();
+
+/* ---------- the life of each page ---------- */
+(function () {
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // reveal things as they scroll into view
+  // in at 12% visible, out only once fully gone (no in-out-in flicker at the edge); on calm devices, once in it stays
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.intersectionRatio >= .12) e.target.classList.add('in');
+      else if (!e.isIntersecting && !document.documentElement.classList.contains('lite')) e.target.classList.remove('in');
+    });
+  }, { threshold: [0, .12] });
+  // backup for fast flicks and jumps the observer can miss: anything on screen is shown
+  var tick = 0;
+  function onScreen() {
+    tick = 0; var pg = document.querySelector('.page.on'); if (!pg) return;
+    pg.querySelectorAll('.reveal:not(.in)').forEach(function (el) {
+      var r = el.getBoundingClientRect(); if (r.top < innerHeight * .88 && r.bottom > innerHeight * .12) el.classList.add('in');
+    });
+  }
+  addEventListener('scroll', function () { if (!tick) tick = setTimeout(onScreen, 120); }, { passive: true });
+  window.revealPage = function (page) {
+    page.querySelectorAll('.reveal').forEach(function (el) { el.classList.remove('in'); io.unobserve(el); io.observe(el); });
+    // videos only play while their page is showing
+    document.querySelectorAll('video').forEach(function (v) {
+      var mine = page.contains(v);
+      if (mine && !still) { v.play().catch(function () {}); }
+      else { v.pause(); v.muted = true; var b = v.parentNode.querySelector('.sound'); if (b) b.textContent = 'Tap for sound'; }
+    });
+  };
+
+  document.querySelectorAll('.sound').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.parentNode.querySelector('video');
+      v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play().catch(function () {}); }
+      b.textContent = v.muted ? 'Tap for sound' : 'Sound off';
+    });
+  });
+
+  // comparison tabs
+  document.querySelectorAll('[data-vs]').forEach(function (box) {
+    var tabs = [].slice.call(box.querySelectorAll('[role="tab"]')), pair = box.querySelector('.pair');
+    function pick(t) {
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); x.tabIndex = x === t ? 0 : -1; });
+      pair.classList.add('swap');
+      setTimeout(function () {
+        pair.querySelector('.them h4').textContent = t.dataset.label || t.textContent;
+        pair.querySelector('.them p').textContent = t.dataset.them;
+        pair.querySelector('.us p').textContent = t.dataset.us;
+        pair.classList.remove('swap');
+      }, still ? 0 : 220);
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (k) { var n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); pick(n); }
+      });
+    });
+    pick(tabs[0]);
+  });
+
+  // screens tilt toward the pointer; cards glow under it
+  if (!still) {
+    document.querySelectorAll('[data-tilt], .card, .person, .bubble').forEach(function (el) {
+      if (el.closest('#ngn')) return;  // NGN holds still: only the scroll and the waves move it
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = 'perspective(900px) rotateY(' + (x * 12) + 'deg) rotateX(' + (-y * 12) + 'deg) translateZ(10px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+  }
+  document.querySelectorAll('.card').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--x', (e.clientX - r.left) + 'px'); el.style.setProperty('--y', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // chatbot vs agent demo
+  var play = document.getElementById('playDemo');
+  if (play) play.addEventListener('click', function () {
+    var said = document.getElementById('botSaid'), steps = [].slice.call(document.querySelectorAll('#agentSteps li'));
+    steps.forEach(function (s) { s.classList.remove('lit'); });
+    said.textContent = 'Thinking...';
+    setTimeout(function () { said.textContent = '"Here are some ideas for posts you could write this week..." Then the rest is up to you.'; }, still ? 0 : 900);
+    steps.forEach(function (s, i) { setTimeout(function () { s.classList.add('lit'); }, still ? 0 : 700 + i * 750); });
+  });
+
+  // consult form: opens the visitor's own email app, nothing is sent from here
+  var form = document.getElementById('brief');
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var body = 'Name: ' + f.name.value + '\nEmail: ' + f.email.value + '\nI want: ' + f.kind.value + '\nVibe or occasion: ' + f.vibe.value + '\n\n' + f.idea.value;
+    location.href = 'mailto:andsynx@gmail.com,jahospelngn@gmail.com?subject=' + encodeURIComponent('Consultation: ' + f.kind.value) + '&body=' + encodeURIComponent(body);
+  });
+
+  // phone menu
+})();
+revealPage(document.querySelector('.page.on'));
+
+/* ---------- more motion: floating letters, cycling occasions, a magnetic button ---------- */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var n = 0;
+  document.querySelectorAll('.hero h1 > span:not(.shimmer)').forEach(function (line) {
+    var txt = line.textContent; line.textContent = '';
+    txt.split('').forEach(function (c) {
+      var e = document.createElement('span'); e.className = 'ch'; e.style.setProperty('--i', n++);
+      e.textContent = c === ' ' ? ' ' : c; line.appendChild(e);
+    });
+  });
+  var occ = document.getElementById('occ'), list = ['every occasion', 'a wedding', 'a church', 'a launch party', 'a record label', 'a restaurant', 'a family reunion', 'a small business', 'your brand'], k = 0;
+  setInterval(function () {
+    occ.classList.add('out');
+    setTimeout(function () { k = (k + 1) % list.length; occ.textContent = list[k]; occ.classList.remove('out'); }, 450);
+  }, 2600);
+  var h1 = document.querySelector('.hero h1');
+  addEventListener('pointermove', function (e) {
+    var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    h1.style.transform = 'perspective(1200px) rotateY(' + (x * 14) + 'deg) rotateX(' + (-y * 10) + 'deg)';
+  });
+  var cta = document.querySelector('.cta');
+  addEventListener('pointermove', function (e) {
+    var r = cta.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy);
+    cta.style.transform = d < 160 ? 'translate(' + dx * .25 + 'px,' + dy * .25 + 'px)' : '';
+  });
+})();
+
+/* ---------- NGN: scroll to fly up to the doors, open them, look around the rooms ---------- */
+(function () {
+  var fly = document.getElementById('fly'); if (!fly) return;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv = document.getElementById('flyCanvas'), ctx = cv.getContext('2d'), bar = document.getElementById('flyBar');
+  var beats = [].slice.call(fly.querySelectorAll('.beat')), welcome = document.getElementById('welcomeBeat');
+  // the flight is 132 still frames, drawn with a soft blend between neighbours: smooth on every phone and browser
+  // pick the sharpest set this screen can show: the picture fills the screen, so a tall phone needs a wide frame too
+  var N = 132, dprC = Math.min(devicePixelRatio || 1, 2), need = Math.max(innerWidth, innerHeight * 16 / 9) * dprC;
+  var dir = need > 3000 ? 'ngn/f3840/' : need > 2200 ? 'ngn/f2560/' : need > 1450 ? 'ngn/f1920/' : 'ngn/f1280/', imgs = new Array(N), ok = new Array(N), started = false;
+  function load() {
+    if (started) return; started = true;
+    var order = [], seen = {};
+    [32, 16, 8, 4, 2, 1].forEach(function (st) { for (var i = 0; i < N; i += st) if (!seen[i]) { seen[i] = 1; order.push(i); } });
+    if (!seen[N - 1]) order.splice(1, 0, N - 1);
+    var next = 0, busy = 0;
+    function pump() {
+      while (busy < 6 && next < order.length) {
+        (function (i) {
+          busy++; var im = new Image(); im.decoding = 'async';
+          im.onload = function () { ok[i] = true; busy--; dirty = true; pump(); };
+          im.onerror = function () { busy--; pump(); };
+          im.src = dir + String(i + 1).padStart(3, '0') + '.webp'; imgs[i] = im;
+        })(order[next++]);
+      }
+    }
+    pump();
+  }
+  if (document.body.dataset.page === 'ngn') load();
+  addEventListener('hashchange', function () { if (location.hash === '#ngn') load(); });
+  function near(i, d) { for (var k = 0; k < N; k++) { var j = i + d * k; if (j >= 0 && j < N && ok[j]) return j; } return -1; }
+  var W = 0, H = 0, dirty = true, cur = 0, last = 0, drawn = -1;
+  function size() {
+    var r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    W = Math.round(r.width * d); H = Math.round(r.height * d);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; dirty = true; }
+  }
+  addEventListener('resize', size);
+  function paint(im, alpha) {
+    var s = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+    ctx.globalAlpha = alpha; ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+  }
+  function draw(pos) {
+    var f = pos * (N - 1), a = Math.floor(f), t = f - a;
+    var ia = near(a, -1); if (ia < 0) ia = near(a, 1); if (ia < 0) return;
+    var ib = a + 1 < N && ok[a + 1] ? a + 1 : -1;
+    paint(imgs[ia], 1);
+    if (ib >= 0 && ia === a && t > .01) paint(imgs[ib], t);
+    ctx.globalAlpha = 1; drawn = pos;
+  }
+  function progress() {
+    var r = fly.getBoundingClientRect(), span = r.height - innerHeight;
+    return Math.max(0, Math.min(1, -r.top / span));
+  }
+  function tick(now) {
+    var dt = Math.min(.1, (now - (last || now)) / 1000); last = now;
+    if (document.body.dataset.page === 'ngn') {
+      if (!W) size();
+      var p = progress();
+      // ease toward the scroll position, the same feel at 30, 60 or 120 frames a second
+      cur = still ? p : cur + (p - cur) * (1 - Math.exp(-dt * 7));
+      if (Math.abs(p - cur) < .0004) cur = p;
+      if (dirty || Math.abs(cur - drawn) > .0003) { draw(cur); dirty = false; }
+      if (fly.classList.contains('opened') && p < .8) fly.classList.remove('opened');
+      var opened = fly.classList.contains('opened');
+      beats.forEach(function (b) {
+        var on = b === welcome ? opened : !opened && cur >= +b.dataset.from && cur < +b.dataset.to;
+        b.classList.toggle('lit', on);
+      });
+      fly.classList.toggle('going', p > .02);
+      bar.style.transform = 'scaleX(' + cur.toFixed(4) + ')';
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  document.getElementById('openDoors').addEventListener('click', function () { fly.classList.add('opened'); });
+
+  // Keyz, 2026-12-07: "automatically go straight to the door without having the user do it" ("andsynx.com: whole way in"):
+  // on the NGN page the walk up plays by itself, the doors open by themselves and the PUSH IT button shows.
+  // Any scroll, swipe or key from the visitor hands the walk back to them.
+  var auto = 0, autoGo = 0, hand = { instant: 'instant' in document.documentElement.style };
+  function stopAuto() { if (auto) { cancelAnimationFrame(auto); auto = 0; } clearTimeout(autoGo); }
+  function walkUp() {
+    stopAuto();
+    if (document.body.dataset.page !== 'ngn' || fly.classList.contains('opened')) return;
+    var top = fly.getBoundingClientRect().top + scrollY, end = top + fly.offsetHeight - innerHeight + 2;
+    var from = scrollY, dist = end - from, ms = still ? 0 : Math.max(1500, 9000 * Math.max(0, dist) / Math.max(1, fly.offsetHeight - innerHeight)), t0 = 0;
+    function step(now) {
+      if (!t0) t0 = now;
+      var k = ms ? Math.min(1, (now - t0) / ms) : 1, e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      scrollTo({ top: from + dist * e, behavior: hand.instant ? 'instant' : 'auto' });
+      if (k < 1) { auto = requestAnimationFrame(step); return; }
+      auto = 0; fly.classList.add('opened');
+    }
+    auto = requestAnimationFrame(step);
+  }
+  function armWalk() { stopAuto(); if (document.body.dataset.page === 'ngn') autoGo = setTimeout(walkUp, still ? 300 : 1400); }  // a moment for the first frames to arrive
+  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, stopAuto, { passive: true }); });
+  addEventListener('hashchange', function () { setTimeout(armWalk, 0); });
+  armWalk();
+
+})();
+
+/* ---------- Eden: watch a debate round play out ---------- */
+(function () {
+  var btn = document.getElementById('playDebate'); if (!btn) return;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, timers = [];
+  var lines = [].slice.call(document.querySelectorAll('#rounds li'));
+  function play() {
+    timers.forEach(clearTimeout); timers = [];
+    lines.forEach(function (l) { l.classList.remove('on'); });
+    lines.forEach(function (l, i) { timers.push(setTimeout(function () { l.classList.add('on'); }, still ? 0 : 250 + i * 1500)); });
+    btn.textContent = 'Watch again';
+  }
+  btn.addEventListener('click', play);
+  if (still) lines.forEach(function (l) { l.classList.add('on'); });
+  else {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting && !timers.length) play(); }, { threshold: .35 });
+    io.observe(document.getElementById('match'));
+  }
+})();
+</script>
+<button type="button" class="tune" id="tune" aria-label="Play the SMOKE song" hidden><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="tuneTxt">Play SMOKE</span></button>
+<script>
+/* ---------- SMOKE: about 20 seconds of the song when the site opens, then a button to play it again ---------- */
+(function () {
+  var a = new Audio('smoke-intro.mp3'), b = document.getElementById('tune'), t = document.getElementById('tuneTxt'), waiting = false;
+  a.preload = 'auto'; a.volume = 0.7;
+  function show(state) {
+    b.hidden = false; b.classList.toggle('on', state === 'on'); b.classList.toggle('ask', state === 'ask');
+    t.textContent = state === 'on' ? 'Playing SMOKE' : state === 'ask' ? 'Tap for music' : state === 'again' ? 'Play SMOKE again' : 'Play SMOKE';
+    b.setAttribute('aria-label', state === 'on' ? 'Stop the SMOKE song' : 'Play the SMOKE song');
+  }
+  function go() { return a.play().then(function () { show('on'); }); }
+  function firstTouch(e) {
+    if (e && e.target && e.target.closest && e.target.closest('#tune, .sound')) return;
+    stopWaiting(); go().catch(function () { show('off'); });
+  }
+  function stopWaiting() {
+    if (!waiting) return; waiting = false;
+    ['pointerdown', 'keydown', 'touchend'].forEach(function (k) { document.removeEventListener(k, firstTouch, true); });
+  }
+  a.addEventListener('ended', function () { try { sessionStorage.setItem('smokeHeard', '1'); } catch (e) {} show('again'); });
+  b.addEventListener('click', function () {
+    stopWaiting();
+    if (!a.paused) { a.pause(); try { sessionStorage.setItem('smokeHeard', '1'); } catch (e) {} show('off'); return; }
+    if (a.ended || a.currentTime > 19.5) a.currentTime = 0;
+    go().catch(function () { show('off'); });
+  });
+  // a video's own sound wins: the song steps aside
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.sound') && !a.paused) { a.pause(); show('off'); } });
+  var heard = false; try { heard = sessionStorage.getItem('smokeHeard') === '1'; } catch (e) {}
+  if (heard) { show('again'); return; }
+  go().catch(function () {
+    // the browser wants a tap before any sound: start on the first tap or key press anywhere
+    show('ask'); waiting = true;
+    ['pointerdown', 'keydown', 'touchend'].forEach(function (k) { document.addEventListener(k, firstTouch, true); });
+  });
+})();
+
+/* ---------- NGN gallery: tap a picture to see it bigger ---------- */
+document.querySelectorAll('.ngn-gal figure').forEach(function (f) {
+  f.tabIndex = 0; f.setAttribute('role', 'button');
+  function open() {
+    var img = f.querySelector('img'), big = document.createElement('div');
+    big.className = 'ngn-big'; big.setAttribute('role', 'dialog'); big.setAttribute('aria-label', img.alt);
+    big.innerHTML = '<img alt=""><p></p>'; big.querySelector('img').src = img.src.replace('-800.jpg', '.jpg'); big.querySelector('img').alt = img.alt;
+    big.querySelector('p').textContent = f.querySelector('figcaption').textContent.replace(f.querySelector('b').textContent, f.querySelector('b').textContent + ': ');
+    function close() { big.remove(); removeEventListener('keydown', esc); f.focus(); }
+    function esc(e) { if (e.key === 'Escape') close(); }
+    big.addEventListener('click', close); addEventListener('keydown', esc); document.body.appendChild(big);
+  }
+  f.addEventListener('click', open);
+  f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
+</script>
+<a class="fl-cue" id="flCue" href="#" aria-label="Keep scrolling to see more">Keep scrolling<i aria-hidden="true">&darr;</i></a>
+<script>
+(function(){var c=document.getElementById('flCue');
+  function upd(){var left=document.documentElement.scrollHeight-(scrollY+innerHeight);c.classList.toggle('gone',left<innerHeight*0.9);}
+  c.addEventListener('click',function(e){e.preventDefault();scrollBy({top:innerHeight*0.85,behavior:'smooth'});});
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setInterval(upd,1000);upd();
+  addEventListener('hashchange',function(){if(location.hash!=='#ngn')history.replaceState(null,'','#ngn');});
+})();
+</script>
+</body>
+</html>
