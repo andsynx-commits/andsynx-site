@@ -458,6 +458,30 @@
   .lite *, .lite *::before, .lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .lite .card, .lite .vs, .lite .bubble, .lite .facts li, .lite .match, .lite .chips li, .lite .person, .lite .music { background-color: rgba(20,8,12,.86); }
   .lite #waves { filter: none; }
+
+  /* NGN picture gallery */
+  .ngn-gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+  .ngn-gal figure { margin: 0; border-radius: 16px; overflow: hidden; background: #0c0407; border: 1px solid rgba(243,181,74,.25); cursor: zoom-in; }
+  .ngn-gal img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; transition: transform .5s ease; }
+  .ngn-gal figure:hover img { transform: scale(1.04); }
+  .ngn-gal figcaption { padding: 12px 14px 14px; font: 400 14px/1.4 var(--text); color: rgba(255,255,255,.72); }
+  .ngn-gal figcaption b { display: block; color: #fff; font-weight: 700; margin-bottom: 3px; }
+  @media (max-width: 900px) { .ngn-gal { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .ngn-gal { grid-template-columns: 1fr; } }
+  .ngn-big { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.92); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+  .ngn-big img { max-width: 100%; max-height: 82vh; border-radius: 12px; }
+  .ngn-big p { color: #fff; font: 600 15px/1.4 var(--text); margin-top: 14px; text-align: center; }
+  /* SMOKE music button */
+  .tune { position: fixed; left: 16px; bottom: 16px; z-index: 80; display: flex; align-items: center; gap: 9px; padding: 10px 16px 10px 12px; border-radius: 99px; border: 1px solid rgba(255,255,255,.28);
+    background: rgba(12,12,14,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; font: 700 13px/1 var(--text); cursor: pointer; box-shadow: 0 8px 28px rgba(0,0,0,.45); }
+  .tune .bars { display: flex; gap: 2px; align-items: flex-end; height: 14px; }
+  .tune .bars i { width: 3px; height: 4px; background: #fff; border-radius: 2px; }
+  .tune.on .bars i { animation: tuneb .8s ease-in-out infinite; }
+  .tune.on .bars i:nth-child(2) { animation-delay: .15s; } .tune.on .bars i:nth-child(3) { animation-delay: .3s; } .tune.on .bars i:nth-child(4) { animation-delay: .45s; }
+  @keyframes tuneb { 0%,100% { height: 4px; } 50% { height: 14px; } }
+  .tune.ask { animation: tunep 1.6s ease-in-out infinite; }
+  @keyframes tunep { 0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,.35); } 50% { box-shadow: 0 0 0 10px rgba(255,255,255,0); } }
+  @media (prefers-reduced-motion: reduce) { .tune.on .bars i, .tune.ask { animation: none; } }
 </style>
 <script>
   /* decide once, before the page draws: touch screens, small screens, few cores, little memory or data saver -> calm version */
@@ -739,6 +763,50 @@
           <button type="button" class="sound">Tap for sound</button>
         </div></div>
       </div>
+      <div class="sec reveal">
+        <p class="kicker">See inside</p>
+        <h2>Pictures from the estate.</h2>
+        <p class="lede">Every picture here is a real place on ngnestates.com. Tap one to see it bigger.</p>
+        <div class="ngn-gal">
+          <figure><img src="ngn/pics/estate-800.jpg" srcset="ngn/pics/estate-800.jpg 800w, ngn/pics/estate.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="The whole estate, NGN ESTATES"><figcaption><b>The whole estate</b>The house, the WareHouse, the NGN DST dome and the Main Stage on the lawn.</figcaption></figure>
+          <figure><img src="ngn/pics/greatroom-800.jpg" srcset="ngn/pics/greatroom-800.jpg 800w, ngn/pics/greatroom.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="The Great Room, NGN ESTATES"><figcaption><b>The Great Room</b>In real 3D now, by day, at sunset and at night.</figcaption></figure>
+          <figure><img src="ngn/pics/dome-800.jpg" srcset="ngn/pics/dome-800.jpg 800w, ngn/pics/dome.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="NGN DST, the dome, NGN ESTATES"><figcaption><b>NGN DST, the dome</b>The concert dome. Go live here and your show fills the sky.</figcaption></figure>
+          <figure><img src="ngn/pics/mainstage-800.jpg" srcset="ngn/pics/mainstage-800.jpg 800w, ngn/pics/mainstage.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="NGN MAIN STAGE, NGN ESTATES"><figcaption><b>NGN MAIN STAGE</b>The outdoor stage and its giant screens.</figcaption></figure>
+          <figure><img src="ngn/pics/keysroom-800.jpg" srcset="ngn/pics/keysroom-800.jpg 800w, ngn/pics/keysroom.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="The NGN Keyboard Room, NGN ESTATES"><figcaption><b>The NGN Keyboard Room</b>Ten keyboards behind glass. Tap one and play it.</figcaption></figure>
+          <figure><img src="ngn/pics/drumoff-800.jpg" srcset="ngn/pics/drumoff-800.jpg 800w, ngn/pics/drumoff.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="The Drum-Off room, NGN ESTATES"><figcaption><b>The Drum-Off room</b>Neon, a cymbal wall and the kit in the middle. Sign up at the stand.</figcaption></figure>
+          <figure><img src="ngn/pics/jahospel-800.jpg" srcset="ngn/pics/jahospel-800.jpg 800w, ngn/pics/jahospel.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="The JAHOSPEL Room, NGN ESTATES"><figcaption><b>The JAHOSPEL Room</b>A real fire, a fish tank, a 70s record player and a living video wall.</figcaption></figure>
+          <figure><img src="ngn/pics/stevie-800.jpg" srcset="ngn/pics/stevie-800.jpg 800w, ngn/pics/stevie.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="Stevie Spradley's room, NGN ESTATES"><figcaption><b>Stevie Spradley's room</b>Music stands, his posters and his story, in real 3D.</figcaption></figure>
+          <figure><img src="ngn/pics/library-800.jpg" srcset="ngn/pics/library-800.jpg 800w, ngn/pics/library.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="The Library, NGN ESTATES"><figcaption><b>The Library</b>A thousand books, shelf after shelf.</figcaption></figure>
+          <figure><img src="ngn/pics/readingroom-800.jpg" srcset="ngn/pics/readingroom-800.jpg 800w, ngn/pics/readingroom.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="The Reading Room, NGN ESTATES"><figcaption><b>The Reading Room</b>A podium and a quiet table for authors and teachers.</figcaption></figure>
+          <figure><img src="ngn/pics/kitchen-800.jpg" srcset="ngn/pics/kitchen-800.jpg 800w, ngn/pics/kitchen.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="NGN Culinary Arts, NGN ESTATES"><figcaption><b>NGN Culinary Arts</b>Chef Steph cooking on the screen behind the stove.</figcaption></figure>
+          <figure><img src="ngn/pics/memorial-800.jpg" srcset="ngn/pics/memorial-800.jpg 800w, ngn/pics/memorial.jpg 1600w" sizes="(max-width: 700px) 92vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" alt="Cloud of Witnesses, NGN ESTATES"><figcaption><b>Cloud of Witnesses</b>The memorial wall of the leaders who carried us here.</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="sec reveal">
+        <p class="kicker">New at NGN</p>
+        <h2>Play it. Win it. Walk it.</h2>
+        <div class="grid">
+          <div class="card"><span class="soon">Open now</span><h3>The Drum-Off and the Keys-Off</h3><p>Two contests, open December 28 to January 27. Press the button on the sign-up stand in the drum room or the keyboard room, send in your video and show us your chops. Every video is looked at before it goes up.</p></div>
+          <div class="card"><span class="soon">New</span><h3>The NGN Keyboard Room</h3><p>A room of its own behind glass in the WareHouse: ten keyboards, a TV across the whole back wall playing keys, and a lit KEYS-OFF sign.</p></div>
+          <div class="card"><span class="soon">New</span><h3>Play the instruments</h3><p>Sit at the drums, the keys, a guitar or the DJ decks and play them right on your screen. One button gets you back up and walking.</p></div>
+          <div class="card"><span class="soon">New</span><h3>Real 3D rooms</h3><p>The Great Room, the whole NGN Music store, NGN DESIGNS, the memorial and the WareHouse lobby, halls and stairs are real 3D now. Walk anywhere with one stick, and things look solid as you move.</p></div>
+          <div class="card"><span class="soon">New</span><h3>Artists' own rooms</h3><p>The JAHOSPEL Room and Stevie Spradley's room, built around each artist. Owners walk straight into their own room when they arrive.</p></div>
+          <div class="card"><span class="soon">New</span><h3>The Map</h3><p>Find any room or contest by name and go right to it.</p></div>
+        </div>
+      </div>
+
+      <div class="sec reveal">
+        <p class="kicker">Rent a room at NGN</p>
+        <h2>Your own room, your own Jaxon.</h2>
+        <p class="lede">Creators and businesses can rent a room or an office on the estate and make it theirs.</p>
+        <div class="grid">
+          <div class="card"><h3>Three plans</h3><p>Starter $14.99, Featured $29.99 and Estate Partner $39.99 a month, or yearly at $149, $299 and $399. Every plan starts with 7 days free.</p></div>
+          <div class="card"><h3>A Jaxon of your own</h3><p>Renters get a personal Jaxon who learns about your work, only after you say yes, and coaches you on your launch. 30 minutes, 75 minutes or 2 hours of talk a month, by plan.</p></div>
+          <div class="card"><span class="soon">Coming soon</span><h3>Sell from your room</h3><p>Your own shop inside your room. The money goes straight to your own account, and NGN never holds it.</p></div>
+        </div>
+      </div>
+
       <div class="sec story reveal">
         <p class="kicker">This is church in a different way</p>
         <h2>Beyond your imagination.</h2>
@@ -750,7 +818,7 @@
           </div>
         </div>
         <ul class="facts">
-          <li><b>30</b><span>rooms to walk through</span></li>
+          <li><b>130+</b><span>places to walk through</span></li>
           <li><b>1,000+</b><span>books in the Library</span></li>
           <li><b>24/7</b><span>open, day or night</span></li>
           <li><b>0</b><span>downloads needed</span></li>
@@ -771,7 +839,7 @@
           <div class="card"><h3>NGN MAIN STAGE</h3><p>An outdoor stage and giant screen on the lawn beside the house.</p></div>
           <div class="card"><h3>Cloud of Witnesses</h3><p>A memorial wall on the lawn. Tap a panel to come close and read the names of the leaders who carried us here.</p></div>
           <div class="card"><h3>NGN Culinary Arts</h3><p>The kitchen, with guest chef Chef Steph cooking on the screen behind the stove.</p></div>
-          <div class="card"><h3>And the house</h3><p>The Great Room, Studio One and the vocal booth, the DJ booth, the Sanctuary, the Library and Reading Room, the Art Gallery, the Hall of Fame, the artist rooms, creative rooms for rent and the Merch Salon.</p></div>
+          <div class="card"><h3>And the house</h3><p>The Great Room, Studio One and the vocal booth, the DJ booth, the Sanctuary, the Library and Reading Room, the Art Gallery, the Hall of Fame, the artist rooms, creative rooms for rent and NGN DESIGNS.</p></div>
         </div>
       </div>
 
@@ -807,6 +875,7 @@
           <div class="card"><h3>Knows the music business</h3><p>Publishing, royalties, splits, contracts, distribution, licensing, marketing a release: ask the professional questions and get straight answers.</p></div>
           <div class="card"><h3>Knows the faith and the craft</h3><p>Worship, songwriting, production and performance, explained plainly for beginners and in depth for pros.</p></div>
           <div class="card"><h3>Always on</h3><p>Day or night, Jaxon is there to answer, guide and send you to the right room or the right person.</p></div>
+          <div class="card"><span class="soon">New</span><h3>Texts like your phone</h3><p>Jaxon's window now works like your messages app: bubbles, typing dots, Delivered and Read, and you can hold a bubble to react.</p></div>
         </div>
         <p class="body" style="margin-top:22px"><span class="soon" style="margin:0 10px 0 0">Coming soon</span>Walk the estate with Jaxon in the VR and AR experience.</p>
       </div>
@@ -1428,6 +1497,60 @@ revealPage(document.querySelector('.page.on'));
     io.observe(document.getElementById('match'));
   }
 })();
+</script>
+<button type="button" class="tune" id="tune" aria-label="Play the SMOKE song" hidden><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="tuneTxt">Play SMOKE</span></button>
+<script>
+/* ---------- SMOKE: about 20 seconds of the song when the site opens, then a button to play it again ---------- */
+(function () {
+  var a = new Audio('smoke-intro.mp3'), b = document.getElementById('tune'), t = document.getElementById('tuneTxt'), waiting = false;
+  a.preload = 'auto'; a.volume = 0.7;
+  function show(state) {
+    b.hidden = false; b.classList.toggle('on', state === 'on'); b.classList.toggle('ask', state === 'ask');
+    t.textContent = state === 'on' ? 'Playing SMOKE' : state === 'ask' ? 'Tap for music' : state === 'again' ? 'Play SMOKE again' : 'Play SMOKE';
+    b.setAttribute('aria-label', state === 'on' ? 'Stop the SMOKE song' : 'Play the SMOKE song');
+  }
+  function go() { return a.play().then(function () { show('on'); }); }
+  function firstTouch(e) {
+    if (e && e.target && e.target.closest && e.target.closest('#tune, .sound')) return;
+    stopWaiting(); go().catch(function () { show('off'); });
+  }
+  function stopWaiting() {
+    if (!waiting) return; waiting = false;
+    ['pointerdown', 'keydown', 'touchend'].forEach(function (k) { document.removeEventListener(k, firstTouch, true); });
+  }
+  a.addEventListener('ended', function () { try { sessionStorage.setItem('smokeHeard', '1'); } catch (e) {} show('again'); });
+  b.addEventListener('click', function () {
+    stopWaiting();
+    if (!a.paused) { a.pause(); try { sessionStorage.setItem('smokeHeard', '1'); } catch (e) {} show('off'); return; }
+    if (a.ended || a.currentTime > 19.5) a.currentTime = 0;
+    go().catch(function () { show('off'); });
+  });
+  // a video's own sound wins: the song steps aside
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.sound') && !a.paused) { a.pause(); show('off'); } });
+  var heard = false; try { heard = sessionStorage.getItem('smokeHeard') === '1'; } catch (e) {}
+  if (heard) { show('again'); return; }
+  go().catch(function () {
+    // the browser wants a tap before any sound: start on the first tap or key press anywhere
+    show('ask'); waiting = true;
+    ['pointerdown', 'keydown', 'touchend'].forEach(function (k) { document.addEventListener(k, firstTouch, true); });
+  });
+})();
+
+/* ---------- NGN gallery: tap a picture to see it bigger ---------- */
+document.querySelectorAll('.ngn-gal figure').forEach(function (f) {
+  f.tabIndex = 0; f.setAttribute('role', 'button');
+  function open() {
+    var img = f.querySelector('img'), big = document.createElement('div');
+    big.className = 'ngn-big'; big.setAttribute('role', 'dialog'); big.setAttribute('aria-label', img.alt);
+    big.innerHTML = '<img alt=""><p></p>'; big.querySelector('img').src = img.src.replace('-800.jpg', '.jpg'); big.querySelector('img').alt = img.alt;
+    big.querySelector('p').textContent = f.querySelector('figcaption').textContent.replace(f.querySelector('b').textContent, f.querySelector('b').textContent + ': ');
+    function close() { big.remove(); removeEventListener('keydown', esc); f.focus(); }
+    function esc(e) { if (e.key === 'Escape') close(); }
+    big.addEventListener('click', close); addEventListener('keydown', esc); document.body.appendChild(big);
+  }
+  f.addEventListener('click', open);
+  f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
 </script>
 </body>
 </html>
